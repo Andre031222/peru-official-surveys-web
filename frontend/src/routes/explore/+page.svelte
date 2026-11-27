@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { YEAR } from '#lib/year.ts';
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { slide } from 'svelte/transition';
@@ -32,9 +33,9 @@
 	// Searches in Spanish work in both languages: the catalog is in Spanish.
 	const ideas = ['pobreza', 'vivienda', 'empleo', 'anemia', 'violencia', 'matricula'];
 	const examples = $derived([
-		{ q: 'sumaria', survey: 'enaho', year: 2024, t: tr('Pobreza y gasto', 'Poverty and spending'), s: 'ENAHO 2024' },
-		{ q: 'anemia', survey: 'endes', year: 2024, t: tr('Anemia y talla', 'Anaemia and height'), s: 'ENDES 2024' },
-		{ q: 'empleo', survey: 'epen', year: 2024, t: tr('Empleo e ingresos', 'Employment and income'), s: 'EPEN 2024' },
+		{ q: 'sumaria', survey: 'enaho', year: YEAR, t: tr('Pobreza y gasto', 'Poverty and spending'), s: `ENAHO ${YEAR}` },
+		{ q: 'anemia', survey: 'endes', year: YEAR, t: tr('Anemia y talla', 'Anaemia and height'), s: `ENDES ${YEAR}` },
+		{ q: 'empleo', survey: 'epen', year: YEAR, t: tr('Empleo e ingresos', 'Employment and income'), s: `EPEN ${YEAR}` },
 		{ q: 'matricula', survey: 'escale', year: 2025, t: tr('Matrícula escolar', 'School enrolment'), s: 'Censo Educativo 2025' }
 	]);
 

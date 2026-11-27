@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { YEAR } from '#lib/year.ts';
 	import { CircleCheck } from '@lucide/svelte';
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/reveal.ts';
@@ -17,17 +18,17 @@
 	// The dashboard shows one indicator at a time; the switch updates the
 	// chart, the map, the quality ring and the table together.
 	const views = $derived([
-		{ id: 'poverty', label: tr('Pobreza monetaria', 'Monetary poverty'), survey: 'ENAHO 2024', rows: POVERTY, map: '/img/map_poverty.png', max: 0.55, call: 'fa_indicator("pobreza_monetaria", 2024, by = "department")' },
-		{ id: 'anaemia', label: tr('Anemia, 6 a 35 meses', 'Anaemia, 6-35 months'), survey: 'ENDES 2024', rows: ANAEMIA, map: '/img/map_anaemia.png', max: 0.75, call: 'fa_indicator("anemia_6_35", 2024, by = "department")' }
+		{ id: 'poverty', label: tr('Pobreza monetaria', 'Monetary poverty'), survey: `ENAHO ${YEAR}`, rows: POVERTY, map: '/img/map_poverty.png', max: 0.55, call: `fa_indicator("pobreza_monetaria", ${YEAR}, by = "department")` },
+		{ id: 'anaemia', label: tr('Anemia, 6 a 35 meses', 'Anaemia, 6-35 months'), survey: `ENDES ${YEAR}`, rows: ANAEMIA, map: '/img/map_anaemia.png', max: 0.75, call: `fa_indicator("anemia_6_35", ${YEAR}, by = "department")` }
 	]);
 	let pick = $state<'poverty' | 'anaemia'>('poverty');
 	const view = $derived(views.find((v) => v.id === pick) ?? views[0]);
 
 	const kpis = INDICATORS.filter((i) => ['pobreza_monetaria', 'anemia_6_35', 'desempleo', 'informalidad'].includes(i.id));
 	const steps = [
-		{ tab: 'fa_indicator()', code: 'library(faperu)\np <- fa_indicator("pobreza_monetaria", 2024, by = "department")\np', output: outIndicator },
+		{ tab: 'fa_indicator()', code: `library(faperu)\np <- fa_indicator("pobreza_monetaria", ${YEAR}, by = "department")\np`, output: outIndicator },
 		{ tab: 'summary()', code: 'summary(p)', output: outQuality },
-		{ tab: 'by = "area"', code: 'fa_indicator("desempleo", 2024, by = "area")', output: outUnemployment }
+		{ tab: 'by = "area"', code: `fa_indicator("desempleo", ${YEAR}, by = "area")`, output: outUnemployment }
 	];
 	const card = 'rounded-2xl border bg-card';
 	const pct = (v: number) => i18n.num(100 * v, 1);
@@ -38,7 +39,7 @@
 <!-- Heading -->
 <div class="flex flex-wrap items-end justify-between gap-4">
 	<div>
-		<p class="eyebrow">{tr('Perú 2024 · estimación con diseño muestral', 'Peru 2024 · design-based estimation')}</p>
+		<p class="eyebrow">{tr(`Perú ${YEAR} · estimación con diseño muestral`, `Peru ${YEAR} · design-based estimation`)}</p>
 		<h1 class="mt-1 text-3xl sm:text-4xl">{tr('Cifras oficiales, con su precisión.', 'Official figures, with their precision.')}</h1>
 	</div>
 	<div class="inline-flex rounded-xl border bg-muted p-1" role="tablist" aria-label={tr('Indicador', 'Indicator')}>
@@ -61,7 +62,7 @@
 			</div>
 			<p class="mt-4 text-sm text-muted-foreground">{i18n.lang === 'es' ? k.es : k.en}</p>
 			<p class="mt-1 text-3xl font-semibold tracking-tight tabular-nums">{i18n.num(k.ours, 2)}<span class="text-lg text-muted-foreground"> %</span></p>
-			<p class="mt-1 text-xs text-muted-foreground">{k.survey} 2024</p>
+			<p class="mt-1 text-xs text-muted-foreground">{k.survey} {YEAR}</p>
 		</a>
 	{/each}
 </div>

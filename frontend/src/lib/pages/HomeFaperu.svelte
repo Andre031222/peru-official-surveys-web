@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { YEAR } from '#lib/year.ts';
 	import { ChevronRight, FileCheck, Gauge, MapPin, Scale, Search, ShieldCheck } from '@lucide/svelte';
 	import { api, type Stats, type SurveySummary } from '#lib/api.ts';
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
@@ -25,19 +26,19 @@
 
 	const steps = [
 		{ tab: '1 · fa_surveys()', code: 'library(faperu)\nfa_surveys()', output: outSurveys },
-		{ tab: '2 · fa_catalog()', code: 'fa_catalog("enaho", 2024)', output: outCatalog },
+		{ tab: '2 · fa_catalog()', code: `fa_catalog("enaho", ${YEAR})`, output: outCatalog },
 		{
 			tab: '3 · fa_design()',
-			code: 's <- fa_read("enaho", 2024, "34", file = "Sumaria-2024\\\\.")\nsurvey::svymean(~I(pobreza < 3), fa_design(s, "enaho"))',
+			code: `s <- fa_read("enaho", ${YEAR}, "34", file = "Sumaria-${YEAR}\\\\.")\nsurvey::svymean(~I(pobreza < 3), fa_design(s, "enaho"))`,
 			output: outSvymean
 		}
 	];
 
 	// Searches that show what the explorer finds.
 	const examples = $derived([
-		{ q: 'sumaria', survey: 'enaho', year: 2024, t: tr('Pobreza y gasto', 'Poverty and spending'), s: 'ENAHO 2024' },
-		{ q: 'anemia', survey: 'endes', year: 2024, t: tr('Anemia y talla', 'Anaemia and height'), s: 'ENDES 2024' },
-		{ q: 'empleo', survey: 'epen', year: 2024, t: tr('Empleo e ingresos', 'Employment and income'), s: 'EPEN 2024' },
+		{ q: 'sumaria', survey: 'enaho', year: YEAR, t: tr('Pobreza y gasto', 'Poverty and spending'), s: `ENAHO ${YEAR}` },
+		{ q: 'anemia', survey: 'endes', year: YEAR, t: tr('Anemia y talla', 'Anaemia and height'), s: `ENDES ${YEAR}` },
+		{ q: 'empleo', survey: 'epen', year: YEAR, t: tr('Empleo e ingresos', 'Employment and income'), s: `EPEN ${YEAR}` },
 		{ q: 'matricula', survey: 'escale', year: 2025, t: tr('Matrícula escolar', 'School enrolment'), s: 'Censo Educativo 2025' }
 	]);
 	const link = 'group inline-flex items-center gap-0.5 text-[15px] font-medium text-faperu underline-offset-4 hover:underline';
@@ -86,7 +87,7 @@
 		label={tr('Así se usa', 'How it looks')}
 		title={tr('De la encuesta a la cifra, sin pelear con archivos', 'From survey to figure, without fighting files')}
 		mark={tr('sin pelear con archivos.', 'without fighting files.')}
-		lead={tr('Salida real de R con la ENAHO 2024.', 'Real R output with ENAHO 2024.')}
+		lead={tr(`Salida real de R con la ENAHO ${YEAR}.`, `Real R output with ENAHO ${YEAR}.`)}
 	/>
 	<div use:reveal><Terminal {steps} /></div>
 </section>
@@ -182,6 +183,6 @@
 			<p class="mt-3 max-w-lg text-lg text-muted-foreground">{tr('Cuando ya tienes los datos: indicadores con su error estándar, la calidad del INEI, tablas para tu artículo y mapas.', 'Once you have the data: indicators with their standard error, INEI quality bands, tables for your paper and maps.')}</p>
 			<span class="mt-5 inline-flex items-center gap-0.5 text-[15px] font-medium text-analysis group-hover:underline">{tr('Ver cómo', 'See how')}<ChevronRight class="size-4" /></span>
 		</div>
-		<img src="/img/map_poverty.png" class="mx-auto h-56 w-auto" alt={tr('Pobreza monetaria 2024 por departamento', 'Monetary poverty 2024 by department')} />
+		<img src="/img/map_poverty.png" class="mx-auto h-56 w-auto" alt={tr(`Pobreza monetaria ${YEAR} por departamento`, `Monetary poverty ${YEAR} by department`)} />
 	</a>
 </section>

@@ -11,7 +11,7 @@ const url = (v: string | undefined, fallback: string) => (v && v.length ? v : fa
 export const site = {
 	id: 'faperu' as SiteId,
 	name: 'faperu',
-	version: '0.4.0',
+	version: '0.4.2',
 	tone: 'faperu' as const,
 	url: url(import.meta.env.VITE_FAPERU_URL, 'https://faperu.ftorres.org'),
 	repo: REPO,

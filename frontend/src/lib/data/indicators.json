@@ -1,0 +1,291 @@
+{
+  "year": 2025,
+  "rows": [
+    {
+      "id": "pobreza_monetaria",
+      "year": 2025,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 25.67,
+      "official": 25.7,
+      "cv": 2,
+      "quality": "muy buena",
+      "source": "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366"
+    },
+    {
+      "id": "pobreza_monetaria",
+      "year": 2025,
+      "by": "area",
+      "domain": "rural",
+      "estimate": 35.45,
+      "official": 35.5,
+      "cv": 2.3,
+      "quality": "muy buena",
+      "source": "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366"
+    },
+    {
+      "id": "pobreza_monetaria",
+      "year": 2025,
+      "by": "area",
+      "domain": "urban",
+      "estimate": 23.41,
+      "official": 23.4,
+      "cv": 2.6,
+      "quality": "muy buena",
+      "source": "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366"
+    },
+    {
+      "id": "pobreza_monetaria",
+      "year": 2024,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 27.58,
+      "official": 27.6,
+      "cv": 1.9,
+      "quality": "muy buena",
+      "source": "INEI, press release of 8 May 2025, https://www.gob.pe/institucion/inei/noticias/1164173"
+    },
+    {
+      "id": "pobreza_extrema",
+      "year": 2025,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 4.65,
+      "official": 4.7,
+      "cv": 5.2,
+      "quality": "buena",
+      "source": "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366"
+    },
+    {
+      "id": "pobreza_extrema",
+      "year": 2025,
+      "by": "area",
+      "domain": "rural",
+      "estimate": 11.41,
+      "official": 11.4,
+      "cv": 5.3,
+      "quality": "buena",
+      "source": "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366"
+    },
+    {
+      "id": "pobreza_extrema",
+      "year": 2025,
+      "by": "area",
+      "domain": "urban",
+      "estimate": 3.09,
+      "official": null,
+      "cv": 8.4,
+      "quality": "buena",
+      "source": "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366"
+    },
+    {
+      "id": "pobreza_extrema",
+      "year": 2024,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 5.5,
+      "official": 5.5,
+      "cv": 4.4,
+      "quality": "muy buena",
+      "source": "INEI, press release of 8 May 2025, https://www.gob.pe/institucion/inei/noticias/1164173"
+    },
+    {
+      "id": "desempleo",
+      "year": 2025,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 4.88,
+      "official": 4.9,
+      "cv": 1.9,
+      "quality": "muy buena",
+      "source": "INEI, EPEN 2025, as reported by El Peruano, https://elperuano.pe/noticia/289261-inei-poblacion-ocupada-aumento-15-en-el-ano-2025-a-nivel-nacional"
+    },
+    {
+      "id": "desempleo",
+      "year": 2025,
+      "by": "area",
+      "domain": "rural",
+      "estimate": 1.37,
+      "official": null,
+      "cv": 8.1,
+      "quality": "buena",
+      "source": "INEI, EPEN 2025, as reported by El Peruano, https://elperuano.pe/noticia/289261-inei-poblacion-ocupada-aumento-15-en-el-ano-2025-a-nivel-nacional"
+    },
+    {
+      "id": "desempleo",
+      "year": 2025,
+      "by": "area",
+      "domain": "urban",
+      "estimate": 5.66,
+      "official": null,
+      "cv": 1.9,
+      "quality": "muy buena",
+      "source": "INEI, EPEN 2025, as reported by El Peruano, https://elperuano.pe/noticia/289261-inei-poblacion-ocupada-aumento-15-en-el-ano-2025-a-nivel-nacional"
+    },
+    {
+      "id": "desempleo",
+      "year": 2024,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 5.57,
+      "official": 5.6,
+      "cv": 1.6,
+      "quality": "muy buena",
+      "source": "INEI, Informe tecnico Empleo Nacional (EPEN), annual 2024, https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico_empleonacional.pdf"
+    },
+    {
+      "id": "informalidad",
+      "year": 2025,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 70.16,
+      "official": 70.2,
+      "cv": 0.4,
+      "quality": "muy buena",
+      "source": "INEI, EPEN January-December 2025, as reported by Infobae on 1 April 2026, https://www.infobae.com/peru/2026/04/01/inei-confirma-que-7-de-cada-10-trabajadores-en-peru-son-informales-pierden-acceso-a-cts-seguro-y-pension/"
+    },
+    {
+      "id": "informalidad",
+      "year": 2025,
+      "by": "area",
+      "domain": "rural",
+      "estimate": 94.76,
+      "official": 94.8,
+      "cv": 0.3,
+      "quality": "muy buena",
+      "source": "INEI, EPEN January-December 2025, as reported by Infobae on 1 April 2026, https://www.infobae.com/peru/2026/04/01/inei-confirma-que-7-de-cada-10-trabajadores-en-peru-son-informales-pierden-acceso-a-cts-seguro-y-pension/"
+    },
+    {
+      "id": "informalidad",
+      "year": 2025,
+      "by": "area",
+      "domain": "urban",
+      "estimate": 64.5,
+      "official": 64.5,
+      "cv": 0.5,
+      "quality": "muy buena",
+      "source": "INEI, EPEN January-December 2025, as reported by Infobae on 1 April 2026, https://www.infobae.com/peru/2026/04/01/inei-confirma-que-7-de-cada-10-trabajadores-en-peru-son-informales-pierden-acceso-a-cts-seguro-y-pension/"
+    },
+    {
+      "id": "informalidad",
+      "year": 2024,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 70.95,
+      "official": 70.9,
+      "cv": 0.4,
+      "quality": "muy buena",
+      "source": "INEI, Informe tecnico Empleo Nacional (EPEN), annual 2024, https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico_empleonacional.pdf"
+    },
+    {
+      "id": "anemia_6_35",
+      "year": 2025,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 34.9,
+      "official": 34.9,
+      "cv": 1.8,
+      "quality": "muy buena",
+      "source": "INEI, press release on ENDES 2025 (Programas Presupuestales), https://www.gob.pe/institucion/inei/noticias/1392685"
+    },
+    {
+      "id": "anemia_6_35",
+      "year": 2025,
+      "by": "area",
+      "domain": "rural",
+      "estimate": 43.18,
+      "official": 43.2,
+      "cv": 2.9,
+      "quality": "muy buena",
+      "source": "INEI, press release on ENDES 2025 (Programas Presupuestales), https://www.gob.pe/institucion/inei/noticias/1392685"
+    },
+    {
+      "id": "anemia_6_35",
+      "year": 2025,
+      "by": "area",
+      "domain": "urban",
+      "estimate": 31.47,
+      "official": 31.5,
+      "cv": 2.3,
+      "quality": "muy buena",
+      "source": "INEI, press release on ENDES 2025 (Programas Presupuestales), https://www.gob.pe/institucion/inei/noticias/1392685"
+    },
+    {
+      "id": "anemia_6_35",
+      "year": 2024,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 35.33,
+      "official": 35.3,
+      "cv": 1.7,
+      "quality": "muy buena",
+      "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024, https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf"
+    },
+    {
+      "id": "anemia_6_35_rm363",
+      "year": 2025,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 43.39,
+      "official": 43.4,
+      "cv": 1.5,
+      "quality": "muy buena",
+      "source": "INEI, ENDES 2025, as reported by Infobae on 18 May 2026, https://www.infobae.com/peru/2026/05/18/desnutricion-cronica-y-anemia-infantil-en-peru-cifras-estancadas-y-avances-minimos-segun-la-endes-2025/"
+    },
+    {
+      "id": "anemia_6_35_rm363",
+      "year": 2025,
+      "by": "area",
+      "domain": "rural",
+      "estimate": 50.41,
+      "official": null,
+      "cv": 2.5,
+      "quality": "muy buena",
+      "source": "INEI, ENDES 2025, as reported by Infobae on 18 May 2026, https://www.infobae.com/peru/2026/05/18/desnutricion-cronica-y-anemia-infantil-en-peru-cifras-estancadas-y-avances-minimos-segun-la-endes-2025/"
+    },
+    {
+      "id": "anemia_6_35_rm363",
+      "year": 2025,
+      "by": "area",
+      "domain": "urban",
+      "estimate": 40.5,
+      "official": null,
+      "cv": 1.9,
+      "quality": "muy buena",
+      "source": "INEI, ENDES 2025, as reported by Infobae on 18 May 2026, https://www.infobae.com/peru/2026/05/18/desnutricion-cronica-y-anemia-infantil-en-peru-cifras-estancadas-y-avances-minimos-segun-la-endes-2025/"
+    },
+    {
+      "id": "anemia_6_35_rm363",
+      "year": 2024,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 43.74,
+      "official": 43.7,
+      "cv": 1.4,
+      "quality": "muy buena",
+      "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024, https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf"
+    },
+    {
+      "id": "mujeres_productoras",
+      "year": 2025,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 31.18,
+      "official": 31.2,
+      "cv": 3,
+      "quality": "muy buena",
+      "source": "INEI, ENA 2025 results, as reported by Infobae on 19 June 2026, https://www.infobae.com/peru/2026/06/19/participacion-femenina-en-el-agro-peruano-baja-a-312-segun-el-inei/"
+    },
+    {
+      "id": "mujeres_productoras",
+      "year": 2024,
+      "by": "national",
+      "domain": "PE",
+      "estimate": 31.46,
+      "official": 31.5,
+      "cv": 3.4,
+      "quality": "muy buena",
+      "source": "INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024, https://www.gob.pe/institucion/inei/informes-publicaciones/6879473"
+    }
+  ]
+}

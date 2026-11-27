@@ -1,4 +1,4 @@
-<faperu estimate: desempleo, EPEN 2024 by area, 2 rows>
+<faperu estimate: desempleo, EPEN 2025 by area, 2 rows>
  Area  Estimate 95% CI    CV (%) n       Quality  
- rural 1.8      1.5 - 2.0 7.0    26,273  buena    
- urban 6.4      6.2 - 6.6 1.6    179,520 muy buena
+ rural 1.4      1.1 - 1.6 8.1    26,871  buena    
+ urban 5.7      5.4 - 5.9 1.9    176,650 muy buena

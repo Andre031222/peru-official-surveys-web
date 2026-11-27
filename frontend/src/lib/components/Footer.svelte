@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { YEAR } from '#lib/year.ts';
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
 	import { site } from '#lib/site.ts';
 	import GitHubIcon from './GitHubIcon.svelte';
@@ -36,7 +37,7 @@
 			<ul class="space-y-2 text-sm text-muted-foreground">
 				<li><a class="hover:text-foreground" href="/analysis">{tr('Estimaciones y mapas', 'Estimates and maps')}</a></li>
 				<li><a class="hover:text-foreground" href="/indicators">{tr('Indicadores oficiales', 'Official indicators')}</a></li>
-				<li><a class="hover:text-foreground" href="/dashboard">{tr('Tablero 2024', '2024 dashboard')}</a></li>
+				<li><a class="hover:text-foreground" href="/dashboard">{tr(`Tablero ${YEAR}`, `${YEAR} dashboard`)}</a></li>
 			</ul>
 		</div>
 

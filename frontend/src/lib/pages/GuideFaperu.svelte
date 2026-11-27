@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { YEAR } from '#lib/year.ts';
 	import { ArrowRight, Database, Download, FileCheck, MapPin, RefreshCw, Scale, Search } from '@lucide/svelte';
 	import { tr } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/reveal.ts';
@@ -12,14 +13,14 @@
 			icon: Search,
 			title: tr('1. Encuentra', '1. Find'),
 			text: tr('Qué fuentes, años y módulos hay, sin descargar nada.', 'Which sources, years and modules there are, without downloading anything.'),
-			code: 'library(faperu)\nfa_catalog("enaho", 2024)',
+			code: `library(faperu)\nfa_catalog("enaho", ${YEAR})`,
 			output: outCatalog
 		},
 		{
 			icon: Download,
 			title: tr('2. Lee solo lo que usas', '2. Read only what you use'),
 			text: tr('Baja el módulo una vez, lo guarda en caché y lee las columnas que pides.', 'Downloads the module once, caches it and reads the columns you ask for.'),
-			code: 'fa_variables("enaho", 2024, "34")   # names and labels\ns <- fa_read("enaho", 2024, "34", file = "Sumaria-2024\\\\.",\n             cols = c("conglome", "vivienda", "hogar", "ubigeo", "pobreza", "factor07"))'
+			code: `fa_variables("enaho", ${YEAR}, "34")   # names and labels\ns <- fa_read("enaho", ${YEAR}, "34", file = "Sumaria-${YEAR}\\\\.",\n             cols = c("conglome", "vivienda", "hogar", "ubigeo", "pobreza", "factor07"))`
 		},
 		{
 			icon: Scale,
@@ -59,7 +60,7 @@
 	<div use:reveal={100} class="mt-10">
 		<CodeBlock
 			title={tr('faperu · 3 líneas', 'faperu · 3 lines')}
-			code={'library(faperu)\ns <- fa_read("enaho", 2024, "34", file = "Sumaria-2024\\\\.")\nsurvey::svymean(~I(pobreza < 3), fa_design(s, "enaho"))'}
+			code={`library(faperu)\ns <- fa_read("enaho", ${YEAR}, "34", file = "Sumaria-${YEAR}\\\\.")\nsurvey::svymean(~I(pobreza < 3), fa_design(s, "enaho"))`}
 			output={outSvymean}
 		/>
 	</div>

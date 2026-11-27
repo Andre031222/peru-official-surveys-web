@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { YEAR } from '#lib/year.ts';
 	import { ChartColumn, Gauge, Link2, Map as MapIcon, Sparkles, Table } from '@lucide/svelte';
 	import { tr } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/reveal.ts';
@@ -67,7 +68,7 @@ fa_map(fert, palette = "Greens")`;
 		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">{tr('Estimaciones con su precisión, la calidad del INEI, indicadores listos, uniones entre encuestas y mapas.', "Estimates with their precision, INEI quality bands, ready indicators, links across surveys and maps.")}</p>
 	</div>
 	<div use:reveal={100} class="mt-10">
-		<CodeBlock title={tr('del dato al mapa', 'from data to map')} code={'library(faperu)\np <- fa_indicator("pobreza_monetaria", 2024, by = "department")\nfa_table(p, format = "latex")   # table for the paper\nfa_map(p)                       # map on INEI boundaries'} />
+		<CodeBlock title={tr('del dato al mapa', 'from data to map')} code={`library(faperu)\np <- fa_indicator("pobreza_monetaria", ${YEAR}, by = "department")\nfa_table(p, format = "latex")   # table for the paper\nfa_map(p)                       # map on INEI boundaries`} />
 	</div>
 </section>
 
@@ -89,21 +90,21 @@ fa_map(fert, palette = "Greens")`;
 		{/each}
 	</div>
 	<div class="mt-8 grid gap-5 lg:grid-cols-2">
-		<div use:reveal><CodeBlock title={tr('desempleo por área', 'unemployment by area')} code={'library(faperu)\nfa_indicator("desempleo", 2024, by = "area")'} output={outUnemployment} /></div>
-		<div use:reveal={100}><CodeBlock title={tr('calidad de 25 cifras', 'quality of 25 figures')} code={'p <- fa_indicator("pobreza_monetaria", 2024, by = "department")\nsummary(p)'} output={outQuality} /></div>
+		<div use:reveal><CodeBlock title={tr('desempleo por área', 'unemployment by area')} code={`library(faperu)\nfa_indicator("desempleo", ${YEAR}, by = "area")`} output={outUnemployment} /></div>
+		<div use:reveal={100}><CodeBlock title={tr('calidad de 25 cifras', 'quality of 25 figures')} code={`p <- fa_indicator("pobreza_monetaria", ${YEAR}, by = "department")\nsummary(p)`} output={outQuality} /></div>
 	</div>
 </section>
 
 <section class="mx-auto max-w-6xl pt-16">
 	<SectionTitle
-		label={tr('Datos reales, 2024', 'Real data, 2024')}
+		label={tr(`Datos reales, ${YEAR}`, `Real data, ${YEAR}`)}
 		title={tr('Del microdato al mapa', 'From microdata to map')}
 		mark={tr('al mapa', 'to map')}
 	/>
 	<div class="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-		<div use:reveal><CodeBlock title={tr('pobreza por departamento', 'poverty by department')} code={'p <- fa_indicator("pobreza_monetaria", 2024, by = "department")\np'} output={outIndicator} /></div>
+		<div use:reveal><CodeBlock title={tr('pobreza por departamento', 'poverty by department')} code={`p <- fa_indicator("pobreza_monetaria", ${YEAR}, by = "department")\np`} output={outIndicator} /></div>
 		<figure use:reveal={100} class="overflow-hidden rounded-2xl border bg-white p-2">
-			<img src="/img/map_anaemia.png" alt={tr('Mapa de anemia infantil 2024', 'Child anaemia map 2024')} class="mx-auto h-[30rem] w-auto object-contain" width="1105" height="1360" loading="lazy" />
+			<img src="/img/map_anaemia.png" alt={tr(`Mapa de anemia infantil ${YEAR}`, `Child anaemia map ${YEAR}`)} class="mx-auto h-[30rem] w-auto object-contain" width="1105" height="1360" loading="lazy" />
 			<figcaption class="mt-1 pb-1 text-center text-sm text-zinc-600">{tr('fa_map(): proyección, clases, norte, escala y ubicación', 'fa_map(): projection, classes, north arrow, scale and locator')}</figcaption>
 		</figure>
 	</div>

@@ -1,9 +1,9 @@
-<faperu catalog: ENAHO, 36 modules, years 2024>
- year series period            module name                               formats           
- 2024 anual  Anual - (Ene-Dic) 1      Características de la Vivienda y ~ CSV STATA SPSS DBF
- 2024 anual  Anual - (Ene-Dic) 2      Características de los Miembros d~ CSV STATA SPSS DBF
- 2024 anual  Anual - (Ene-Dic) 3      Educación                          CSV STATA SPSS DBF
- 2024 anual  Anual - (Ene-Dic) 4      Salud                              CSV STATA SPSS DBF
- 2024 anual  Anual - (Ene-Dic) 5      Empleo e Ingresos                  CSV STATA SPSS DBF
- 2024 anual  Anual - (Ene-Dic) 7      Gastos en Alimentos y Bebidas (Mó~ CSV STATA SPSS DBF
-# ... 30 more. All rows: as.data.frame(x); by year: summary(x)
+<faperu catalog: ENAHO, 31 modules, years 2025>
+ year module name                                       formats           
+ 2025 1      Características de la Vivienda y del Hogar CSV STATA SPSS DBF
+ 2025 2      Características de los Miembros del Hogar  CSV STATA SPSS DBF
+ 2025 3      Educación                                  CSV STATA SPSS DBF
+ 2025 4      Salud                                      CSV STATA SPSS DBF
+ 2025 5      Empleo e Ingresos                          CSV STATA SPSS DBF
+ 2025 7      Gastos en Alimentos y Bebidas (Módulo 601) CSV STATA SPSS DBF
+# ... 25 more. All rows: as.data.frame(x); by year: summary(x)

@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { YEAR } from '#lib/year.ts';
 	import { CircleCheck } from '@lucide/svelte';
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/reveal.ts';
@@ -19,8 +20,8 @@
 		</h1>
 		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">
 			{tr(
-				'Cada uno se calcula con los microdatos y el diseño muestral, y se compara con la cifra que publicó el INEI para 2024. Las pruebas del paquete repiten esa comparación.',
-				'Each one is computed from the microdata and the survey design, and compared with the figure INEI published for 2024. The package tests repeat that comparison.'
+				`Cada uno se calcula con los microdatos y el diseño muestral, y se compara con la cifra que publicó el INEI para ${YEAR}. Las pruebas del paquete repiten esa comparación.`,
+				`Each one is computed from the microdata and the survey design, and compared with the figure INEI published for ${YEAR}. The package tests repeat that comparison.`
 			)}
 		</p>
 	</div>
@@ -33,7 +34,7 @@
 						<span class="grid size-11 place-items-center rounded-xl {ind.tint}"><ind.icon class="size-5 {ind.fg}" /></span>
 						<div>
 							<h2 class="font-semibold">{i18n.lang === 'es' ? ind.es : ind.en}</h2>
-							<p class="text-sm text-muted-foreground">{ind.survey} 2024</p>
+							<p class="text-sm text-muted-foreground">{ind.survey} {YEAR}</p>
 						</div>
 					</div>
 					<span class="inline-flex items-center gap-1 rounded-full bg-background px-2.5 py-1 text-xs font-medium text-ok">
@@ -51,9 +52,9 @@
 					</div>
 				</div>
 				<p class="mt-4 text-xs text-muted-foreground">
-					{tr('Diferencia', 'Difference')}: {i18n.num(gap(ind.ours, ind.inei), 2)} {tr('puntos', 'points')}{#if ind.split} · {ind.split}{/if}
+					{tr('Diferencia', 'Difference')}: {i18n.num(gap(ind.ours, ind.inei), 2)} {tr('puntos', 'points')}{#if ind.split}&nbsp;· {ind.split}{/if}
 				</p>
-				<code class="mt-5 block rounded-xl bg-background px-3 py-2 font-mono text-xs text-code-foreground">fa_indicator("{ind.id}", 2024)</code>
+				<code class="mt-5 block rounded-xl bg-background px-3 py-2 font-mono text-xs text-code-foreground">fa_indicator("{ind.id}", {YEAR})</code>
 				<p class="mt-3 text-xs text-muted-foreground">{tr('Fuente oficial', 'Official source')}: {ind.source}</p>
 			</article>
 		{/each}
@@ -62,7 +63,7 @@
 	<div use:reveal class="mt-16">
 		<CodeBlock
 			title={tr('lista y fuentes', 'list and sources')}
-			code={'library(faperu)\nfa_indicators()                      # id, survey, label, checked years, source\nfa_indicator("desempleo", 2024, by = "department")'}
+			code={`library(faperu)\nfa_indicators()                      # id, survey, label, checked years, source\nfa_indicator("desempleo", ${YEAR}, by = "department")`}
 		/>
 	</div>
 </section>
