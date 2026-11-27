@@ -7,13 +7,42 @@
 	import outUnemployment from '#lib/data/out_unemployment.txt?raw';
 	import outIndicator from '#lib/data/out_indicator.txt?raw';
 	import outQuality from '#lib/data/out_quality.txt?raw';
+	import outFert from '#lib/data/out_ena_fertiliser.txt?raw';
+	import enaYear from '#lib/data/ena_year.txt?raw';
+	import enaCor from '#lib/data/ena_correlation.txt?raw';
+	import enaLink from '#lib/data/ena_link.json';
+	import { i18n } from '#lib/i18n.svelte.ts';
+	import Scatter from '#lib/components/analysis/Scatter.svelte';
+
+	// The ENA example: fertiliser use (ENA) next to rural income (ENAHO), by
+	// department, for the latest year in both surveys (scripts/ena_example.R).
+	const year = enaYear.trim();
+	const cor = Number(enaCor.trim());
+	const points = (enaLink as { code: string; name: string; fertiliser: number; fertiliser_quality: string; income: number }[])
+		.map((d) => ({ code: d.code, name: d.name, x: d.income, y: d.fertiliser, q: d.fertiliser_quality }));
+	const enaCode = `library(faperu)
+# El año más reciente de las dos encuestas: ${year}
+year <- max(intersect(fa_years("ena"), fa_years("enaho")))
+
+# ENA: ¿usó fertilizantes? (P238), por productor
+fert <- fa_estimate(fa_design(productores, "ena"),
+                    "fert", type = "prop",
+                    by = "department")
+
+# ENAHO: ingreso rural por persona al mes
+ingreso <- fa_estimate(rural, "ingreso",
+                       by = "department")
+
+# Se unen por departamento, no por persona
+fa_link(fertilizantes = fert, ingreso = ingreso)
+fa_map(fert, palette = "Greens")`;
 
 	// INEI rates each estimate by its coefficient of variation.
 	const bands = $derived([
 		{ q: 'muy buena', cv: '< 5 %', c: 'bg-chart-1', d: tr('Se publica sin reservas', 'Published as is') },
 		{ q: 'buena', cv: '5–10 %', c: 'bg-chart-2', d: tr('Confiable', 'Reliable') },
 		{ q: 'aceptable', cv: '10–15 %', c: 'bg-chart-4', d: tr('Usar con cuidado', 'Use with care') },
-		{ q: 'referencial', cv: '> 15 %', c: 'bg-chart-5', d: tr('Solo como referencia', 'For reference only') }
+		{ q: 'referencial', cv: tr('> 15 % o < 30 casos', '> 15% or < 30 cases'), c: 'bg-chart-5', d: tr('Solo como referencia', 'For reference only') }
 	]);
 
 	const fns = $derived([
@@ -73,11 +102,61 @@
 	/>
 	<div class="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
 		<div use:reveal><CodeBlock title={tr('pobreza por departamento', 'poverty by department')} code={'p <- fa_indicator("pobreza_monetaria", 2024, by = "department")\np'} output={outIndicator} /></div>
-		<figure use:reveal={100} class="rounded-2xl bg-muted p-4">
-			<img src="/img/map_anaemia.png" alt={tr('Mapa de anemia infantil 2024', 'Child anaemia map 2024')} class="mx-auto h-96 w-auto object-contain" width="840" height="1200" loading="lazy" />
-			<figcaption class="mt-2 text-center text-sm text-muted-foreground">{tr('Anemia de 6 a 35 meses, ENDES 2024', 'Anaemia, 6-35 months, ENDES 2024')}</figcaption>
+		<figure use:reveal={100} class="overflow-hidden rounded-2xl border bg-white p-2">
+			<img src="/img/map_anaemia.png" alt={tr('Mapa de anemia infantil 2024', 'Child anaemia map 2024')} class="mx-auto h-[30rem] w-auto object-contain" width="1105" height="1360" loading="lazy" />
+			<figcaption class="mt-1 pb-1 text-center text-sm text-zinc-600">{tr('fa_map(): proyección, clases, norte, escala y ubicación', 'fa_map(): projection, classes, north arrow, scale and locator')}</figcaption>
 		</figure>
 	</div>
+</section>
+
+<!-- A real cross-survey example, always with the latest year. -->
+<section class="mx-auto max-w-6xl px-4 pt-16">
+	<SectionTitle
+		label={tr(`Ejemplo real, ${year}`, `Real example, ${year}`)}
+		title={tr('Fertilizantes e ingresos: dos encuestas, un mismo mapa', 'Fertilisers and income: two surveys, one map')}
+		mark={tr('dos encuestas', 'two surveys')}
+		lead={tr(
+			'La ENA pregunta a los productores si usaron fertilizantes; la ENAHO mide el ingreso de los hogares. Son muestras distintas, así que no se unen persona por persona sino por departamento, cada cifra con su propio diseño muestral y su calidad.',
+			'The ENA asks producers whether they used fertilisers; the ENAHO measures household income. They are different samples, so they are joined by department, not person by person, each figure with its own sampling design and quality.'
+		)}
+	/>
+	<div class="grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+		<div use:reveal class="rounded-2xl border bg-card p-4">
+			<Scatter
+				{points}
+				xLabel={tr(`Ingreso rural por persona al mes (S/, ENAHO ${year})`, `Rural income per person per month (S/, ENAHO ${year})`)}
+				yLabel={tr(`Productores que usan fertilizantes (ENA ${year})`, `Producers using fertilisers (ENA ${year})`)}
+				xFmt={(v) => `S/ ${i18n.num(v, 0)}`}
+				yFmt={(v) => `${i18n.num(100 * v, 0)} %`}
+			/>
+		</div>
+		<figure use:reveal={100} class="overflow-hidden rounded-2xl border bg-white p-2">
+			<img src="/img/map_fertiliser.png" alt={tr(`Mapa de uso de fertilizantes ${year}`, `Fertiliser use map ${year}`)} class="mx-auto h-[30rem] w-auto object-contain" width="1105" height="1360" loading="lazy" />
+		</figure>
+	</div>
+	<div class="mt-5 grid gap-5 lg:grid-cols-[1.15fr_1fr]">
+		<div use:reveal><CodeBlock title={tr('el código, resumido', 'the code, in short')} code={enaCode} /></div>
+		<div use:reveal={100} class="rounded-2xl bg-muted p-6 text-[15px] leading-relaxed">
+			<p class="font-semibold">{tr('Qué se ve', 'What it shows')}</p>
+			<p class="mt-2 text-muted-foreground">
+				{tr(
+					`Entre ${points.length} departamentos, la correlación entre ingreso rural y uso de fertilizantes es de ${i18n.num(cor, 2)}: casi ninguna. El uso depende más de la región (costa y sierra central frente a la Amazonía) que del ingreso.`,
+					`Across ${points.length} departments, the correlation between rural income and fertiliser use is ${i18n.num(cor, 2)}: almost none. Use depends more on the region (coast and central highlands against the Amazon) than on income.`
+				)}
+			</p>
+			<p class="mt-3 text-muted-foreground">
+				{tr(
+					'Son promedios por departamento: no dicen nada de cada productor. Las cifras con asterisco son solo referenciales (CV mayor a 15 % o pocos casos), y las empresas agropecuarias de la ENA, que no tienen ubicación, cuentan en la cifra nacional pero no en los departamentos.',
+					'These are department averages: they say nothing about each producer. Figures with an asterisk are a reference only (CV above 15% or few cases), and the ENA farm firms, which carry no location, count in the national figure but not in the departments.'
+				)}
+			</p>
+			<a href="https://github.com/Andre031222/peru-official-surveys-web/blob/main/scripts/ena_example.R" class="mt-4 inline-flex text-sm font-medium text-faperu hover:underline">{tr('Ver el script completo', 'See the full script')} ↗</a>
+		</div>
+	</div>
+	<details class="mt-5 rounded-2xl border bg-card p-4">
+		<summary class="cursor-pointer text-sm font-medium">{tr('Salida de fa_estimate() para la ENA', 'fa_estimate() output for the ENA')}</summary>
+		<pre class="mt-3 overflow-x-auto font-mono text-xs leading-relaxed text-muted-foreground">{outFert}</pre>
+	</details>
 </section>
 
 <section class="mx-auto max-w-6xl pt-16">

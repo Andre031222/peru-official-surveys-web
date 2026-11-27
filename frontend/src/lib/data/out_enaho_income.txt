@@ -1,0 +1,26 @@
+<faperu estimate: mean of `income` by department, 24 rows>
+ Area          Estimate 95% CI          CV (%) n   Quality  
+ Amazonas      665.0    609.8 - 720.2   4.2    791 muy buena
+ Ancash        659.7    604.8 - 714.6   4.2    644 muy buena
+ Apurimac      665.5    619.0 - 712.0   3.6    582 muy buena
+ Arequipa      927.0    806.2 - 1,047.8 6.6    307 buena    
+ Ayacucho      482.7    443.9 - 521.4   4.1    652 muy buena
+ Cajamarca     478.1    443.6 - 512.6   3.7    985 muy buena
+ Cusco         579.7    532.8 - 626.7   4.1    635 muy buena
+ Huancavelica  497.5    463.8 - 531.2   3.5    797 muy buena
+ Huanuco       544.5    496.0 - 593.0   4.5    720 muy buena
+ Ica           1,063.1  966.2 - 1,159.9 4.6    217 muy buena
+ Junin         731.4    663.1 - 799.7   4.8    619 muy buena
+ La Libertad   550.9    481.5 - 620.2   6.4    388 buena    
+ Lambayeque    680.6    623.7 - 737.5   4.3    295 muy buena
+ Lima          814.1    720.5 - 907.7   5.9    484 buena    
+ Loreto        417.1    367.8 - 466.4   6.0    509 buena    
+ Madre de Dios 1,109.6  969.7 - 1,249.4 6.4    179 buena    
+ Moquegua      1,008.6  884.7 - 1,132.5 6.3    260 buena    
+ Pasco         596.6    515.8 - 677.3   6.9    361 buena    
+ Piura         566.4    515.4 - 617.3   4.6    394 muy buena
+ Puno          591.4    537.2 - 645.6   4.7    614 muy buena
+ San Martin    772.8    695.8 - 849.9   5.1    476 buena    
+ Tacna         885.7    767.6 - 1,003.7 6.8    258 buena    
+ Tumbes        739.3    671.3 - 807.2   4.7    146 muy buena
+ Ucayali       576.1    493.0 - 659.3   7.4    299 buena    

@@ -1,0 +1,51 @@
+<faperu link: fertiliser + income by department, 24 areas>
+ department          name estimate_fertiliser se_fertiliser cv_fertiliser quality_fertiliser
+         01      Amazonas           0.3991406    0.05005934     12.541781          aceptable
+         02        Ancash           0.7715676    0.05321040      6.896402              buena
+         03      Apurimac           0.2677875    0.03133398     11.701063          aceptable
+         04      Arequipa           0.3499964    0.06029090     17.226150        referencial
+         05      Ayacucho           0.3929714    0.02778648      7.070864              buena
+         06     Cajamarca           0.4416352    0.03227762      7.308661              buena
+         08         Cusco           0.7016515    0.05753386      8.199777              buena
+         09  Huancavelica           0.5776285    0.06819301     11.805687          aceptable
+         10       Huanuco           0.7175762    0.03102734      4.323909          muy buena
+         11           Ica           0.7359620    0.07649132     10.393379          aceptable
+         12         Junin           0.8104155    0.02507578      3.094188          muy buena
+         13   La Libertad           0.7035107    0.04884662      6.943266              buena
+         14    Lambayeque           0.7354832    0.04296915      5.842301              buena
+         15          Lima           0.5348617    0.08073108     15.093823        referencial
+         16        Loreto           0.1433325    0.02795734     19.505237        referencial
+         17 Madre de Dios           0.1991889    0.07341397     36.856464        referencial
+         18      Moquegua           0.5856243    0.04765595      8.137632              buena
+         19         Pasco           0.8714418    0.04474546      5.134646              buena
+         20         Piura           0.7508820    0.03942571      5.250587              buena
+         21          Puno           0.3702181    0.03355712      9.064150              buena
+         22    San Martin           0.5150345    0.03239547      6.289962              buena
+         23         Tacna           0.8838020    0.02656036      3.005239          muy buena
+         24        Tumbes           0.9087821    0.03747077      4.123186          muy buena
+         25       Ucayali           0.3885987    0.03476421      8.946044              buena
+ n_fertiliser estimate_income se_income cv_income quality_income n_income
+         1501        664.9774  28.16792  4.235921      muy buena      791
+         2817        659.7179  28.02528  4.248071      muy buena      644
+         1595        665.4921  23.71602  3.563682      muy buena      582
+         2090        927.0098  61.63961  6.649294          buena      307
+         2604        482.6548  19.74777  4.091490      muy buena      652
+         2646        478.1351  17.60395  3.681794      muy buena      985
+         2137        579.7416  23.94684  4.130605      muy buena      635
+         1140        497.5057  17.21528  3.460318      muy buena      797
+         2089        544.5352  24.75108  4.545360      muy buena      720
+          777       1063.0555  49.40584  4.647532      muy buena      217
+         1528        731.3979  34.83082  4.762226      muy buena      619
+         1282        550.8567  35.36232  6.419515          buena      388
+          629        680.5587  29.03184  4.265884      muy buena      295
+         2001        814.1377  47.75897  5.866203          buena      484
+          463        417.0634  25.15372  6.031150          buena      509
+          243       1109.5725  71.35783  6.431109          buena      179
+          947       1008.5747  63.21758  6.268011          buena      260
+          881        596.5835  41.19194  6.904639          buena      361
+         1521        566.3867  26.00047  4.590587      muy buena      394
+         2239        591.4092  27.66356  4.677566      muy buena      614
+         1199        772.8431  39.30399  5.085636          buena      476
+         1028        885.6765  60.23049  6.800506          buena      258
+          488        739.2864  34.67107  4.689802      muy buena      146
+          729        576.1361  42.41521  7.362013          buena      299

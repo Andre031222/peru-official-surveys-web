@@ -10,22 +10,19 @@ dat <- "frontend/src/lib/data"
 writeLines(capture.output(print(fa_catalog("enaho", 2024), n = 6)), file.path(dat, "out_catalog.txt"))
 writeLines(capture.output(print(fa_surveys())), file.path(dat, "out_surveys.txt"))
 
+# Publication maps straight from fa_map(): projection, classes, names,
+# north arrow, scale bar, neighbours and locator inset.
 maps <- list(
-  list(id = "pobreza_monetaria", file = "map_poverty", pal = c("#e8f0f8", "#0f426f")),
-  list(id = "anemia_6_35", file = "map_anaemia", pal = c("#e3f5f6", "#0b6e7c"))
+  list(id = "pobreza_monetaria", file = "map_poverty", pal = "YlOrRd", legend = "Personas pobres",
+       title = "Pobreza monetaria, 2024"),
+  list(id = "anemia_6_35", file = "map_anaemia", pal = "RdPu", legend = "Ni\u00f1os con anemia",
+       title = "Anemia de 6 a 35 meses, 2024")
 )
 for (m in maps) {
   e <- suppressWarnings(suppressMessages(fa_indicator(m$id, 2024, by = "department")))
   if (m$id == "pobreza_monetaria") writeLines(capture.output(print(e, n = 8)), file.path(dat, "out_indicator.txt"))
-  g <- suppressWarnings(fa_map(e, title = NULL))
-  g <- g + scale_fill_gradient(low = m$pal[1], high = m$pal[2], labels = function(v) paste0(round(100 * v), "%"),
-                               name = NULL) +
-    theme_void(base_family = "sans") +
-    theme(legend.position = c(0.12, 0.2), legend.key.height = unit(14, "pt"),
-          legend.text = element_text(size = 9, colour = "#52525b"),
-          plot.background = element_rect(fill = NA, colour = NA),
-          panel.background = element_rect(fill = NA, colour = NA))
-  ggsave(file.path(img, paste0(m$file, ".png")), g, width = 4.2, height = 6, dpi = 200, bg = "transparent")
+  g <- suppressWarnings(fa_map(e, title = m$title, legend = m$legend, palette = m$pal))
+  ggsave(file.path(img, paste0(m$file, ".png")), g, width = 6.5, height = 8, dpi = 170, bg = "white")
   write.csv(as.data.frame(e)[, c("domain", "name", "estimate", "ci_low", "ci_high", "cv", "quality")],
             file.path(dat, paste0(m$file, ".csv")), row.names = FALSE)
 }

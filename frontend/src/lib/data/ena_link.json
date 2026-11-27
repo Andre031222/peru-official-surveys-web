@@ -1,0 +1,194 @@
+[
+  {
+    "code": "01",
+    "name": "Amazonas",
+    "fertiliser": 0.3991,
+    "fertiliser_quality": "aceptable",
+    "income": 665,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "02",
+    "name": "Ancash",
+    "fertiliser": 0.7716,
+    "fertiliser_quality": "buena",
+    "income": 659.7,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "03",
+    "name": "Apurimac",
+    "fertiliser": 0.2678,
+    "fertiliser_quality": "aceptable",
+    "income": 665.5,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "04",
+    "name": "Arequipa",
+    "fertiliser": 0.35,
+    "fertiliser_quality": "referencial",
+    "income": 927,
+    "income_quality": "buena"
+  },
+  {
+    "code": "05",
+    "name": "Ayacucho",
+    "fertiliser": 0.393,
+    "fertiliser_quality": "buena",
+    "income": 482.7,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "06",
+    "name": "Cajamarca",
+    "fertiliser": 0.4416,
+    "fertiliser_quality": "buena",
+    "income": 478.1,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "08",
+    "name": "Cusco",
+    "fertiliser": 0.7017,
+    "fertiliser_quality": "buena",
+    "income": 579.7,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "09",
+    "name": "Huancavelica",
+    "fertiliser": 0.5776,
+    "fertiliser_quality": "aceptable",
+    "income": 497.5,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "10",
+    "name": "Huanuco",
+    "fertiliser": 0.7176,
+    "fertiliser_quality": "muy buena",
+    "income": 544.5,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "11",
+    "name": "Ica",
+    "fertiliser": 0.736,
+    "fertiliser_quality": "aceptable",
+    "income": 1063.1,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "12",
+    "name": "Junin",
+    "fertiliser": 0.8104,
+    "fertiliser_quality": "muy buena",
+    "income": 731.4,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "13",
+    "name": "La Libertad",
+    "fertiliser": 0.7035,
+    "fertiliser_quality": "buena",
+    "income": 550.9,
+    "income_quality": "buena"
+  },
+  {
+    "code": "14",
+    "name": "Lambayeque",
+    "fertiliser": 0.7355,
+    "fertiliser_quality": "buena",
+    "income": 680.6,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "15",
+    "name": "Lima",
+    "fertiliser": 0.5349,
+    "fertiliser_quality": "referencial",
+    "income": 814.1,
+    "income_quality": "buena"
+  },
+  {
+    "code": "16",
+    "name": "Loreto",
+    "fertiliser": 0.1433,
+    "fertiliser_quality": "referencial",
+    "income": 417.1,
+    "income_quality": "buena"
+  },
+  {
+    "code": "17",
+    "name": "Madre de Dios",
+    "fertiliser": 0.1992,
+    "fertiliser_quality": "referencial",
+    "income": 1109.6,
+    "income_quality": "buena"
+  },
+  {
+    "code": "18",
+    "name": "Moquegua",
+    "fertiliser": 0.5856,
+    "fertiliser_quality": "buena",
+    "income": 1008.6,
+    "income_quality": "buena"
+  },
+  {
+    "code": "19",
+    "name": "Pasco",
+    "fertiliser": 0.8714,
+    "fertiliser_quality": "buena",
+    "income": 596.6,
+    "income_quality": "buena"
+  },
+  {
+    "code": "20",
+    "name": "Piura",
+    "fertiliser": 0.7509,
+    "fertiliser_quality": "buena",
+    "income": 566.4,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "21",
+    "name": "Puno",
+    "fertiliser": 0.3702,
+    "fertiliser_quality": "buena",
+    "income": 591.4,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "22",
+    "name": "San Martin",
+    "fertiliser": 0.515,
+    "fertiliser_quality": "buena",
+    "income": 772.8,
+    "income_quality": "buena"
+  },
+  {
+    "code": "23",
+    "name": "Tacna",
+    "fertiliser": 0.8838,
+    "fertiliser_quality": "muy buena",
+    "income": 885.7,
+    "income_quality": "buena"
+  },
+  {
+    "code": "24",
+    "name": "Tumbes",
+    "fertiliser": 0.9088,
+    "fertiliser_quality": "muy buena",
+    "income": 739.3,
+    "income_quality": "muy buena"
+  },
+  {
+    "code": "25",
+    "name": "Ucayali",
+    "fertiliser": 0.3886,
+    "fertiliser_quality": "buena",
+    "income": 576.1,
+    "income_quality": "buena"
+  }
+]
