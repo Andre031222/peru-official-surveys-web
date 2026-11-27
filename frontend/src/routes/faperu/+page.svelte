@@ -51,30 +51,26 @@
 
 <svelte:head><title>faperu · {tr('acceso a las encuestas oficiales', 'access to official surveys')}</title></svelte:head>
 
-<section class="border-b">
-	<div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-[1.1fr_1fr]">
-		<div use:reveal class="min-w-0">
-			<div class="flex items-center gap-3">
-				<Logo class="size-14" />
-				<span class="rounded-full border px-3 py-1 font-mono text-xs">v0.3.0 · MIT</span>
-			</div>
-			<h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-5xl">faperu</h1>
-			<p class="mt-3 text-xl text-muted-foreground text-pretty">
-				{tr('Una sola forma de pedir las diez encuestas y censos oficiales del Perú: bajar, verificar, leer y ponderar.', "One way to ask for Peru's ten official surveys and censuses: download, verify, read and weight.")}
-			</p>
-			<CopyLine text={INSTALL} class="mt-7" />
-			<div class="mt-5 flex flex-wrap gap-3">
-				<a href={DOCS} class="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"><BookOpen class="size-4" />{tr('Documentación', 'Documentation')}</a>
-				<a href={REPO} class="inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted"><GitHubIcon />GitHub</a>
-			</div>
+<section>
+	<div class="mx-auto max-w-4xl px-4 pt-16 text-center sm:pt-20">
+		<div use:reveal><Logo class="mx-auto h-56 w-auto animate-float drop-shadow-[0_24px_30px_rgba(20,85,143,0.28)] sm:h-64" alt="faperu" /></div>
+		<p use:reveal={60} class="mt-10 text-sm font-semibold tracking-wide text-faperu">{tr('Trae los datos', 'Brings the data')} · v0.3.0 · MIT</p>
+		<h1 use:reveal={100} class="mt-3 text-5xl font-semibold tracking-tight sm:text-7xl">faperu</h1>
+		<p use:reveal={140} class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">
+			{tr('Una sola forma de pedir las diez encuestas y censos oficiales del Perú: bajar, verificar, leer y ponderar.', "One way to ask for Peru's ten official surveys and censuses: download, verify, read and weight.")}
+		</p>
+		<div use:reveal={180} class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+			<a href={DOCS} class="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:opacity-90"><BookOpen class="size-4" />{tr('Documentación', 'Documentation')}</a>
+			<a href={REPO} class="group inline-flex items-center gap-1.5 text-[15px] font-medium text-faperu underline-offset-4 hover:underline"><GitHubIcon />GitHub</a>
 		</div>
-		<div use:reveal={120} class="min-w-0">
-			<CodeBlock
-				title="faperu · 3 líneas"
-				code={'library(faperu)\ns <- fa_read("enaho", 2024, "34", file = "Sumaria-2024\\\\.")\nsurvey::svymean(~I(pobreza < 3), fa_design(s, "enaho"))'}
-				output={outSvymean}
-			/>
-		</div>
+		<div use:reveal={220} class="mx-auto mt-8 max-w-xl text-left"><CopyLine text={INSTALL} /></div>
+	</div>
+	<div use:reveal class="mx-auto mt-16 max-w-4xl px-4">
+		<CodeBlock
+			title={tr('faperu · 3 líneas', 'faperu · 3 lines')}
+			code={'library(faperu)\ns <- fa_read("enaho", 2024, "34", file = "Sumaria-2024\\\\.")\nsurvey::svymean(~I(pobreza < 3), fa_design(s, "enaho"))'}
+			output={outSvymean}
+		/>
 	</div>
 </section>
 
@@ -88,7 +84,7 @@
 		{#each steps as s, i (s.title)}
 			<div use:reveal class="grid items-start gap-8 lg:grid-cols-[1fr_1.5fr]">
 				<div class="lg:pt-6">
-					<span class="grid size-11 place-items-center rounded-xl border bg-faperu-soft text-faperu"><s.icon class="size-5" /></span>
+					<span class="grid size-11 place-items-center rounded-xl bg-faperu-soft text-faperu"><s.icon class="size-5" /></span>
 					<h3 class="mt-4 text-2xl font-semibold tracking-tight">{s.title}</h3>
 					<p class="mt-2 text-muted-foreground">{s.text}</p>
 				</div>
@@ -102,7 +98,7 @@
 	<SectionTitle label={tr('Doce funciones', 'Twelve functions')} title={tr('Todo con el prefijo fa_', 'Everything starts with fa_')} mark="fa_" />
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}
-			<div use:reveal={(i % 3) * 60} class="flex items-start gap-3 rounded-xl border bg-card p-4">
+			<div use:reveal={(i % 3) * 60} class="flex items-start gap-3 rounded-2xl bg-muted p-4">
 				<f.i class="mt-0.5 size-4 shrink-0 text-faperu" />
 				<div>
 					<code class="font-mono text-sm font-semibold">{f.f}</code>

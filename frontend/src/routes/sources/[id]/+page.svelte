@@ -43,9 +43,9 @@
 	{:else}
 		<div use:reveal class="mt-8 flex flex-col gap-6 border-b pb-10 md:flex-row md:items-end md:justify-between">
 			<div class="flex gap-5">
-				<span class="grid size-16 shrink-0 place-items-center rounded-2xl border bg-muted/50"><M.icon class="size-8" /></span>
+				<span class="grid size-16 shrink-0 place-items-center rounded-full bg-muted"><M.icon class="size-8" /></span>
 				<div>
-					<p class="font-hand text-muted-foreground">{s.acronym} · {i18n.lang === 'es' ? M.es : M.en}</p>
+					<p class="text-sm font-semibold tracking-wide text-faperu">{s.acronym} · {i18n.lang === 'es' ? M.es : M.en}</p>
 					<h1 class="mt-1 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">{s.name}</h1>
 					<p class="mt-2 text-sm text-muted-foreground">{s.agency} · {tr('Unidad', 'Unit')}: {s.unit}</p>
 				</div>
@@ -67,7 +67,7 @@
 				</div>
 				<div>
 					<h2 class="mb-3 font-semibold">{tr('Módulos por año', 'Modules by year')}</h2>
-					<div class="space-y-1.5 rounded-xl border bg-card p-4">
+					<div class="space-y-1.5 rounded-2xl bg-muted p-4">
 						{#each s.modules_by_year as [y, n], i (y)}
 							<a href="/explore?survey={s.id}&year={y}" class="grid grid-cols-[3rem_1fr_3rem] items-center gap-3 rounded-md px-1 py-0.5 text-sm hover:bg-muted">
 								<span class="font-mono tabular-nums text-muted-foreground">{y}</span>
@@ -80,7 +80,7 @@
 			</div>
 
 			<aside use:reveal={100} class="space-y-5">
-				<div class="rounded-xl border bg-card p-5">
+				<div class="rounded-2xl bg-muted p-5">
 					<div class="mb-4 flex items-center gap-2"><Scale class="size-4 text-analysis" /><h2 class="font-semibold">{tr('Diseño muestral', 'Survey design')}</h2></div>
 					{#if s.design}
 						<dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">

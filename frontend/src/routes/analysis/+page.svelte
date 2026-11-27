@@ -33,28 +33,24 @@
 
 <svelte:head><title>faperu.analysis · {tr('indicadores con su diseño muestral', 'indicators with their survey design')}</title></svelte:head>
 
-<section class="border-b">
-	<div class="mx-auto grid max-w-6xl items-center gap-10 px-4 py-16 lg:grid-cols-[1.1fr_1fr]">
-		<div use:reveal class="min-w-0">
-			<div class="flex items-center gap-3">
-				<Logo class="size-14" tone="analysis" />
-				<span class="rounded-full border px-3 py-1 font-mono text-xs">v0.1.0 · MIT</span>
-			</div>
-			<h1 class="mt-6 text-4xl font-bold tracking-tight sm:text-5xl">faperu.analysis</h1>
-			<p class="mt-3 text-xl text-muted-foreground text-pretty">
-				{tr('Convierte los datos de faperu en cifras oficiales: con su error estándar, la banda de calidad del INEI, tablas para tu artículo y mapas.', "Turns faperu's data into official figures: with their standard error, INEI's quality band, tables for your paper and maps.")}
-			</p>
-			<CopyLine text={INSTALL_ANALYSIS} class="mt-7" />
-			<div class="mt-5 flex flex-wrap gap-3">
-				<a href={DOCS_ANALYSIS} class="inline-flex h-10 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground"><BookOpen class="size-4" />{tr('Documentación', 'Documentation')}</a>
-				<a href={REPO_ANALYSIS} class="inline-flex h-10 items-center gap-2 rounded-lg border px-4 text-sm font-medium hover:bg-muted"><GitHubIcon />GitHub</a>
-			</div>
+<section>
+	<div class="mx-auto max-w-4xl px-4 pt-16 text-center sm:pt-20">
+		<div use:reveal><Logo tone="analysis" class="mx-auto h-56 w-auto animate-float drop-shadow-[0_24px_30px_rgba(15,66,111,0.3)] sm:h-64" alt="faperu.analysis" /></div>
+		<p use:reveal={60} class="mt-10 text-sm font-semibold tracking-wide text-analysis">{tr('Saca las cifras', 'Makes the figures')} · v0.1.0 · MIT</p>
+		<h1 use:reveal={100} class="mt-3 text-5xl font-semibold tracking-tight sm:text-7xl">faperu.analysis</h1>
+		<p use:reveal={140} class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">
+			{tr('Convierte los datos de faperu en cifras oficiales: con su error estándar, la banda de calidad del INEI, tablas para tu artículo y mapas.', "Turns faperu's data into official figures: with their standard error, INEI's quality band, tables for your paper and maps.")}
+		</p>
+		<div use:reveal={180} class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+			<a href={DOCS_ANALYSIS} class="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:opacity-90"><BookOpen class="size-4" />{tr('Documentación', 'Documentation')}</a>
+			<a href={REPO_ANALYSIS} class="group inline-flex items-center gap-1.5 text-[15px] font-medium text-analysis underline-offset-4 hover:underline"><GitHubIcon />GitHub</a>
 		</div>
-		<figure use:reveal={120} class="rounded-xl border bg-card p-5">
+		<div use:reveal={220} class="mx-auto mt-8 max-w-xl text-left"><CopyLine text={INSTALL_ANALYSIS} /></div>
+	</div>
+	<div use:reveal class="mx-auto mt-16 max-w-4xl px-4">
+		<figure class="rounded-[2rem] bg-muted p-6">
 			<img src="/img/map_poverty.png" alt={tr('Mapa de pobreza monetaria 2024 por departamento', 'Monetary poverty by department, 2024')} class="mx-auto h-[26rem] w-auto object-contain" width="840" height="1200" />
-			<figcaption class="mt-3 text-center text-sm text-muted-foreground">
-				<code class="font-mono break-all text-foreground">fpa_map(fpa_indicator("pobreza_monetaria", 2024, by = "department"))</code>
-			</figcaption>
+			<figcaption class="mt-3 text-center text-sm text-muted-foreground"><code class="font-mono break-all text-foreground">fpa_map(fpa_indicator("pobreza_monetaria", 2024, by = "department"))</code></figcaption>
 		</figure>
 	</div>
 </section>
@@ -68,7 +64,7 @@
 	/>
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
 		{#each bands as b, i (b.q)}
-			<div use:reveal={i * 70} class="rounded-xl border bg-card p-5">
+			<div use:reveal={i * 70} class="rounded-2xl bg-muted p-5">
 				<span class="block h-1.5 w-10 rounded-full {b.c}"></span>
 				<p class="mt-4 font-semibold first-letter:uppercase">{b.q}</p>
 				<p class="font-mono text-sm text-muted-foreground">CV {b.cv}</p>
@@ -90,7 +86,7 @@
 	/>
 	<div class="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
 		<div use:reveal><CodeBlock title={tr('pobreza por departamento', 'poverty by department')} code={'p <- fpa_indicator("pobreza_monetaria", 2024, by = "department")\np'} output={outIndicator} /></div>
-		<figure use:reveal={100} class="rounded-xl border bg-card p-4">
+		<figure use:reveal={100} class="rounded-2xl bg-muted p-4">
 			<img src="/img/map_anaemia.png" alt={tr('Mapa de anemia infantil 2024', 'Child anaemia map 2024')} class="mx-auto h-96 w-auto object-contain" width="840" height="1200" loading="lazy" />
 			<figcaption class="mt-2 text-center text-sm text-muted-foreground">{tr('Anemia de 6 a 35 meses, ENDES 2024', 'Anaemia, 6-35 months, ENDES 2024')}</figcaption>
 		</figure>
@@ -101,7 +97,7 @@
 	<SectionTitle label={tr('Siete funciones', 'Seven functions')} title={tr('Todo con el prefijo fpa_', 'Everything starts with fpa_')} mark="fpa_" />
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}
-			<div use:reveal={(i % 3) * 60} class="flex items-start gap-3 rounded-xl border bg-card p-4">
+			<div use:reveal={(i % 3) * 60} class="flex items-start gap-3 rounded-2xl bg-muted p-4">
 				<f.i class="mt-0.5 size-4 shrink-0 text-analysis" />
 				<div>
 					<code class="font-mono text-sm font-semibold">{f.f}</code>

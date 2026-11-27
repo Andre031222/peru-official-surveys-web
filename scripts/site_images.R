@@ -11,8 +11,8 @@ writeLines(capture.output(print(fa_catalog("enaho", 2024), n = 6)), file.path(da
 writeLines(capture.output(print(fa_surveys())), file.path(dat, "out_surveys.txt"))
 
 maps <- list(
-  list(id = "pobreza_monetaria", file = "map_poverty", pal = c("#fff1ee", "#8c1d18")),
-  list(id = "anemia_6_35", file = "map_anaemia", pal = c("#eef4fb", "#1f4e79"))
+  list(id = "pobreza_monetaria", file = "map_poverty", pal = c("#e8f0f8", "#0f426f")),
+  list(id = "anemia_6_35", file = "map_anaemia", pal = c("#e3f5f6", "#0b6e7c"))
 )
 for (m in maps) {
   e <- suppressWarnings(suppressMessages(fpa_indicator(m$id, 2024, by = "department")))

@@ -5,7 +5,7 @@
 [![License: MIT](https://img.shields.io/badge/License-MIT-337AB7?style=flat-square)](LICENSE.md)
 [![Rust](https://img.shields.io/badge/Backend-Rust_%2F_axum-B7410E?style=flat-square&logo=rust&logoColor=white)](backend/)
 [![SvelteKit](https://img.shields.io/badge/Frontend-SvelteKit_3-FF3E00?style=flat-square&logo=svelte&logoColor=white)](frontend/)
-[![Package: faperu](https://img.shields.io/badge/Package-faperu-8C1D18?style=flat-square)](https://github.com/Andre031222/peru-official-surveys-r)
+[![Package: faperu](https://img.shields.io/badge/Package-faperu-17A4AE?style=flat-square)](https://github.com/Andre031222/peru-official-surveys-r)
 
 The web site of [faperu](https://github.com/Andre031222/peru-official-surveys-r), the R package
 that downloads, reads and weights ten Peruvian official surveys and censuses. It shows the

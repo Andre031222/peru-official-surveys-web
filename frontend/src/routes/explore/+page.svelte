@@ -111,8 +111,8 @@
 <svelte:head><title>{tr('Explorar módulos', 'Explore modules')} · faperu</title></svelte:head>
 
 <section class="mx-auto max-w-6xl px-4 pt-14">
-	<p class="font-hand text-muted-foreground">{tr('Sin instalar nada', 'Without installing anything')}</p>
-	<h1 class="mt-1 text-4xl font-bold tracking-tight">{tr('Explorar módulos', 'Explore modules')}</h1>
+	<p class="text-sm font-semibold tracking-wide text-faperu">{tr("Sin instalar nada", "Without installing anything")}</p>
+	<h1 class="mt-2 text-5xl font-semibold tracking-tight">{tr('Explorar módulos', 'Explore modules')}</h1>
 	<p class="mt-2 max-w-2xl text-muted-foreground">
 		{tr(
 			'Busca entre todos los módulos del catálogo y copia el código R que los lee. Sin importar tildes ni mayúsculas: "poblacion" encuentra "Población".',

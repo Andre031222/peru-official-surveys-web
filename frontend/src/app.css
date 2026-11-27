@@ -1,47 +1,54 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
-@import '@fontsource/kalam/400.css';
 
 /* Dark mode follows the `dark` class on <html>, set by the theme toggle. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Neutral shadcn-style palette; red is faperu, blue is faperu.analysis. */
+/* Palette taken from the two logos: faperu goes from teal #17A4AE to blue
+   #14558F, faperu.analysis from navy #0F426F to petrol #08728C. Neutrals
+   carry a touch of that blue so the logos sit naturally on them. */
 :root {
 	--background: oklch(1 0 0);
-	--foreground: oklch(0.145 0 0);
+	--foreground: oklch(0.2 0.02 245);
 	--card: oklch(1 0 0);
-	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
-	--border: oklch(0.922 0 0);
-	--primary: oklch(0.205 0 0);
-	--primary-foreground: oklch(0.985 0 0);
-	--faperu: oklch(0.47 0.16 27);
-	--faperu-soft: oklch(0.96 0.02 27);
-	--analysis: oklch(0.42 0.1 250);
-	--analysis-soft: oklch(0.96 0.02 250);
-	--ok: oklch(0.55 0.14 150);
-	--code: oklch(0.18 0 0);
-	--code-foreground: oklch(0.93 0 0);
+	--muted: oklch(0.967 0.006 230);
+	--muted-foreground: oklch(0.52 0.02 240);
+	--border: oklch(0.915 0.008 230);
+	--primary: oklch(0.43 0.11 250);
+	--primary-foreground: oklch(0.99 0 0);
+	--faperu: oklch(0.58 0.1 205);
+	--faperu-soft: oklch(0.95 0.025 205);
+	--analysis: oklch(0.42 0.09 245);
+	--analysis-soft: oklch(0.95 0.02 245);
+	--brand-from: #17a4ae;
+	--brand-to: #14558f;
+	--ok: oklch(0.55 0.13 160);
+	--warn: oklch(0.7 0.15 70);
+	--bad: oklch(0.58 0.19 25);
+	--code: oklch(0.2 0.03 245);
+	--code-foreground: oklch(0.94 0.01 230);
 	--radius: 0.625rem;
 	color-scheme: light;
 }
 
 .dark {
-	--background: oklch(0.145 0 0);
-	--foreground: oklch(0.985 0 0);
-	--card: oklch(0.18 0 0);
-	--muted: oklch(0.24 0 0);
-	--muted-foreground: oklch(0.708 0 0);
-	--border: oklch(1 0 0 / 11%);
-	--primary: oklch(0.922 0 0);
-	--primary-foreground: oklch(0.205 0 0);
-	--faperu: oklch(0.68 0.17 27);
-	--faperu-soft: oklch(0.26 0.05 27);
-	--analysis: oklch(0.72 0.11 250);
-	--analysis-soft: oklch(0.26 0.04 250);
-	--ok: oklch(0.72 0.15 150);
-	--code: oklch(0.11 0 0);
+	--background: oklch(0.16 0.015 245);
+	--foreground: oklch(0.97 0.005 230);
+	--card: oklch(0.2 0.018 245);
+	--muted: oklch(0.25 0.02 245);
+	--muted-foreground: oklch(0.72 0.02 235);
+	--border: oklch(0.9 0.02 230 / 12%);
+	--primary: oklch(0.74 0.11 200);
+	--primary-foreground: oklch(0.18 0.03 245);
+	--faperu: oklch(0.76 0.11 200);
+	--faperu-soft: oklch(0.3 0.05 210);
+	--analysis: oklch(0.74 0.09 240);
+	--analysis-soft: oklch(0.29 0.05 245);
+	--brand-from: #3cc6cc;
+	--brand-to: #5b9be0;
+	--ok: oklch(0.74 0.14 160);
+	--code: oklch(0.13 0.02 245);
 	color-scheme: dark;
 }
 
@@ -59,21 +66,29 @@
 	--color-analysis: var(--analysis);
 	--color-analysis-soft: var(--analysis-soft);
 	--color-ok: var(--ok);
+	--color-warn: var(--warn);
+	--color-bad: var(--bad);
 	--color-code: var(--code);
 	--color-code-foreground: var(--code-foreground);
 	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
-	--font-hand: 'Kalam', cursive;
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-xl: calc(var(--radius) + 4px);
 	--animate-marquee: marquee 40s linear infinite;
 	--animate-blink: blink 1s step-end infinite;
+	--animate-float: float 6s ease-in-out infinite;
 }
 
 @keyframes marquee {
 	to {
 		transform: translateX(-50%);
+	}
+}
+
+@keyframes float {
+	50% {
+		transform: translateY(-10px);
 	}
 }
 
@@ -106,6 +121,13 @@
 	}
 	::selection {
 		background: var(--faperu-soft);
+	}
+	/* The two-colour gradient of the logos, for a highlighted word. */
+	.text-brand {
+		background: linear-gradient(120deg, var(--brand-from), var(--brand-to));
+		-webkit-background-clip: text;
+		background-clip: text;
+		color: transparent;
 	}
 }
 
