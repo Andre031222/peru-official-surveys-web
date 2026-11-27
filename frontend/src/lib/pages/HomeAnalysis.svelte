@@ -57,7 +57,7 @@
 	/>
 	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 		{#each INDICATORS.slice(0, 4) as ind, i (ind.id)}
-			<a use:reveal={i * 60} href="/indicators#{ind.id}" class="rounded-[1.75rem] bg-muted p-6 transition-colors hover:bg-faperu-soft">
+			<a use:reveal={i * 60} href="/indicators#{ind.id}" class="rounded-2xl bg-muted p-6 transition-colors hover:bg-faperu-soft">
 				<div class="flex items-center justify-between text-sm"><ind.icon class="size-5 text-faperu" /><span class="text-muted-foreground">{ind.survey} 2024</span></div>
 				<p class="mt-6 text-5xl font-semibold tracking-tight tabular-nums">{i18n.num(ind.ours, 2)}<span class="text-2xl text-muted-foreground">%</span></p>
 				<p class="mt-2 font-medium">{i18n.lang === 'es' ? ind.es : ind.en}</p>
@@ -73,7 +73,7 @@
 	<SectionTitle label={tr('Mapas', 'Maps')} title={tr('Del microdato al mapa, en una línea.', 'From microdata to map, in one line.')} mark={tr('en una línea.', 'in one line.')} />
 	<div class="grid gap-4 md:grid-cols-2">
 		{#each [{ src: '/img/map_poverty.png', t: tr('Pobreza monetaria', 'Monetary poverty'), s: 'ENAHO 2024', c: 'fpa_map(fpa_indicator("pobreza_monetaria", 2024, by = "department"))' }, { src: '/img/map_anaemia.png', t: tr('Anemia, 6 a 35 meses', 'Anaemia, 6-35 months'), s: 'ENDES 2024', c: 'fpa_map(fpa_indicator("anemia_6_35", 2024, by = "department"))' }] as m, i (m.src)}
-			<figure use:reveal={i * 100} class="rounded-[2rem] bg-muted p-8">
+			<figure use:reveal={i * 100} class="rounded-2xl bg-muted p-8">
 				<figcaption><p class="text-xl font-semibold">{m.t}</p><p class="text-sm text-muted-foreground">{m.s}</p></figcaption>
 				<img src={m.src} alt={m.t} class="mx-auto mt-6 h-96 w-auto object-contain" loading="lazy" width="840" height="1200" />
 				<code class="mt-6 block rounded-xl bg-background px-3 py-2 font-mono text-xs break-all text-code-foreground">{m.c}</code>
@@ -91,7 +91,7 @@
 <!-- Quality and tools -->
 <section class="mx-auto max-w-6xl px-4 pt-20">
 	<div class="grid gap-4 md:grid-cols-6">
-		<div use:reveal class="rounded-[1.75rem] bg-muted p-8 md:col-span-3">
+		<div use:reveal class="rounded-2xl bg-muted p-8 md:col-span-3">
 			<Gauge class="size-6 text-faperu" />
 			<h3 class="mt-4 text-2xl font-semibold tracking-tight">{tr('La calidad del INEI.', "INEI's quality bands.")}</h3>
 			<p class="mt-2 text-muted-foreground">{tr('Según el coeficiente de variación de cada estimación.', 'From the coefficient of variation of each estimate.')}</p>
@@ -106,7 +106,7 @@
 			</div>
 		</div>
 		{#each [{ i: Link2, t: tr('Une encuestas.', 'Link surveys.'), d: tr('Por departamento o distrito y año, en el marco del Censo 2017.', 'By department or district and year, on the 2017 Census frame.') }, { i: Table, t: tr('Tablas para tu artículo.', 'Tables for your paper.'), d: tr('En LaTeX o Markdown, con la nota de calidad.', 'In LaTeX or Markdown, with the quality note.') }, { i: MapIcon, t: tr('Mapas listos.', 'Ready maps.'), d: tr('Con los límites del INEI, guardados en caché.', 'On INEI boundaries, cached.') }] as c, i (c.t)}
-			<div use:reveal={i * 80} class="rounded-[1.75rem] bg-muted p-8 md:col-span-3">
+			<div use:reveal={i * 80} class="rounded-2xl bg-muted p-8 md:col-span-3">
 				<c.i class="size-6 text-faperu" />
 				<h3 class="mt-4 text-xl font-semibold tracking-tight">{c.t}</h3>
 				<p class="mt-2 text-muted-foreground">{c.d}</p>
@@ -115,15 +115,15 @@
 	</div>
 </section>
 
-<!-- Sister package -->
+<!-- Where the data comes from. -->
 <section class="mx-auto max-w-6xl px-4 pt-20">
-	<a use:reveal href={sibling.url} class="group grid items-center gap-8 overflow-hidden rounded-[2rem] bg-muted p-10 md:grid-cols-[1fr_auto] md:p-14">
+	<a use:reveal href={sibling.url} class="group grid items-center gap-8 overflow-hidden rounded-2xl bg-muted p-10 md:grid-cols-[1fr_auto] md:p-14">
 		<div>
-			<p class="text-sm font-semibold tracking-wide text-[#17a4ae]">{tr('Paquete hermano', 'Sister package')}</p>
-			<h2 class="mt-2 text-4xl font-semibold tracking-tight">faperu</h2>
+			<p class="eyebrow">{tr('Antes del análisis', 'Before the analysis')}</p>
+			<h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{tr('¿Necesitas los datos? Empieza con faperu.', 'Need the data? Start with faperu.')}</h2>
 			<p class="mt-3 max-w-lg text-lg text-muted-foreground">{tr('De donde vienen los datos: diez encuestas y censos oficiales, descargados, verificados y listos para ponderar.', 'Where the data comes from: ten official surveys and censuses, downloaded, verified and ready to weight.')}</p>
-			<span class="mt-5 inline-flex items-center gap-0.5 text-[15px] font-medium text-[#17a4ae] group-hover:underline">{tr('Ir al sitio', 'Go to its site')}<ChevronRight class="size-4" /></span>
+			<span class="mt-5 inline-flex items-center gap-0.5 text-[15px] font-medium text-faperu group-hover:underline">{tr('Ir al sitio', 'Go to its site')}<ChevronRight class="size-4" /></span>
 		</div>
-		<Logo class="mx-auto h-56 w-auto drop-shadow-[0_20px_25px_rgba(20,85,143,0.25)] transition-transform group-hover:scale-[1.03]" alt="" />
+		<Logo class="mx-auto h-56 w-auto transition-transform" alt="" />
 	</a>
 </section>

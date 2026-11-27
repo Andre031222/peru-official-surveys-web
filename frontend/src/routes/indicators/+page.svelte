@@ -13,7 +13,7 @@
 
 <section class="mx-auto max-w-6xl px-4 pt-16">
 	<div use:reveal class="max-w-3xl">
-		<p class="text-sm font-semibold tracking-wide text-faperu">{tr('Indicadores listos', 'Ready indicators')}</p>
+		<p class="eyebrow">{tr('Indicadores listos', 'Ready indicators')}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">
 			{tr('Siete indicadores,', 'Seven indicators,')} <span class="text-brand">{tr('verificados.', 'checked.')}</span>
 		</h1>
@@ -27,7 +27,7 @@
 
 	<div class="mt-12 grid gap-4 md:grid-cols-2">
 		{#each INDICATORS as ind, i (ind.id)}
-			<article use:reveal={(i % 2) * 80} id={ind.id} class="scroll-mt-28 rounded-[1.75rem] bg-muted p-7">
+			<article use:reveal={(i % 2) * 80} id={ind.id} class="scroll-mt-28 rounded-2xl bg-muted p-7">
 				<div class="flex items-start justify-between gap-4">
 					<div class="flex items-center gap-3">
 						<span class="grid size-11 place-items-center rounded-2xl bg-background"><ind.icon class="size-5 text-faperu" /></span>

@@ -45,7 +45,7 @@
 			<div class="flex gap-5">
 				<span class="grid size-16 shrink-0 place-items-center rounded-full bg-muted"><M.icon class="size-8" /></span>
 				<div>
-					<p class="text-sm font-semibold tracking-wide text-faperu">{s.acronym} · {i18n.lang === 'es' ? M.es : M.en}</p>
+					<p class="eyebrow">{s.acronym} · {i18n.lang === 'es' ? M.es : M.en}</p>
 					<h1 class="mt-1 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">{s.name}</h1>
 					<p class="mt-2 text-sm text-muted-foreground">{s.agency} · {tr('Unidad', 'Unit')}: {s.unit}</p>
 				</div>

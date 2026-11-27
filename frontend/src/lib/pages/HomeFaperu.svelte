@@ -84,8 +84,8 @@
 	<div class="mx-auto max-w-5xl px-4">
 		<SectionTitle
 			label={tr('Diez fuentes', 'Ten sources')}
-			title={tr('Todo el Perú oficial, en un solo catálogo.', 'All of official Peru, in one catalog.')}
-			mark={tr('en un solo catálogo.', 'in one catalog.')}
+			title={tr('Diez fuentes oficiales, una misma forma de usarlas.', 'Ten official sources, one way to use them.')}
+			mark={tr('una misma forma de usarlas.', 'one way to use them.')}
 		/>
 	</div>
 	<div class="overflow-hidden py-2">
@@ -109,7 +109,7 @@
 <section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle label={tr('Comprobado, no supuesto', 'Checked, not assumed')} title={tr('Rápido. Exacto. Seguro.', 'Fast. Exact. Safe.')} mark={tr('Exacto.', 'Exact.')} />
 	<div class="grid gap-4 md:grid-cols-6">
-		<div use:reveal class="rounded-[1.75rem] bg-muted p-8 md:col-span-4">
+		<div use:reveal class="rounded-2xl bg-muted p-8 md:col-span-4">
 			<Gauge class="size-6 text-faperu" />
 			<h3 class="mt-4 text-2xl font-semibold tracking-tight">{tr('Lee solo lo que usas.', 'Read only what you use.')}</h3>
 			<p class="mt-2 text-muted-foreground">{tr('8 de las 1425 columnas del módulo de empleo de la ENAHO 2024.', '8 of the 1425 columns of the ENAHO 2024 employment module.')}</p>
@@ -123,7 +123,7 @@
 				{/each}
 			</div>
 		</div>
-		<div use:reveal={80} class="flex flex-col justify-between rounded-[1.75rem] bg-muted p-8 md:col-span-2">
+		<div use:reveal={80} class="flex flex-col justify-between rounded-2xl bg-muted p-8 md:col-span-2">
 			<FileCheck class="size-6 text-ok" />
 			<div>
 				<p class="mt-8 text-6xl font-semibold tracking-tight"><CountUp value={757} /></p>
@@ -131,7 +131,7 @@
 			</div>
 		</div>
 		{#each [{ i: ShieldCheck, t: tr('Descarga segura.', 'Safe download.'), d: tr('Cuatro a la vez, reanuda los cortes y comprueba cada archivo con SHA-256.', 'Four at a time, resumes broken transfers and checks every file with SHA-256.') }, { i: Scale, t: tr('Diseño verificado.', 'Verified design.'), d: tr('Factor, estrato y conglomerado revisados en las fichas técnicas del INEI.', "Weight, strata and cluster checked against INEI's technical sheets.") }, { i: MapPin, t: tr('Ubigeo armonizado.', 'Harmonised ubigeo.'), d: tr('Códigos de 2004 a 2025 llevados a los 1874 distritos del Censo 2017.', 'Codes from 2004 to 2025 moved to the 1874 districts of the 2017 Census.') }] as c, i (c.t)}
-			<div use:reveal={i * 80} class="rounded-[1.75rem] bg-muted p-8 md:col-span-2">
+			<div use:reveal={i * 80} class="rounded-2xl bg-muted p-8 md:col-span-2">
 				<c.i class="size-6 text-faperu" />
 				<h3 class="mt-4 text-xl font-semibold tracking-tight">{c.t}</h3>
 				<p class="mt-2 text-muted-foreground">{c.d}</p>
@@ -151,7 +151,7 @@
 	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 		{#each examples as e, i (e.q)}
 			{@const M = meta(e.survey)}
-			<a use:reveal={i * 70} href="/explore?q={e.q}&survey={e.survey}&year={e.year}&open=1" class="group flex flex-col rounded-[1.75rem] bg-muted p-6 transition-colors hover:bg-faperu-soft">
+			<a use:reveal={i * 70} href="/explore?q={e.q}&survey={e.survey}&year={e.year}&open=1" class="group flex flex-col rounded-2xl bg-muted p-6 transition-colors hover:bg-faperu-soft">
 				<span class="grid size-12 place-items-center rounded-2xl bg-background"><M.icon class="size-6 text-faperu" /></span>
 				<p class="mt-6 text-lg font-semibold">{e.t}</p>
 				<p class="text-sm text-muted-foreground">{e.s}</p>
@@ -161,15 +161,15 @@
 	</div>
 </section>
 
-<!-- Sister package -->
+<!-- The next step: analysing the data. -->
 <section class="mx-auto max-w-6xl px-4 pt-20">
-	<a use:reveal href={sibling.url} class="group grid items-center gap-8 overflow-hidden rounded-[2rem] bg-muted p-10 md:grid-cols-[1fr_auto] md:p-14">
+	<a use:reveal href={sibling.url} class="group grid items-center gap-8 overflow-hidden rounded-2xl bg-muted p-10 md:grid-cols-[1fr_auto] md:p-14">
 		<div>
-			<p class="text-sm font-semibold tracking-wide text-analysis">{tr('Paquete hermano', 'Sister package')}</p>
-			<h2 class="mt-2 text-4xl font-semibold tracking-tight">faperu.analysis</h2>
+			<p class="eyebrow">{tr('El siguiente paso', 'The next step')}</p>
+			<h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{tr('¿Ya tienes los datos? Analízalos con faperu.analysis.', 'Got the data? Analyse it with faperu.analysis.')}</h2>
 			<p class="mt-3 max-w-lg text-lg text-muted-foreground">{tr('Cuando ya tienes los datos: indicadores con su error estándar, la calidad del INEI, tablas para tu artículo y mapas.', 'Once you have the data: indicators with their standard error, INEI quality bands, tables for your paper and maps.')}</p>
 			<span class="mt-5 inline-flex items-center gap-0.5 text-[15px] font-medium text-analysis group-hover:underline">{tr('Ir al sitio', 'Go to its site')}<ChevronRight class="size-4" /></span>
 		</div>
-		<Logo tone="analysis" class="mx-auto h-56 w-auto drop-shadow-[0_20px_25px_rgba(15,66,111,0.28)] transition-transform group-hover:scale-[1.03]" alt="" />
+		<Logo tone="analysis" class="mx-auto h-56 w-auto transition-transform" alt="" />
 	</a>
 </section>

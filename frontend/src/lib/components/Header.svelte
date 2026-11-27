@@ -55,7 +55,7 @@
 				{#if theme.current === 'dark'}<Sun class="size-[18px]" />{:else}<Moon class="size-[18px]" />{/if}
 			</button>
 			<a href={site.repo} class="{icon} hidden sm:grid" aria-label="GitHub"><GitHubIcon size={18} /></a>
-			<a href="/#install" class="ml-2 hidden h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex">
+			<a href="/#install" class="ml-2 hidden h-9 items-center rounded-[var(--btn-radius)] bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex">
 				{tr('Instalar', 'Install')}
 			</a>
 			<button type="button" class="{icon} lg:hidden" aria-expanded={open} aria-label="Menu" onclick={() => (open = !open)}>
@@ -72,9 +72,9 @@
 			<a href={site.docs} class="flex items-center gap-2 border-b py-3 text-lg font-medium"><BookOpen class="size-5" />{tr('Funciones', 'Reference')}</a>
 			<a href={sibling.url} class="mt-4 flex items-center gap-3 rounded-2xl bg-muted p-3 font-medium">
 				<Logo tone={sibling.tone} class="h-10 w-auto" alt="" />
-				<span>{sibling.name}<span class="block text-sm font-normal text-muted-foreground">{tr('Paquete hermano', 'Sister package')}</span></span>
+				<span>{sibling.name}<span class="block text-sm font-normal text-muted-foreground">{tr('Del mismo proyecto', 'Same project')}</span></span>
 			</a>
-			<a href="/#install" onclick={() => (open = false)} class="mt-4 flex h-11 items-center justify-center rounded-full bg-primary font-medium text-primary-foreground">{tr('Instalar', 'Install')}</a>
+			<a href="/#install" onclick={() => (open = false)} class="mt-4 flex h-11 items-center justify-center rounded-[var(--btn-radius)] bg-primary font-medium text-primary-foreground">{tr('Instalar', 'Install')}</a>
 		</nav>
 	{/if}
 </header>

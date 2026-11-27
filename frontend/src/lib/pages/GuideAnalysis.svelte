@@ -31,7 +31,7 @@
 
 <section class="mx-auto max-w-5xl px-4 pt-16">
 	<div use:reveal class="max-w-3xl">
-		<p class="text-sm font-semibold tracking-wide text-faperu">{tr('Guía', 'Guide')}</p>
+		<p class="eyebrow">{tr('Guía', 'Guide')}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Cómo se usa faperu.analysis', 'How to use faperu.analysis')}</h1>
 		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">{tr('Estimaciones con su precisión, la calidad del INEI, indicadores listos, uniones entre encuestas y mapas.', "Estimates with their precision, INEI quality bands, ready indicators, links across surveys and maps.")}</p>
 	</div>

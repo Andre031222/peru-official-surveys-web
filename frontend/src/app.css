@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '@fontsource-variable/geist';
 @import '@fontsource-variable/geist-mono';
+@import '@fontsource-variable/source-serif-4';
 
 /* Dark mode follows the `dark` class on <html>, set by the theme toggle. */
 @custom-variant dark (&:where(.dark, .dark *));
@@ -67,6 +68,38 @@
 	color-scheme: dark;
 }
 
+/* Each site has its own character, set here once and picked up by every
+   component through these variables and the .eyebrow / .display classes.
+   faperu is a data tool: square corners, mono labels, a dot grid.
+   faperu.analysis is a statistical bulletin: serif titles, paper tone,
+   soft corners and thin rules. */
+.site-faperu {
+	--radius-xl: 0.375rem;
+	--radius-2xl: 0.5rem;
+	--btn-radius: 0.375rem;
+	--display: var(--font-sans);
+	--display-weight: 650;
+	--display-tracking: -0.035em;
+}
+.site-analysis {
+	--radius-xl: 0.75rem;
+	--radius-2xl: 1rem;
+	--btn-radius: 9999px;
+	--display: var(--font-serif);
+	--display-weight: 600;
+	--display-tracking: -0.015em;
+	--background: oklch(0.985 0.007 85);
+	--muted: oklch(1 0 0);
+	--card: oklch(1 0 0);
+	--border: oklch(0.9 0.012 80);
+}
+.dark.site-analysis {
+	--background: oklch(0.17 0.02 250);
+	--muted: oklch(0.21 0.025 250);
+	--card: oklch(0.21 0.025 250);
+	--border: oklch(0.9 0.02 230 / 13%);
+}
+
 /* faperu.analysis: navy to petrol, from its logo. The `faperu` tokens are the
    accent of whichever site is showing. */
 .site-analysis {
@@ -113,6 +146,7 @@
 	--color-code-muted: var(--code-muted);
 	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+	--font-serif: 'Source Serif 4 Variable', Georgia, serif;
 	--radius-lg: var(--radius);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-xl: calc(var(--radius) + 4px);
@@ -164,6 +198,40 @@
 		background: var(--faperu-soft);
 	}
 	/* The two-colour gradient of the logos, for a highlighted word. */
+	h1,
+	h2,
+	h3 {
+		font-family: var(--display);
+		font-weight: var(--display-weight);
+		letter-spacing: var(--display-tracking);
+	}
+	/* Small label above a title: mono capitals on faperu, serif italic on analysis. */
+	.eyebrow {
+		color: var(--faperu);
+		font-size: 0.875rem;
+		font-weight: 600;
+	}
+	.site-faperu .eyebrow {
+		font-family: var(--font-mono);
+		font-size: 0.75rem;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+	}
+	.site-analysis .eyebrow {
+		font-family: var(--font-serif);
+		font-style: italic;
+		font-size: 1rem;
+		font-weight: 500;
+	}
+	/* On the bulletin, grey tiles become white cards with a thin rule. */
+	.site-analysis .bg-muted {
+		border: 1px solid var(--border);
+	}
+	/* faperu's hero sits on a faint dot grid, like graph paper. */
+	.dot-grid {
+		background-image: radial-gradient(color-mix(in oklch, var(--foreground) 14%, transparent) 1px, transparent 1px);
+		background-size: 22px 22px;
+	}
 	.text-brand {
 		background: linear-gradient(120deg, var(--brand-from), var(--brand-to));
 		-webkit-background-clip: text;

@@ -15,7 +15,7 @@
 </script>
 
 <div use:reveal class="mb-10 {align === 'center' ? 'mx-auto max-w-3xl text-center' : 'max-w-3xl'}">
-	<p class="mb-3 text-sm font-semibold tracking-wide text-faperu">{label}</p>
+	<p class="mb-3 eyebrow">{label}</p>
 	<h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">
 		{parts[0]}{#if parts.length > 1}<span class="text-brand">{mark}</span>{parts[1]}{/if}
 	</h2>

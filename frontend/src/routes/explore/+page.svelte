@@ -124,7 +124,7 @@
 <section class="mx-auto max-w-6xl px-4 pt-14">
 	<div class="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
 		<div class="max-w-2xl">
-			<p class="text-sm font-semibold tracking-wide text-faperu">{tr('Sin instalar nada', 'Without installing anything')}</p>
+			<p class="eyebrow">{tr('Sin instalar nada', 'Without installing anything')}</p>
 			<h1 class="mt-3 text-5xl font-semibold tracking-tight sm:text-6xl">{tr('Explorar', 'Explore')} <span class="text-brand">{tr('los datos.', 'the data.')}</span></h1>
 			<p class="mt-4 text-lg text-muted-foreground">
 				{tr(
@@ -188,7 +188,7 @@
 		</div>
 	</div>
 
-	<ul class="mt-4 divide-y overflow-hidden rounded-[1.5rem] border bg-card">
+	<ul class="mt-4 divide-y overflow-hidden rounded-xl border bg-card">
 		{#each items as m (key(m))}
 			{@const M = meta(m.survey)}
 			{@const open = openKey === key(m)}
@@ -213,7 +213,7 @@
 							type="button"
 							onclick={() => toggle(m)}
 							aria-expanded={open}
-							class="ml-1 inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-medium transition-colors {open ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-faperu-soft'}"
+							class="ml-1 inline-flex h-9 items-center gap-1.5 rounded-[var(--btn-radius)] px-4 text-xs font-medium transition-colors {open ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-faperu-soft'}"
 						>
 							<Code class="size-3.5" />{tr('Código R', 'R code')}
 						</button>

@@ -49,7 +49,7 @@
 
 <section class="mx-auto max-w-5xl px-4 pt-16">
 	<div use:reveal class="max-w-3xl">
-		<p class="text-sm font-semibold tracking-wide text-faperu">{tr('Guía', 'Guide')}</p>
+		<p class="eyebrow">{tr('Guía', 'Guide')}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Cómo se usa faperu', 'How to use faperu')}</h1>
 		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">{tr('Tres pasos que sirven para cualquiera de las diez fuentes: encontrar el módulo, leer solo lo que usas y ponderar con el diseño muestral.', "Three steps that work for any of the ten sources: find the module, read only what you use and weight it with the survey design.")}</p>
 	</div>
