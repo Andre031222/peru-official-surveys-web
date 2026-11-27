@@ -107,7 +107,7 @@ install.packages("redatamx")           # 2017 Census: fa_redatam()`;
 			</div>
 			<div class="grid items-start gap-4 rounded-2xl border bg-card p-5 lg:grid-cols-[1fr_1.6fr]">
 				<div><p class="flex items-center gap-2 font-semibold"><Check class="size-4 text-faperu" />CRAN</p>
-				<p class="mt-2 text-sm text-muted-foreground">{tr('En camino a CRAN. Cuando lo acepte bastará con install.packages("faperu").', 'On its way to CRAN. Once accepted, install.packages("faperu") will be enough.')}</p></div>
+				<p class="mt-2 text-sm text-muted-foreground">{tr('En revisión en CRAN. Cuando lo acepten bastará con install.packages("faperu").', 'Under review at CRAN. Once accepted, install.packages("faperu") will be enough.')}</p></div>
 				<div><CodeBlock title={tr('pronto', 'soon')} code={'install.packages("faperu")'} /></div>
 			</div>
 		</div>
