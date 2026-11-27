@@ -1,6 +1,6 @@
-# Real images and console output for the web site, made with faperu.analysis.
+# Real images and console output for the web site, made with faperu.
 # Run from the root of this repository: Rscript scripts/site_images.R
-suppressPackageStartupMessages({ library(faperu); library(faperu.analysis); library(ggplot2) })
+suppressPackageStartupMessages({ library(faperu); library(ggplot2) })
 options(survey.lonely.psu = "adjust", faperu.progress = FALSE, width = 92)
 if (nzchar(Sys.getenv("FAPERU_LOCAL"))) fa_cache(Sys.getenv("FAPERU_LOCAL"))
 img <- "frontend/static/img"
@@ -15,9 +15,9 @@ maps <- list(
   list(id = "anemia_6_35", file = "map_anaemia", pal = c("#e3f5f6", "#0b6e7c"))
 )
 for (m in maps) {
-  e <- suppressWarnings(suppressMessages(fpa_indicator(m$id, 2024, by = "department")))
+  e <- suppressWarnings(suppressMessages(fa_indicator(m$id, 2024, by = "department")))
   if (m$id == "pobreza_monetaria") writeLines(capture.output(print(e, n = 8)), file.path(dat, "out_indicator.txt"))
-  g <- suppressWarnings(fpa_map(e, title = NULL))
+  g <- suppressWarnings(fa_map(e, title = NULL))
   g <- g + scale_fill_gradient(low = m$pal[1], high = m$pal[2], labels = function(v) paste0(round(100 * v), "%"),
                                name = NULL) +
     theme_void(base_family = "sans") +
@@ -31,7 +31,7 @@ for (m in maps) {
 }
 
 png(file.path(img, "plot_estimate.png"), 1100, 900, res = 150, bg = "transparent")
-e <- suppressWarnings(suppressMessages(fpa_indicator("pobreza_monetaria", 2024, by = "department")))
+e <- suppressWarnings(suppressMessages(fa_indicator("pobreza_monetaria", 2024, by = "department")))
 plot(e, main = "")
 dev.off()
 cat("done\n")
