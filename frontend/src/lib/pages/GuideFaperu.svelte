@@ -82,7 +82,7 @@
 	</div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle label={tr('Doce funciones', 'Twelve functions')} title={tr('Todo con el prefijo fa_', 'Everything starts with fa_')} mark="fa_" />
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}

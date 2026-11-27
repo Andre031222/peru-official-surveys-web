@@ -153,7 +153,7 @@
 		{/each}
 	</div>
 
-	<div class="sticky top-[4.5rem] z-20 -mx-4 mt-8 border-b bg-background px-4 py-3">
+	<div class="sticky top-16 z-20 -mx-4 mt-8 border-b bg-background px-4 py-3">
 		<div class="grid gap-2 md:grid-cols-[1fr_auto_auto_auto_auto]">
 			<label class="relative">
 				<span class="sr-only">{tr('Buscar', 'Search')}</span>

@@ -63,7 +63,7 @@
 	</div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle
 		label={tr('Datos reales, 2024', 'Real data, 2024')}
 		title={tr('Del microdato al mapa', 'From microdata to map')}
@@ -78,7 +78,7 @@
 	</div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle label={tr('Siete funciones', 'Seven functions')} title={tr('Todo con el prefijo fpa_', 'Everything starts with fpa_')} mark="fpa_" />
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}

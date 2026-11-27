@@ -12,18 +12,18 @@
 	let scrolled = $state(false);
 
 	const active = (href: string) => (href === '/' ? page.url.pathname === '/' : page.url.pathname.startsWith(href));
-	const icon = 'grid size-10 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground';
+	const icon = 'grid size-9 place-items-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground';
 </script>
 
 <svelte:window onscroll={() => (scrolled = scrollY > 8)} />
 
 <header class="sticky top-0 z-40 bg-background transition-shadow {scrolled ? 'shadow-[0_1px_0_var(--border)]' : ''}">
-	<div class="mx-auto flex h-[4.5rem] max-w-6xl items-center gap-6 px-4">
+	<div class="mx-auto flex h-16 max-w-6xl items-center gap-6 px-4">
 		<!-- Brand: the real logo, large enough to read. -->
 		<a href="/" class="flex shrink-0 items-center gap-3" aria-label={site.name}>
-			<Logo tone={site.tone} class="h-12 w-auto" alt="" />
+			<Logo tone={site.tone} class="h-10 w-auto" alt="" />
 			<span class="flex flex-col leading-tight">
-				<span class="text-lg font-semibold tracking-tight">{site.name}</span>
+				<span class="text-base font-semibold tracking-tight">{site.name}</span>
 				<span class="text-[11px] font-medium text-muted-foreground">v{site.version} · R</span>
 			</span>
 		</a>
@@ -33,12 +33,12 @@
 				<a
 					href={l.href}
 					aria-current={active(l.href) ? 'page' : undefined}
-					class="rounded-full px-4 py-2 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
+					class="rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground aria-[current=page]:bg-muted aria-[current=page]:text-foreground"
 				>
 					{i18n.lang === 'es' ? l.es : l.en}
 				</a>
 			{/each}
-			<a href={site.docs} class="flex items-center gap-1 rounded-full px-4 py-2 text-[15px] font-medium text-muted-foreground transition-colors hover:text-foreground">
+			<a href={site.docs} class="flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
 				{tr('Funciones', 'Reference')}<ArrowUpRight class="size-3.5" />
 			</a>
 		</nav>
@@ -55,7 +55,7 @@
 				{#if theme.current === 'dark'}<Sun class="size-[18px]" />{:else}<Moon class="size-[18px]" />{/if}
 			</button>
 			<a href={site.repo} class="{icon} hidden sm:grid" aria-label="GitHub"><GitHubIcon size={18} /></a>
-			<a href="/#install" class="ml-2 hidden h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex">
+			<a href="/#install" class="ml-2 hidden h-9 items-center rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex">
 				{tr('Instalar', 'Install')}
 			</a>
 			<button type="button" class="{icon} lg:hidden" aria-expanded={open} aria-label="Menu" onclick={() => (open = !open)}>

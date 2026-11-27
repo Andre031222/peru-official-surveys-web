@@ -48,7 +48,7 @@
 </section>
 
 <!-- Same as INEI -->
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle
 		label={tr('Verificado contra el INEI', 'Checked against INEI')}
 		title={tr('Las mismas cifras que publica el INEI.', 'The same figures INEI publishes.')}
@@ -69,7 +69,7 @@
 </section>
 
 <!-- Maps -->
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle label={tr('Mapas', 'Maps')} title={tr('Del microdato al mapa, en una línea.', 'From microdata to map, in one line.')} mark={tr('en una línea.', 'in one line.')} />
 	<div class="grid gap-4 md:grid-cols-2">
 		{#each [{ src: '/img/map_poverty.png', t: tr('Pobreza monetaria', 'Monetary poverty'), s: 'ENAHO 2024', c: 'fpa_map(fpa_indicator("pobreza_monetaria", 2024, by = "department"))' }, { src: '/img/map_anaemia.png', t: tr('Anemia, 6 a 35 meses', 'Anaemia, 6-35 months'), s: 'ENDES 2024', c: 'fpa_map(fpa_indicator("anemia_6_35", 2024, by = "department"))' }] as m, i (m.src)}
@@ -83,13 +83,13 @@
 </section>
 
 <!-- See it work -->
-<section class="mx-auto max-w-5xl px-4 pt-28">
+<section class="mx-auto max-w-5xl px-4 pt-20">
 	<SectionTitle label={tr('Así se usa', 'How it looks')} title={tr('Cada cifra, con su calidad.', 'Every figure, with its quality.')} mark={tr('con su calidad.', 'with its quality.')} lead={tr('Salida real de R.', 'Real R output.')} />
 	<div use:reveal><Terminal {steps} /></div>
 </section>
 
 <!-- Quality and tools -->
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<div class="grid gap-4 md:grid-cols-6">
 		<div use:reveal class="rounded-[1.75rem] bg-muted p-8 md:col-span-3">
 			<Gauge class="size-6 text-faperu" />
@@ -116,7 +116,7 @@
 </section>
 
 <!-- Sister package -->
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<a use:reveal href={sibling.url} class="group grid items-center gap-8 overflow-hidden rounded-[2rem] bg-muted p-10 md:grid-cols-[1fr_auto] md:p-14">
 		<div>
 			<p class="text-sm font-semibold tracking-wide text-[#17a4ae]">{tr('Paquete hermano', 'Sister package')}</p>

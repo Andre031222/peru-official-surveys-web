@@ -69,7 +69,7 @@
 </section>
 
 <!-- See it work -->
-<section class="mx-auto max-w-5xl px-4 pt-28">
+<section class="mx-auto max-w-5xl px-4 pt-20">
 	<SectionTitle
 		label={tr('Así se usa', 'How it looks')}
 		title={tr('De la encuesta a la cifra, sin pelear con archivos.', 'From survey to figure, without fighting files.')}
@@ -80,7 +80,7 @@
 </section>
 
 <!-- Sources -->
-<section class="pt-28">
+<section class="pt-20">
 	<div class="mx-auto max-w-5xl px-4">
 		<SectionTitle
 			label={tr('Diez fuentes', 'Ten sources')}
@@ -106,7 +106,7 @@
 </section>
 
 <!-- Why trust it -->
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle label={tr('Comprobado, no supuesto', 'Checked, not assumed')} title={tr('Rápido. Exacto. Seguro.', 'Fast. Exact. Safe.')} mark={tr('Exacto.', 'Exact.')} />
 	<div class="grid gap-4 md:grid-cols-6">
 		<div use:reveal class="rounded-[1.75rem] bg-muted p-8 md:col-span-4">
@@ -141,7 +141,7 @@
 </section>
 
 <!-- Explorer preview -->
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle
 		label={tr('Explorar los datos', 'Explore the data')}
 		title={tr('Encuentra el módulo y copia el código.', 'Find the module and copy the code.')}
@@ -162,7 +162,7 @@
 </section>
 
 <!-- Sister package -->
-<section class="mx-auto max-w-6xl px-4 pt-28">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<a use:reveal href={sibling.url} class="group grid items-center gap-8 overflow-hidden rounded-[2rem] bg-muted p-10 md:grid-cols-[1fr_auto] md:p-14">
 		<div>
 			<p class="text-sm font-semibold tracking-wide text-analysis">{tr('Paquete hermano', 'Sister package')}</p>
