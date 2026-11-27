@@ -77,7 +77,7 @@ cd peru-official-surveys-web/deploy
 docker compose up -d --build
 ```
 
-The two containers listen only on `127.0.0.1:8080` (faperu) and `127.0.0.1:8081` (analysis), runs as a non-root user with a read-only file
+The two containers listen only on `127.0.0.1:8080` (faperu) and `127.0.0.1:8081` (analysis), run as a non-root user with a read-only file
 system, and takes the catalog from the `main` branch of faperu at build time (change
 `FAPERU_REF` for a tag). Put [Caddy](https://caddyserver.com/) in front with
 [`deploy/Caddyfile`](deploy/Caddyfile) for HTTPS; replace the example domain with yours.
