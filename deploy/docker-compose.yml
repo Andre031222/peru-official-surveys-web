@@ -1,14 +1,27 @@
 # On the VPS: docker compose up -d --build
-# The app listens only on localhost; Caddy in front gives HTTPS.
+# Two sites from one image; both listen only on localhost and Caddy in front
+# gives HTTPS. Set the two public addresses in `args`.
+x-common: &common
+  build:
+    context: ..
+    args:
+      FAPERU_REF: main
+      FAPERU_URL: https://faperu.example.org
+      ANALYSIS_URL: https://analysis.faperu.example.org
+  image: faperu-web
+  restart: unless-stopped
+  read_only: true
+  security_opt:
+    - no-new-privileges:true
+
 services:
-  web:
-    build:
-      context: ..
-      args:
-        FAPERU_REF: main
-    restart: unless-stopped
+  faperu:
+    <<: *common
     ports:
       - "127.0.0.1:8080:8080"
-    read_only: true
-    security_opt:
-      - no-new-privileges:true
+  analysis:
+    <<: *common
+    environment:
+      FAPERU_STATIC: /srv/site-analysis
+    ports:
+      - "127.0.0.1:8081:8080"

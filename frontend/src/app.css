@@ -26,8 +26,15 @@
 	--ok: oklch(0.55 0.13 160);
 	--warn: oklch(0.7 0.15 70);
 	--bad: oklch(0.58 0.19 25);
-	--code: oklch(0.2 0.03 245);
-	--code-foreground: oklch(0.94 0.01 230);
+	--code: oklch(0.975 0.006 230);
+	--code-foreground: oklch(0.25 0.03 245);
+	--code-muted: oklch(0.55 0.02 240);
+	--tok-c: oklch(0.6 0.02 240);
+	--tok-s: oklch(0.5 0.13 150);
+	--tok-f: oklch(0.52 0.12 205);
+	--tok-k: oklch(0.45 0.13 260);
+	--tok-n: oklch(0.55 0.14 55);
+	--tok-o: oklch(0.55 0.02 240);
 	--radius: 0.625rem;
 	color-scheme: light;
 }
@@ -49,8 +56,41 @@
 	--brand-to: #5b9be0;
 	--ok: oklch(0.74 0.14 160);
 	--code: oklch(0.13 0.02 245);
+	--code-foreground: oklch(0.93 0.01 230);
+	--code-muted: oklch(0.65 0.02 235);
+	--tok-c: oklch(0.6 0.02 240);
+	--tok-s: oklch(0.8 0.12 150);
+	--tok-f: oklch(0.8 0.11 195);
+	--tok-k: oklch(0.8 0.09 255);
+	--tok-n: oklch(0.82 0.12 75);
+	--tok-o: oklch(0.7 0.01 240);
 	color-scheme: dark;
 }
+
+/* faperu.analysis: navy to petrol, from its logo. The `faperu` tokens are the
+   accent of whichever site is showing. */
+.site-analysis {
+	--primary: oklch(0.36 0.08 245);
+	--faperu: oklch(0.45 0.09 230);
+	--faperu-soft: oklch(0.95 0.02 230);
+	--brand-from: #0f426f;
+	--brand-to: #0b7c8f;
+}
+.dark.site-analysis {
+	--primary: oklch(0.75 0.09 215);
+	--faperu: oklch(0.76 0.09 215);
+	--faperu-soft: oklch(0.29 0.05 235);
+	--brand-from: #6aa8e8;
+	--brand-to: #3cc6cc;
+}
+
+/* Tokens of the R highlighter (lib/highlight.ts). */
+.tok-c { color: var(--tok-c); font-style: italic; }
+.tok-s { color: var(--tok-s); }
+.tok-f { color: var(--tok-f); font-weight: 600; }
+.tok-k { color: var(--tok-k); }
+.tok-n { color: var(--tok-n); }
+.tok-o { color: var(--tok-o); }
 
 @theme inline {
 	--color-background: var(--background);
@@ -70,6 +110,7 @@
 	--color-bad: var(--bad);
 	--color-code: var(--code);
 	--color-code-foreground: var(--code-foreground);
+	--color-code-muted: var(--code-muted);
 	--font-sans: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
 	--font-mono: 'Geist Mono Variable', ui-monospace, monospace;
 	--radius-lg: var(--radius);

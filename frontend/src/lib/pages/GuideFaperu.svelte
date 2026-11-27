@@ -1,12 +1,8 @@
 <script lang="ts">
-	import { ArrowRight, BookOpen, Database, Download, FileCheck, MapPin, RefreshCw, Scale, Search } from '@lucide/svelte';
-	import { DOCS, INSTALL, REPO } from '#lib/api.ts';
+	import { ArrowRight, Database, Download, FileCheck, MapPin, RefreshCw, Scale, Search } from '@lucide/svelte';
 	import { tr } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/reveal.ts';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
-	import CopyLine from '#lib/components/CopyLine.svelte';
-	import GitHubIcon from '#lib/components/GitHubIcon.svelte';
-	import Logo from '#lib/components/Logo.svelte';
 	import SectionTitle from '#lib/components/SectionTitle.svelte';
 	import outCatalog from '#lib/data/out_catalog.txt?raw';
 	import outSvymean from '#lib/data/out_svymean.txt?raw';
@@ -49,23 +45,15 @@
 	]);
 </script>
 
-<svelte:head><title>faperu · {tr('acceso a las encuestas oficiales', 'access to official surveys')}</title></svelte:head>
+<svelte:head><title>{tr('Guía', 'Guide')} · faperu</title></svelte:head>
 
-<section>
-	<div class="mx-auto max-w-4xl px-4 pt-16 text-center sm:pt-20">
-		<div use:reveal><Logo class="mx-auto h-56 w-auto animate-float drop-shadow-[0_24px_30px_rgba(20,85,143,0.28)] sm:h-64" alt="faperu" /></div>
-		<p use:reveal={60} class="mt-10 text-sm font-semibold tracking-wide text-faperu">{tr('Trae los datos', 'Brings the data')} · v0.3.0 · MIT</p>
-		<h1 use:reveal={100} class="mt-3 text-5xl font-semibold tracking-tight sm:text-7xl">faperu</h1>
-		<p use:reveal={140} class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">
-			{tr('Una sola forma de pedir las diez encuestas y censos oficiales del Perú: bajar, verificar, leer y ponderar.', "One way to ask for Peru's ten official surveys and censuses: download, verify, read and weight.")}
-		</p>
-		<div use:reveal={180} class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-			<a href={DOCS} class="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:opacity-90"><BookOpen class="size-4" />{tr('Documentación', 'Documentation')}</a>
-			<a href={REPO} class="group inline-flex items-center gap-1.5 text-[15px] font-medium text-faperu underline-offset-4 hover:underline"><GitHubIcon />GitHub</a>
-		</div>
-		<div use:reveal={220} class="mx-auto mt-8 max-w-xl text-left"><CopyLine text={INSTALL} /></div>
+<section class="mx-auto max-w-5xl px-4 pt-16">
+	<div use:reveal class="max-w-3xl">
+		<p class="text-sm font-semibold tracking-wide text-faperu">{tr('Guía', 'Guide')}</p>
+		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Cómo se usa faperu', 'How to use faperu')}</h1>
+		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">{tr('Tres pasos que sirven para cualquiera de las diez fuentes: encontrar el módulo, leer solo lo que usas y ponderar con el diseño muestral.', "Three steps that work for any of the ten sources: find the module, read only what you use and weight it with the survey design.")}</p>
 	</div>
-	<div use:reveal class="mx-auto mt-16 max-w-4xl px-4">
+	<div use:reveal={100} class="mt-10">
 		<CodeBlock
 			title={tr('faperu · 3 líneas', 'faperu · 3 lines')}
 			code={'library(faperu)\ns <- fa_read("enaho", 2024, "34", file = "Sumaria-2024\\\\.")\nsurvey::svymean(~I(pobreza < 3), fa_design(s, "enaho"))'}

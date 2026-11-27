@@ -1,6 +1,6 @@
-# faperu web: the site of Peru's official surveys in R
+# faperu web: the sites of faperu and faperu.analysis
 
-**Home page, module explorer and R code builder for the faperu package**
+**Two sites from one code base: one per R package, each with its own logo, colours and pages**
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-337AB7?style=flat-square)](LICENSE.md)
 [![Rust](https://img.shields.io/badge/Backend-Rust_%2F_axum-B7410E?style=flat-square&logo=rust&logoColor=white)](backend/)
@@ -19,18 +19,18 @@ lists anything the package cannot download.
 
 ## What it does
 
-| Page | What it shows |
-|---|---|
-| `/` | The faperu family: what the two packages do, the ten sources, real maps and the official figures they reproduce |
-| `/faperu` and `/analysis` | One page per package: install line, how it works with real R output, and every function |
-| `/explore` | Search across every module (case and accent insensitive), filter by source, year and format, and get the R code for a module, with the columns you want |
-| `/sources` and `/sources/{id}` | Each source: years, modules per year, verified survey design and the document behind it |
+The two packages go to different journals, so each has its own site. They share the code, the Rust
+API and the look, and link to each other.
 
-Spanish first, English one click away; light and dark themes (the new theme opens as a circle
-from the button); works on a phone. Design in the shadcn style with Tailwind CSS 4, the Geist and
-Kalam typefaces and Lucide icons, all bundled (no font or icon CDN). The maps and the console
-output on the site are real: they were made with faperu and faperu.analysis from the 2024
-microdata (`frontend/static/img/`, `frontend/src/lib/data/`).
+| Site | Build | Pages |
+|---|---|---|
+| **faperu** (teal, from its logo) | `npm run build:faperu` → `frontend/build/faperu` | `/` home, `/guide`, `/sources` and `/sources/{id}`, `/explore` (search the 3092 modules and copy the R code, with one-click examples) |
+| **faperu.analysis** (navy) | `npm run build:analysis` → `frontend/build/analysis` | `/` home, `/guide`, `/indicators` (the seven indicators against INEI's 2024 figures) |
+
+Both: Spanish first and English one click away; light and dark themes, with code and terminal
+in the colours of each theme; install box with GitHub today and CRAN once the package is there;
+works on a phone. Tailwind CSS 4, Geist and Lucide icons, all bundled. The logos are in
+`frontend/static/img/`; the maps and console output are real, made with `scripts/site_images.R`.
 
 ## Layout
 
@@ -65,7 +65,8 @@ FAPERU_CATALOG=../../faperu/inst/catalog FAPERU_ADDR=127.0.0.1:8099 cargo run
 # 2. Front end with hot reload; /api is forwarded to the API
 cd frontend
 npm install
-npm run dev
+npm run dev            # faperu
+npm run dev:analysis   # faperu.analysis
 ```
 
 ## Deploy on a VPS
@@ -76,7 +77,7 @@ cd peru-official-surveys-web/deploy
 docker compose up -d --build
 ```
 
-The container listens only on `127.0.0.1:8080`, runs as a non-root user with a read-only file
+The two containers listen only on `127.0.0.1:8080` (faperu) and `127.0.0.1:8081` (analysis), runs as a non-root user with a read-only file
 system, and takes the catalog from the `main` branch of faperu at build time (change
 `FAPERU_REF` for a tag). Put [Caddy](https://caddyserver.com/) in front with
 [`deploy/Caddyfile`](deploy/Caddyfile) for HTTPS; replace the example domain with yours.
@@ -90,8 +91,8 @@ deploy/bundle.sh ../faperu                       # builds dist/faperu-web
 rsync -a dist/faperu-web/ user@vps:/opt/faperu-web/
 # on the VPS, once:
 sudo useradd --system faperu
-sudo cp /opt/faperu-web/faperu-web.service /etc/systemd/system/
-sudo systemctl daemon-reload && sudo systemctl enable --now faperu-web
+sudo cp /opt/faperu-web/faperu-web@.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now faperu-web@faperu faperu-web@analysis
 ```
 
 The binary has no runtime dependencies beyond the C library; the systemd unit runs it as an
@@ -102,7 +103,7 @@ unprivileged user with the file system read-only. Caddy in front gives HTTPS, as
 | Variable | Default | Meaning |
 |---|---|---|
 | `FAPERU_CATALOG` | `../../faperu/inst/catalog` | Folder with the catalog YAML files |
-| `FAPERU_STATIC` | `../frontend/build` | Built front end |
+| `FAPERU_STATIC` | `../frontend/build/faperu` | Built site to serve (`build/faperu` or `build/analysis`) |
 | `FAPERU_ADDR` | `127.0.0.1:8080` | Address to listen on |
 | `RUST_LOG` | `info,tower_http=warn` | Log level |
 

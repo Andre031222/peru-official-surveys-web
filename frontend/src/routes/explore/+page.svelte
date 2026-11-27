@@ -15,6 +15,7 @@
 	let survey = $state(params.get('survey') ?? '');
 	let year = $state(params.get('year') ?? '');
 	let format = $state(params.get('format') ?? '');
+	let autoOpen = params.get('open') === '1';
 
 	let sources = $state<SurveySummary[]>([]);
 	let items = $state<ModuleEntry[]>([]);
@@ -30,6 +31,12 @@
 	const key = (m: ModuleEntry) => `${m.survey}|${m.year}|${m.series}|${m.period}|${m.module}`;
 	// Searches in Spanish work in both languages: the catalog is in Spanish.
 	const ideas = ['pobreza', 'vivienda', 'empleo', 'anemia', 'violencia', 'matricula'];
+	const examples = $derived([
+		{ q: 'sumaria', survey: 'enaho', year: 2024, t: tr('Pobreza y gasto', 'Poverty and spending'), s: 'ENAHO 2024' },
+		{ q: 'anemia', survey: 'endes', year: 2024, t: tr('Anemia y talla', 'Anaemia and height'), s: 'ENDES 2024' },
+		{ q: 'empleo', survey: 'epen', year: 2024, t: tr('Empleo e ingresos', 'Employment and income'), s: 'EPEN 2024' },
+		{ q: 'matricula', survey: 'escale', year: 2025, t: tr('Matrícula escolar', 'School enrolment'), s: 'Censo Educativo 2025' }
+	]);
 
 	const years = $derived.by(() => {
 		const s = sources.find((x) => x.id === survey);
@@ -69,6 +76,10 @@
 			});
 			items = offset ? [...items, ...r.items] : r.items;
 			total = r.total;
+			if (autoOpen && items.length) {
+				autoOpen = false;
+				toggle(items[0]);
+			}
 		} catch (e) {
 			failed = (e as Error).message;
 		} finally {
@@ -111,16 +122,38 @@
 <svelte:head><title>{tr('Explorar módulos', 'Explore modules')} · faperu</title></svelte:head>
 
 <section class="mx-auto max-w-6xl px-4 pt-14">
-	<p class="text-sm font-semibold tracking-wide text-faperu">{tr("Sin instalar nada", "Without installing anything")}</p>
-	<h1 class="mt-2 text-5xl font-semibold tracking-tight">{tr('Explorar módulos', 'Explore modules')}</h1>
-	<p class="mt-2 max-w-2xl text-muted-foreground">
-		{tr(
-			'Busca entre todos los módulos del catálogo y copia el código R que los lee. Sin importar tildes ni mayúsculas: "poblacion" encuentra "Población".',
-			'Search every module of the catalog and copy the R code that reads it. Case and accents do not matter; the catalog is in Spanish.'
-		)}
-	</p>
+	<div class="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
+		<div class="max-w-2xl">
+			<p class="text-sm font-semibold tracking-wide text-faperu">{tr('Sin instalar nada', 'Without installing anything')}</p>
+			<h1 class="mt-3 text-5xl font-semibold tracking-tight sm:text-6xl">{tr('Explorar', 'Explore')} <span class="text-brand">{tr('los datos.', 'the data.')}</span></h1>
+			<p class="mt-4 text-lg text-muted-foreground">
+				{tr(
+					'Busca entre los 3092 módulos de las diez fuentes y copia el código R que los lee. Sin tildes ni mayúsculas: "poblacion" encuentra "Población".',
+					'Search the 3,092 modules of the ten sources and copy the R code that reads them. Case and accents do not matter; the catalog is in Spanish.'
+				)}
+			</p>
+		</div>
+	</div>
 
-	<div class="sticky top-16 z-20 -mx-4 mt-8 border-b bg-background px-4 py-3">
+	<!-- One click shows a real search with its code already open. -->
+	<div class="mt-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+		{#each examples as e (e.q)}
+			{@const M = meta(e.survey)}
+			<a
+				href="/explore?q={e.q}&survey={e.survey}&year={e.year}&open=1"
+				data-sveltekit-reload
+				class="group flex items-center gap-4 rounded-2xl bg-muted p-4 transition-colors hover:bg-faperu-soft"
+			>
+				<span class="grid size-12 shrink-0 place-items-center rounded-xl bg-background"><M.icon class="size-6 text-faperu" /></span>
+				<span class="min-w-0">
+					<span class="block font-semibold">{e.t}</span>
+					<span class="block truncate text-sm text-muted-foreground">{e.s} · “{e.q}”</span>
+				</span>
+			</a>
+		{/each}
+	</div>
+
+	<div class="sticky top-[4.5rem] z-20 -mx-4 mt-8 border-b bg-background px-4 py-3">
 		<div class="grid gap-2 md:grid-cols-[1fr_auto_auto_auto_auto]">
 			<label class="relative">
 				<span class="sr-only">{tr('Buscar', 'Search')}</span>
@@ -155,13 +188,13 @@
 		</div>
 	</div>
 
-	<ul class="mt-4 divide-y rounded-xl border bg-card">
+	<ul class="mt-4 divide-y overflow-hidden rounded-[1.5rem] border bg-card">
 		{#each items as m (key(m))}
 			{@const M = meta(m.survey)}
 			{@const open = openKey === key(m)}
 			<li class={open ? 'bg-muted/40' : ''}>
 				<div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-					<span class="hidden size-9 shrink-0 place-items-center rounded-lg border bg-background sm:grid"><M.icon class="size-4" /></span>
+					<span class="hidden size-11 shrink-0 place-items-center rounded-xl bg-muted sm:grid"><M.icon class="size-5 text-faperu" /></span>
 					<div class="min-w-0 flex-1">
 						<p class="font-medium">
 							{m.name.trim()}
@@ -180,7 +213,7 @@
 							type="button"
 							onclick={() => toggle(m)}
 							aria-expanded={open}
-							class="ml-1 inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors {open ? 'bg-primary text-primary-foreground' : 'border hover:bg-muted'}"
+							class="ml-1 inline-flex h-9 items-center gap-1.5 rounded-full px-4 text-xs font-medium transition-colors {open ? 'bg-primary text-primary-foreground' : 'bg-muted hover:bg-faperu-soft'}"
 						>
 							<Code class="size-3.5" />{tr('Código R', 'R code')}
 						</button>

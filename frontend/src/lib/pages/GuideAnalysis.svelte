@@ -1,12 +1,8 @@
 <script lang="ts">
-	import { BookOpen, ChartColumn, Gauge, Link2, Map as MapIcon, Sparkles, Table } from '@lucide/svelte';
-	import { DOCS_ANALYSIS, INSTALL_ANALYSIS, REPO_ANALYSIS } from '#lib/api.ts';
+	import { ChartColumn, Gauge, Link2, Map as MapIcon, Sparkles, Table } from '@lucide/svelte';
 	import { tr } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/reveal.ts';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
-	import CopyLine from '#lib/components/CopyLine.svelte';
-	import GitHubIcon from '#lib/components/GitHubIcon.svelte';
-	import Logo from '#lib/components/Logo.svelte';
 	import SectionTitle from '#lib/components/SectionTitle.svelte';
 	import outUnemployment from '#lib/data/out_unemployment.txt?raw';
 	import outIndicator from '#lib/data/out_indicator.txt?raw';
@@ -31,27 +27,16 @@
 	]);
 </script>
 
-<svelte:head><title>faperu.analysis · {tr('indicadores con su diseño muestral', 'indicators with their survey design')}</title></svelte:head>
+<svelte:head><title>{tr('Guía', 'Guide')} · faperu.analysis</title></svelte:head>
 
-<section>
-	<div class="mx-auto max-w-4xl px-4 pt-16 text-center sm:pt-20">
-		<div use:reveal><Logo tone="analysis" class="mx-auto h-56 w-auto animate-float drop-shadow-[0_24px_30px_rgba(15,66,111,0.3)] sm:h-64" alt="faperu.analysis" /></div>
-		<p use:reveal={60} class="mt-10 text-sm font-semibold tracking-wide text-analysis">{tr('Saca las cifras', 'Makes the figures')} · v0.1.0 · MIT</p>
-		<h1 use:reveal={100} class="mt-3 text-5xl font-semibold tracking-tight sm:text-7xl">faperu.analysis</h1>
-		<p use:reveal={140} class="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">
-			{tr('Convierte los datos de faperu en cifras oficiales: con su error estándar, la banda de calidad del INEI, tablas para tu artículo y mapas.', "Turns faperu's data into official figures: with their standard error, INEI's quality band, tables for your paper and maps.")}
-		</p>
-		<div use:reveal={180} class="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-			<a href={DOCS_ANALYSIS} class="inline-flex h-11 items-center gap-2 rounded-full bg-primary px-6 text-[15px] font-medium text-primary-foreground hover:opacity-90"><BookOpen class="size-4" />{tr('Documentación', 'Documentation')}</a>
-			<a href={REPO_ANALYSIS} class="group inline-flex items-center gap-1.5 text-[15px] font-medium text-analysis underline-offset-4 hover:underline"><GitHubIcon />GitHub</a>
-		</div>
-		<div use:reveal={220} class="mx-auto mt-8 max-w-xl text-left"><CopyLine text={INSTALL_ANALYSIS} /></div>
+<section class="mx-auto max-w-5xl px-4 pt-16">
+	<div use:reveal class="max-w-3xl">
+		<p class="text-sm font-semibold tracking-wide text-faperu">{tr('Guía', 'Guide')}</p>
+		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Cómo se usa faperu.analysis', 'How to use faperu.analysis')}</h1>
+		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">{tr('Estimaciones con su precisión, la calidad del INEI, indicadores listos, uniones entre encuestas y mapas.', "Estimates with their precision, INEI quality bands, ready indicators, links across surveys and maps.")}</p>
 	</div>
-	<div use:reveal class="mx-auto mt-16 max-w-4xl px-4">
-		<figure class="rounded-[2rem] bg-muted p-6">
-			<img src="/img/map_poverty.png" alt={tr('Mapa de pobreza monetaria 2024 por departamento', 'Monetary poverty by department, 2024')} class="mx-auto h-[26rem] w-auto object-contain" width="840" height="1200" />
-			<figcaption class="mt-3 text-center text-sm text-muted-foreground"><code class="font-mono break-all text-foreground">fpa_map(fpa_indicator("pobreza_monetaria", 2024, by = "department"))</code></figcaption>
-		</figure>
+	<div use:reveal={100} class="mt-10">
+		<CodeBlock title={tr('del dato al mapa', 'from data to map')} code={'library(faperu.analysis)\np <- fpa_indicator("pobreza_monetaria", 2024, by = "department")\nfpa_table(p, format = "latex")   # table for the paper\nfpa_map(p)                       # map on INEI boundaries'} />
 	</div>
 </section>
 

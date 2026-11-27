@@ -3,6 +3,9 @@ import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
+// One code base, two sites: VITE_SITE=analysis builds faperu.analysis.
+const site = process.env.VITE_SITE === 'analysis' ? 'analysis' : 'faperu';
+
 export default defineConfig({
 	plugins: [
 		tailwindcss(),
@@ -13,7 +16,7 @@ export default defineConfig({
 			},
 			// A single-page app served by the Rust backend: every route that is
 			// not a file falls back to 200.html, and the data comes from /api.
-			adapter: adapter({ fallback: '200.html', precompress: true })
+			adapter: adapter({ pages: `build/${site}`, fallback: '200.html', precompress: true })
 		})
 	],
 	server: {

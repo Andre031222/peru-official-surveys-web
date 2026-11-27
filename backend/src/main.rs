@@ -35,7 +35,7 @@ async fn main() -> Result<()> {
         .init();
 
     let catalog_dir = PathBuf::from(setting("FAPERU_CATALOG", "../../faperu/inst/catalog"));
-    let static_dir = PathBuf::from(setting("FAPERU_STATIC", "../frontend/build"));
+    let static_dir = PathBuf::from(setting("FAPERU_STATIC", "../frontend/build/faperu"));
     let addr = setting("FAPERU_ADDR", "127.0.0.1:8080");
 
     let catalog = catalog::Catalog::load(&catalog_dir)?;
