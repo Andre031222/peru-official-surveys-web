@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 
 use crate::catalog::{Catalog, Survey};
 
-pub const INSTALL: &str = "remotes::install_github(\"Andre031222/peru-official-surveys-r\")";
+pub const INSTALL: &str = "install.packages(\"faperu\", repos = c(\"https://faperu.ftorres.org/r\", \"https://cloud.r-project.org\"))";
 
 #[derive(Debug, Deserialize)]
 pub struct Request {
@@ -121,8 +121,11 @@ pub fn build(cat: &Catalog, req: &Request) -> Result<Snippet, String> {
             .filter(|w| !w.starts_with("re:"))
             .collect();
         code.push_str(&format!(
-            "\n# Survey design (weight {}), ready for the survey package\nd <- fa_design(x, {})\n",
+            "\n# Survey design (weight {}), ready for the survey package\nd <- fa_design(x, {})\n\
+             # Only one territory? Give it to the design, do not filter the rows first:\n\
+             # d <- fa_design(x, {}, territory = \"Puno\")   # or \"21\", \"2101\", \"210101\"\n",
             weights.join(" or "),
+            q(&s.id),
             q(&s.id)
         ));
         "If fa_read() says the module has several data files, add file = \"part of its name\"."

@@ -1,5 +1,5 @@
 // Real department estimates for 2024, written by scripts/site_images.R with
-// faperu.analysis (estimate, 95% interval, CV and INEI quality band).
+// faperu (estimate, 95% interval, CV and INEI quality band).
 import povertyCsv from '#lib/data/map_poverty.csv?raw';
 import anaemiaCsv from '#lib/data/map_anaemia.csv?raw';
 

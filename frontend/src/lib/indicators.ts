@@ -1,6 +1,6 @@
-// The seven ready indicators of faperu.analysis and the official INEI 2024
-// figures they reproduce (README of faperu.analysis, sources in
-// fpa_indicators()$source).
+// The seven ready indicators of faperu and the official INEI 2024
+// figures they reproduce (README of faperu, sources in
+// fa_indicators()$source).
 import { Briefcase, HeartPulse, House, Tractor } from '@lucide/svelte';
 
 export const INDICATORS = [

@@ -100,8 +100,7 @@ export const api = {
 };
 
 export const REPO = 'https://github.com/Andre031222/peru-official-surveys-r';
-export const REPO_ANALYSIS = 'https://github.com/Andre031222/peru-survey-indicators-r';
-export const DOCS = 'https://andre031222.github.io/peru-official-surveys-r/';
-export const DOCS_ANALYSIS = 'https://andre031222.github.io/peru-survey-indicators-r/';
-export const INSTALL = 'remotes::install_github("Andre031222/peru-official-surveys-r")';
-export const INSTALL_ANALYSIS = 'remotes::install_github("Andre031222/peru-survey-indicators-r")';
+export const DOCS = '/docs/';
+// The official route: faperu's own R repository, from any R or RStudio.
+export const INSTALL = 'install.packages("faperu", repos = c("https://faperu.ftorres.org/r",\n                                    "https://cloud.r-project.org"))';
+export const INSTALL_GITHUB = 'install.packages("remotes")\nremotes::install_github("Andre031222/peru-official-surveys-r")';

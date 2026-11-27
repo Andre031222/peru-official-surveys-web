@@ -3,7 +3,7 @@
 
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-const TOKEN = /(#[^\n]*)|("(?:\\.|[^"\\])*")|\b(fa_[a-z_]+|fpa_[a-z_]+)(?=\()|\b([A-Za-z_.][\w.]*)(?=\()|\b(\d+(?:\.\d+)?)\b|(<-|::|~)/g;
+const TOKEN = /(#[^\n]*)|("(?:\\.|[^"\\])*")|\b(fa_[a-z_]+|fa_[a-z_]+)(?=\()|\b([A-Za-z_.][\w.]*)(?=\()|\b(\d+(?:\.\d+)?)\b|(<-|::|~)/g;
 
 export function highlightR(code: string): string {
 	let out = '';

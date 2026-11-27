@@ -4,7 +4,6 @@
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/reveal.ts';
 	import { meta } from '#lib/sources.ts';
-	import { sibling } from '#lib/site.ts';
 	import Hero from '#lib/components/Hero.svelte';
 	import Terminal from '#lib/components/Terminal.svelte';
 	import SectionTitle from '#lib/components/SectionTitle.svelte';
@@ -176,13 +175,13 @@
 
 <!-- The next step: analysing the data. -->
 <section class="mx-auto max-w-6xl px-4 pt-20">
-	<a use:reveal href={sibling.url} class="group grid items-center gap-8 overflow-hidden rounded-2xl bg-muted p-10 md:grid-cols-[1fr_auto] md:p-14">
+	<a use:reveal href="/analysis" class="group grid items-center gap-8 overflow-hidden rounded-2xl bg-muted p-10 md:grid-cols-[1fr_auto] md:p-14">
 		<div>
 			<p class="eyebrow">{tr('El siguiente paso', 'The next step')}</p>
-			<h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{tr('¿Ya tienes los datos? Analízalos con faperu.analysis.', 'Got the data? Analyse it with faperu.analysis.')}</h2>
+			<h2 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">{tr('¿Ya tienes los datos? Analízalos aquí mismo.', 'Got the data? Analyse it right here.')}</h2>
 			<p class="mt-3 max-w-lg text-lg text-muted-foreground">{tr('Cuando ya tienes los datos: indicadores con su error estándar, la calidad del INEI, tablas para tu artículo y mapas.', 'Once you have the data: indicators with their standard error, INEI quality bands, tables for your paper and maps.')}</p>
-			<span class="mt-5 inline-flex items-center gap-0.5 text-[15px] font-medium text-analysis group-hover:underline">{tr('Ir al sitio', 'Go to its site')}<ChevronRight class="size-4" /></span>
+			<span class="mt-5 inline-flex items-center gap-0.5 text-[15px] font-medium text-analysis group-hover:underline">{tr('Ver cómo', 'See how')}<ChevronRight class="size-4" /></span>
 		</div>
-		<Logo tone="analysis" class="mx-auto h-56 w-auto transition-transform" alt="" />
+		<img src="/img/map_poverty.png" class="mx-auto h-56 w-auto" alt={tr('Pobreza monetaria 2024 por departamento', 'Monetary poverty 2024 by department')} />
 	</a>
 </section>

@@ -9,7 +9,7 @@
 	const gap = (a: number, b: number) => Math.abs(a - b);
 </script>
 
-<svelte:head><title>{tr('Indicadores', 'Indicators')} · faperu.analysis</title></svelte:head>
+<svelte:head><title>{tr('Indicadores', 'Indicators')} · faperu</title></svelte:head>
 
 <section class="mx-auto max-w-6xl">
 	<div use:reveal class="max-w-3xl">
@@ -42,7 +42,7 @@
 				</div>
 				<div class="mt-7 grid grid-cols-2 gap-4">
 					<div>
-						<p class="text-xs text-muted-foreground">faperu.analysis</p>
+						<p class="text-xs text-muted-foreground">faperu</p>
 						<p class="text-4xl font-semibold tracking-tight tabular-nums">{i18n.num(ind.ours, 2)}<span class="text-xl text-muted-foreground"> %</span></p>
 					</div>
 					<div>
@@ -53,7 +53,7 @@
 				<p class="mt-4 text-xs text-muted-foreground">
 					{tr('Diferencia', 'Difference')}: {i18n.num(gap(ind.ours, ind.inei), 2)} {tr('puntos', 'points')}{#if ind.split} · {ind.split}{/if}
 				</p>
-				<code class="mt-5 block rounded-xl bg-background px-3 py-2 font-mono text-xs text-code-foreground">fpa_indicator("{ind.id}", 2024)</code>
+				<code class="mt-5 block rounded-xl bg-background px-3 py-2 font-mono text-xs text-code-foreground">fa_indicator("{ind.id}", 2024)</code>
 				<p class="mt-3 text-xs text-muted-foreground">{tr('Fuente oficial', 'Official source')}: {ind.source}</p>
 			</article>
 		{/each}
@@ -62,7 +62,7 @@
 	<div use:reveal class="mt-16">
 		<CodeBlock
 			title={tr('lista y fuentes', 'list and sources')}
-			code={'library(faperu.analysis)\nfpa_indicators()                      # id, survey, label, checked years, source\nfpa_indicator("desempleo", 2024, by = "department")'}
+			code={'library(faperu)\nfpa_indicators()                      # id, survey, label, checked years, source\nfpa_indicator("desempleo", 2024, by = "department")'}
 		/>
 	</div>
 </section>

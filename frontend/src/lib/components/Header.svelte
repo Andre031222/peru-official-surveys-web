@@ -4,7 +4,7 @@
 	import { slide } from 'svelte/transition';
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
 	import { theme } from '#lib/theme.svelte.ts';
-	import { sibling, site } from '#lib/site.ts';
+	import { site } from '#lib/site.ts';
 	import GitHubIcon from './GitHubIcon.svelte';
 	import Logo from './Logo.svelte';
 
@@ -44,10 +44,6 @@
 		</nav>
 
 		<div class="ml-auto flex items-center gap-1 lg:ml-0">
-			<!-- The sister package, with its own site. -->
-			<a href={sibling.url} class="mr-1 hidden items-center gap-2 rounded-full border py-1 pr-3 pl-1 text-sm font-medium transition-colors hover:bg-muted xl:flex" title={sibling.name}>
-				<Logo tone={sibling.tone} class="h-7 w-auto" alt="" />{sibling.name}
-			</a>
 			<button type="button" onclick={i18n.toggle} class="{icon} w-auto gap-1 px-3 text-xs font-semibold" aria-label={tr('Cambiar a inglés', 'Switch to Spanish')}>
 				<Languages class="size-4" />{i18n.lang === 'es' ? 'EN' : 'ES'}
 			</button>
@@ -70,10 +66,7 @@
 				<a href={l.href} onclick={() => (open = false)} class="block border-b py-3 text-lg font-medium">{i18n.lang === 'es' ? l.es : l.en}</a>
 			{/each}
 			<a href={site.docs} class="flex items-center gap-2 border-b py-3 text-lg font-medium"><BookOpen class="size-5" />{tr('Funciones', 'Reference')}</a>
-			<a href={sibling.url} class="mt-4 flex items-center gap-3 rounded-2xl bg-muted p-3 font-medium">
-				<Logo tone={sibling.tone} class="h-10 w-auto" alt="" />
-				<span>{sibling.name}<span class="block text-sm font-normal text-muted-foreground">{tr('Del mismo proyecto', 'Same project')}</span></span>
-			</a>
+			<a href="/dashboard" onclick={() => (open = false)} class="block border-b py-3 text-lg font-medium">{tr('Tablero', 'Dashboard')}</a>
 			<a href="/#install" onclick={() => (open = false)} class="mt-4 flex h-11 items-center justify-center rounded-[var(--btn-radius)] bg-primary font-medium text-primary-foreground">{tr('Instalar', 'Install')}</a>
 		</nav>
 	{/if}

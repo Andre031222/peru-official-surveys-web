@@ -1,4 +1,4 @@
-<fpa estimate: pobreza_monetaria, ENAHO 2024 by department, 25 rows>
+<faperu estimate: pobreza_monetaria, ENAHO 2024 by department, 25 rows>
  Area      Estimate 95% CI      CV (%) n     Quality  
  Amazonas  25.7     20.9 - 30.6 9.6    1,243 buena    
  Ancash    22.8     18.9 - 26.6 8.6    1,393 buena    

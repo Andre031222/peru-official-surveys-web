@@ -17,23 +17,23 @@
 	// The dashboard shows one indicator at a time; the switch updates the
 	// chart, the map, the quality ring and the table together.
 	const views = $derived([
-		{ id: 'poverty', label: tr('Pobreza monetaria', 'Monetary poverty'), survey: 'ENAHO 2024', rows: POVERTY, map: '/img/map_poverty.png', max: 0.55, call: 'fpa_indicator("pobreza_monetaria", 2024, by = "department")' },
-		{ id: 'anaemia', label: tr('Anemia, 6 a 35 meses', 'Anaemia, 6-35 months'), survey: 'ENDES 2024', rows: ANAEMIA, map: '/img/map_anaemia.png', max: 0.75, call: 'fpa_indicator("anemia_6_35", 2024, by = "department")' }
+		{ id: 'poverty', label: tr('Pobreza monetaria', 'Monetary poverty'), survey: 'ENAHO 2024', rows: POVERTY, map: '/img/map_poverty.png', max: 0.55, call: 'fa_indicator("pobreza_monetaria", 2024, by = "department")' },
+		{ id: 'anaemia', label: tr('Anemia, 6 a 35 meses', 'Anaemia, 6-35 months'), survey: 'ENDES 2024', rows: ANAEMIA, map: '/img/map_anaemia.png', max: 0.75, call: 'fa_indicator("anemia_6_35", 2024, by = "department")' }
 	]);
 	let pick = $state<'poverty' | 'anaemia'>('poverty');
 	const view = $derived(views.find((v) => v.id === pick) ?? views[0]);
 
 	const kpis = INDICATORS.filter((i) => ['pobreza_monetaria', 'anemia_6_35', 'desempleo', 'informalidad'].includes(i.id));
 	const steps = [
-		{ tab: 'fpa_indicator()', code: 'library(faperu.analysis)\np <- fpa_indicator("pobreza_monetaria", 2024, by = "department")\np', output: outIndicator },
+		{ tab: 'fa_indicator()', code: 'library(faperu)\np <- fa_indicator("pobreza_monetaria", 2024, by = "department")\np', output: outIndicator },
 		{ tab: 'summary()', code: 'summary(p)', output: outQuality },
-		{ tab: 'by = "area"', code: 'fpa_indicator("desempleo", 2024, by = "area")', output: outUnemployment }
+		{ tab: 'by = "area"', code: 'fa_indicator("desempleo", 2024, by = "area")', output: outUnemployment }
 	];
 	const card = 'rounded-2xl border bg-card';
 	const pct = (v: number) => i18n.num(100 * v, 1);
 </script>
 
-<svelte:head><title>{tr('Tablero', 'Dashboard')} · faperu.analysis</title></svelte:head>
+<svelte:head><title>{tr('Tablero', 'Dashboard')} · faperu</title></svelte:head>
 
 <!-- Heading -->
 <div class="flex flex-wrap items-end justify-between gap-4">
@@ -79,7 +79,7 @@
 		<section use:reveal={80} class="{card} p-5">
 			<h2 class="text-lg">{tr('Mapa', 'Map')}</h2>
 			<img src={view.map} alt={view.label} class="mx-auto mt-2 h-72 w-auto object-contain" width="840" height="1200" />
-			<code class="mt-3 block rounded-lg bg-muted px-2.5 py-1.5 font-mono text-[11px] break-all text-code-foreground">fpa_map({view.call})</code>
+			<code class="mt-3 block rounded-lg bg-muted px-2.5 py-1.5 font-mono text-[11px] break-all text-code-foreground">fa_map({view.call})</code>
 		</section>
 		<section use:reveal={120} class="{card} p-5">
 			<h2 class="mb-4 text-lg">{tr('Calidad de las 25 cifras', 'Quality of the 25 figures')}</h2>

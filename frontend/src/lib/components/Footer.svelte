@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
-	import { sibling, site } from '#lib/site.ts';
+	import { site } from '#lib/site.ts';
 	import GitHubIcon from './GitHubIcon.svelte';
 	import Logo from './Logo.svelte';
 
@@ -32,16 +32,12 @@
 		</div>
 
 		<div>
-			<p class="mb-3 text-sm font-semibold">{tr('Del mismo proyecto', 'Same project')}</p>
-			<a href={sibling.url} class="flex items-center gap-3 text-sm hover:text-foreground">
-				<Logo tone={sibling.tone} class="h-11 w-auto" alt="" />
-				<span>
-					<span class="font-medium">{sibling.name}</span>
-					<span class="block text-muted-foreground">
-						{sibling.id === 'analysis' ? tr('Indicadores, tablas y mapas', 'Indicators, tables and maps') : tr('Descarga y lectura de los datos', 'Downloading and reading the data')}
-					</span>
-				</span>
-			</a>
+			<p class="mb-3 text-sm font-semibold">{tr('Analizar', 'Analyse')}</p>
+			<ul class="space-y-2 text-sm text-muted-foreground">
+				<li><a class="hover:text-foreground" href="/analysis">{tr('Estimaciones y mapas', 'Estimates and maps')}</a></li>
+				<li><a class="hover:text-foreground" href="/indicators">{tr('Indicadores oficiales', 'Official indicators')}</a></li>
+				<li><a class="hover:text-foreground" href="/dashboard">{tr('Tablero 2024', '2024 dashboard')}</a></li>
+			</ul>
 		</div>
 
 		<div>
