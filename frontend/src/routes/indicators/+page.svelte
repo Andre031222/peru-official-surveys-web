@@ -11,7 +11,7 @@
 
 <svelte:head><title>{tr('Indicadores', 'Indicators')} · faperu.analysis</title></svelte:head>
 
-<section class="mx-auto max-w-6xl px-4 pt-16">
+<section class="mx-auto max-w-6xl">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Indicadores listos', 'Ready indicators')}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">

@@ -39,9 +39,9 @@ export const SITES = {
 		github: INSTALL_ANALYSIS,
 		cran: 'install.packages("faperu.analysis")',
 		nav: [
-			{ href: '/', es: 'Inicio', en: 'Home' },
-			{ href: '/guide', es: 'Guía', en: 'Guide' },
-			{ href: '/indicators', es: 'Indicadores', en: 'Indicators' }
+			{ href: '/', es: 'Tablero', en: 'Dashboard' },
+			{ href: '/indicators', es: 'Indicadores', en: 'Indicators' },
+			{ href: '/guide', es: 'Guía', en: 'Guide' }
 		]
 	}
 };

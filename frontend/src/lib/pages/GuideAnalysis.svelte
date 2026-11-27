@@ -31,7 +31,7 @@
 
 <svelte:head><title>{tr('Guía', 'Guide')} · faperu.analysis</title></svelte:head>
 
-<section class="mx-auto max-w-5xl px-4 pt-16">
+<section class="mx-auto max-w-5xl">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Guía', 'Guide')}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Cómo se usa faperu.analysis', 'How to use faperu.analysis')}</h1>
@@ -65,7 +65,7 @@
 	</div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 pt-20">
+<section class="mx-auto max-w-6xl pt-16">
 	<SectionTitle
 		label={tr('Datos reales, 2024', 'Real data, 2024')}
 		title={tr('Del microdato al mapa', 'From microdata to map')}
@@ -80,7 +80,7 @@
 	</div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 pt-20">
+<section class="mx-auto max-w-6xl pt-16">
 	<SectionTitle label={tr('Siete funciones', 'Seven functions')} title={tr('Todo con el prefijo fpa_', 'Everything starts with fpa_')} mark="fpa_" />
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}
