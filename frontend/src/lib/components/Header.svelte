@@ -44,8 +44,8 @@
 		</nav>
 
 		<div class="ml-auto flex items-center gap-1 lg:ml-0">
-			<button type="button" onclick={i18n.toggle} class="{icon} w-auto gap-1 px-3 text-xs font-semibold" aria-label={tr('Cambiar a inglés', 'Switch to Spanish')}>
-				<Languages class="size-4" />{i18n.lang === 'es' ? 'EN' : 'ES'}
+			<button type="button" onclick={i18n.toggle} class={icon} title={tr('English', 'Español')} aria-label={tr('Cambiar a inglés', 'Cambiar a español')}>
+				<Languages class="size-[18px]" />
 			</button>
 			<button type="button" onclick={(e) => theme.toggle(e)} class={icon} aria-label={tr('Cambiar tema', 'Toggle theme')}>
 				{#if theme.current === 'dark'}<Sun class="size-[18px]" />{:else}<Moon class="size-[18px]" />{/if}

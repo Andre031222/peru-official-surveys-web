@@ -62,7 +62,7 @@
 	<div use:reveal class="mt-16">
 		<CodeBlock
 			title={tr('lista y fuentes', 'list and sources')}
-			code={'library(faperu)\nfpa_indicators()                      # id, survey, label, checked years, source\nfpa_indicator("desempleo", 2024, by = "department")'}
+			code={'library(faperu)\nfa_indicators()                      # id, survey, label, checked years, source\nfa_indicator("desempleo", 2024, by = "department")'}
 		/>
 	</div>
 </section>

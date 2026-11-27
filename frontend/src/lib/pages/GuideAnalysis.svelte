@@ -38,7 +38,7 @@
 		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">{tr('Estimaciones con su precisión, la calidad del INEI, indicadores listos, uniones entre encuestas y mapas.', "Estimates with their precision, INEI quality bands, ready indicators, links across surveys and maps.")}</p>
 	</div>
 	<div use:reveal={100} class="mt-10">
-		<CodeBlock title={tr('del dato al mapa', 'from data to map')} code={'library(faperu)\np <- fa_indicator("pobreza_monetaria", 2024, by = "department")\nfpa_table(p, format = "latex")   # table for the paper\nfpa_map(p)                       # map on INEI boundaries'} />
+		<CodeBlock title={tr('del dato al mapa', 'from data to map')} code={'library(faperu)\np <- fa_indicator("pobreza_monetaria", 2024, by = "department")\nfa_table(p, format = "latex")   # table for the paper\nfa_map(p)                       # map on INEI boundaries'} />
 	</div>
 </section>
 
@@ -60,7 +60,7 @@
 		{/each}
 	</div>
 	<div class="mt-8 grid gap-5 lg:grid-cols-2">
-		<div use:reveal><CodeBlock title={tr('desempleo por área', 'unemployment by area')} code={'library(faperu)\nfpa_indicator("desempleo", 2024, by = "area")'} output={outUnemployment} /></div>
+		<div use:reveal><CodeBlock title={tr('desempleo por área', 'unemployment by area')} code={'library(faperu)\nfa_indicator("desempleo", 2024, by = "area")'} output={outUnemployment} /></div>
 		<div use:reveal={100}><CodeBlock title={tr('calidad de 25 cifras', 'quality of 25 figures')} code={'p <- fa_indicator("pobreza_monetaria", 2024, by = "department")\nsummary(p)'} output={outQuality} /></div>
 	</div>
 </section>

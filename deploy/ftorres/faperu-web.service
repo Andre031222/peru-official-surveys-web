@@ -1,0 +1,27 @@
+# faperu: web, API del catálogo y generador de código R (Rust, axum).
+# Nginx sirve además /docs (pkgdown) y /r (repositorio de R).
+[Unit]
+Description=faperu - sitio web (Rust, axum)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=faperu
+Group=faperu
+Environment=FAPERU_CATALOG=/opt/faperu-web/catalog
+Environment=FAPERU_STATIC=/opt/faperu-web/site
+Environment=FAPERU_ADDR=127.0.0.1:8130
+Environment=RUST_LOG=info,tower_http=warn
+ExecStart=/opt/faperu-web/faperu-web
+Restart=always
+RestartSec=3
+MemoryMax=256M
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadOnlyPaths=/opt/faperu-web
+
+[Install]
+WantedBy=multi-user.target
