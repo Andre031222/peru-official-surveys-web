@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
-	import { ArrowUpRight, BookOpen, Languages, Menu, Moon, Sun, X } from '@lucide/svelte';
+	import { Languages, Menu, Moon, Sun, X } from '@lucide/svelte';
 	import { slide } from 'svelte/transition';
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
 	import { theme } from '#lib/theme.svelte.ts';
@@ -38,9 +38,6 @@
 					{i18n.lang === 'es' ? l.es : l.en}
 				</a>
 			{/each}
-			<a href={site.docs} class="flex items-center gap-1 rounded-full px-3.5 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground">
-				{tr('Funciones', 'Reference')}<ArrowUpRight class="size-3.5" />
-			</a>
 		</nav>
 
 		<div class="ml-auto flex items-center gap-1 lg:ml-0">
@@ -51,7 +48,7 @@
 				{#if theme.current === 'dark'}<Sun class="size-[18px]" />{:else}<Moon class="size-[18px]" />{/if}
 			</button>
 			<a href={site.repo} class="{icon} hidden sm:grid" aria-label="GitHub"><GitHubIcon size={18} /></a>
-			<a href="/#install" class="ml-2 hidden h-9 items-center rounded-[var(--btn-radius)] bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex">
+			<a href="/install" class="ml-2 hidden h-9 items-center rounded-[var(--btn-radius)] bg-primary px-4 text-sm font-medium text-primary-foreground transition-opacity hover:opacity-90 sm:inline-flex">
 				{tr('Instalar', 'Install')}
 			</a>
 			<button type="button" class="{icon} lg:hidden" aria-expanded={open} aria-label="Menu" onclick={() => (open = !open)}>
@@ -65,9 +62,10 @@
 			{#each site.nav as l (l.href)}
 				<a href={l.href} onclick={() => (open = false)} class="block border-b py-3 text-lg font-medium">{i18n.lang === 'es' ? l.es : l.en}</a>
 			{/each}
-			<a href={site.docs} class="flex items-center gap-2 border-b py-3 text-lg font-medium"><BookOpen class="size-5" />{tr('Funciones', 'Reference')}</a>
+			<a href="/install" onclick={() => (open = false)} class="block border-b py-3 text-lg font-medium">{tr('Instalar', 'Install')}</a>
+			<a href="/news" onclick={() => (open = false)} class="block border-b py-3 text-lg font-medium">{tr('Novedades', 'News')}</a>
 			<a href="/dashboard" onclick={() => (open = false)} class="block border-b py-3 text-lg font-medium">{tr('Tablero', 'Dashboard')}</a>
-			<a href="/#install" onclick={() => (open = false)} class="mt-4 flex h-11 items-center justify-center rounded-[var(--btn-radius)] bg-primary font-medium text-primary-foreground">{tr('Instalar', 'Install')}</a>
+			<a href="/install" onclick={() => (open = false)} class="mt-4 flex h-11 items-center justify-center rounded-[var(--btn-radius)] bg-primary font-medium text-primary-foreground">{tr('Instalar', 'Install')}</a>
 		</nav>
 	{/if}
 </header>

@@ -15,6 +15,9 @@ Rscript -e "tools::write_PACKAGES('$T/r/src/contrib', type = 'source')"
 : > "$T/r/empty/PACKAGES"; gzip -kn "$T/r/empty/PACKAGES"
 Rscript -e 'pkgdown::build_site("faperu", preview = FALSE)'
 python3 faperu-web/deploy/pkgdown_clean.py faperu/docs
+# Reference and news inside the site, from the installed package.
+R CMD INSTALL faperu >/dev/null
+(cd faperu-web && Rscript scripts/site_reference.R ../faperu)
 (cd faperu-web/frontend && VITE_FAPERU_URL=https://faperu.ftorres.org npm run build)
 rsync -az --delete --exclude target faperu-web/backend/ ftorres:/opt/faperu-web/src/
 rsync -az --delete faperu/inst/catalog/ ftorres:/opt/faperu-web/catalog/

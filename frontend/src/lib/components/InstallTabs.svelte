@@ -41,6 +41,7 @@
 	<p class="border-t px-4 py-2 text-xs text-code-muted">
 		{#if tab === 'official'}
 			{tr('Pégalo en la consola de RStudio. No necesita GitHub ni herramientas de desarrollo.', 'Paste it in the RStudio console. No GitHub or developer tools needed.')}
+			<a href="/install" class="ml-1 font-medium text-faperu hover:underline">{tr('Otras formas', 'Other ways')} →</a>
 		{:else}
 			{tr('Para quien quiere la versión en desarrollo.', 'For the development version.')}
 		{/if}

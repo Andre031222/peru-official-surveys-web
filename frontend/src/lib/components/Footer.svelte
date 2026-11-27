@@ -27,7 +27,8 @@
 			<p class="mb-3 text-sm font-semibold">{tr('Sitio', 'Site')}</p>
 			<ul class="space-y-2 text-sm text-muted-foreground">
 				{#each site.nav as l (l.href)}<li><a class="hover:text-foreground" href={l.href}>{i18n.lang === 'es' ? l.es : l.en}</a></li>{/each}
-				<li><a class="hover:text-foreground" href={site.docs}>{tr('Funciones', 'Reference')}</a></li>
+				<li><a class="hover:text-foreground" href="/install">{tr('Instalar', 'Install')}</a></li>
+				<li><a class="hover:text-foreground" href="/news">{tr('Novedades', 'News')}</a></li>
 				<li><a class="inline-flex items-center gap-1.5 hover:text-foreground" href={site.repo}><GitHubIcon size={14} />GitHub</a></li>
 			</ul>
 		</div>

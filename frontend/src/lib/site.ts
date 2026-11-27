@@ -24,6 +24,7 @@ export const site = {
 		{ href: '/analysis', es: 'Analizar', en: 'Analyse' },
 		{ href: '/indicators', es: 'Indicadores', en: 'Indicators' },
 		{ href: '/sources', es: 'Fuentes', en: 'Sources' },
-		{ href: '/explore', es: 'Explorar datos', en: 'Explore data' }
+		{ href: '/explore', es: 'Explorar datos', en: 'Explore data' },
+		{ href: '/reference', es: 'Funciones', en: 'Reference' }
 	]
 };
