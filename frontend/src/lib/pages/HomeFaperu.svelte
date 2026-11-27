@@ -47,11 +47,11 @@
 
 <Hero
 	eyebrow={tr('Paquete de R · encuestas y censos oficiales', 'R package · official surveys and censuses')}
-	title={tr('Los microdatos del Perú.', "Peru's microdata.")}
-	accent={tr('En tres líneas de R.', 'In three lines of R.')}
+	title={tr('Las encuestas oficiales del Perú,', "Peru's official surveys,")}
+	accent={tr('listas para analizar en R.', 'ready to analyse in R.')}
 	lead={tr(
-		'Diez encuestas y censos del INEI y el MINEDU, con una sola forma de pedirlos: bajar, verificar, leer y ponderar. Para quien investiga, no solo para quien programa.',
-		'Ten surveys and censuses from INEI and MINEDU, asked for one way: download, verify, read and weight. For researchers, not only programmers.'
+		'faperu baja las bases del INEI y del MINEDU, las lee y les aplica el diseño muestral correcto, para que tus cifras salgan con su error y su calidad, como las oficiales. Sirve para la ENAHO, la ENDES, la ENA y siete fuentes más.',
+		"faperu downloads the INEI and MINEDU files, reads them and applies the right sampling design, so your figures come with their error and quality, like the official ones. It covers ENAHO, ENDES, ENA and seven more sources."
 	)}
 	primary={{ href: '/guide', label: tr('Empezar', 'Get started') }}
 	secondary={{ href: '/explore', label: tr('Explorar los datos', 'Explore the data') }}

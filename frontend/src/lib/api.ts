@@ -102,5 +102,5 @@ export const api = {
 export const REPO = 'https://github.com/Andre031222/peru-official-surveys-r';
 export const DOCS = '/docs/';
 // The official route: faperu's own R repository, from any R or RStudio.
-export const INSTALL = 'install.packages("faperu", repos = c("https://faperu.ftorres.org/r",\n                                    "https://cloud.r-project.org"))';
+export const INSTALL = 'install.packages("faperu", repos = c(\n  "https://faperu.ftorres.org/r",\n  "https://cloud.r-project.org"\n))';
 export const INSTALL_GITHUB = 'install.packages("remotes")\nremotes::install_github("Andre031222/peru-official-surveys-r")';
