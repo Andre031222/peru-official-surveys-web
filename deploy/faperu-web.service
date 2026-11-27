@@ -1,0 +1,31 @@
+# systemd unit for a VPS without Docker.
+#   sudo cp deploy/faperu-web.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now faperu-web
+[Unit]
+Description=faperu web site (Rust API and front end)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=faperu
+Group=faperu
+Environment=FAPERU_CATALOG=/opt/faperu-web/catalog
+Environment=FAPERU_STATIC=/opt/faperu-web/site
+Environment=FAPERU_ADDR=127.0.0.1:8080
+Environment=RUST_LOG=info,tower_http=warn
+ExecStart=/opt/faperu-web/faperu-web
+Restart=on-failure
+# The program only reads files; lock down everything else.
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

@@ -78,6 +78,20 @@ system, and takes the catalog from the `main` branch of faperu at build time (ch
 
 To show a new catalog after faperu is updated, rebuild: `docker compose up -d --build`.
 
+### Without Docker
+
+```sh
+deploy/bundle.sh ../faperu                       # builds dist/faperu-web
+rsync -a dist/faperu-web/ user@vps:/opt/faperu-web/
+# on the VPS, once:
+sudo useradd --system faperu
+sudo cp /opt/faperu-web/faperu-web.service /etc/systemd/system/
+sudo systemctl daemon-reload && sudo systemctl enable --now faperu-web
+```
+
+The binary has no runtime dependencies beyond the C library; the systemd unit runs it as an
+unprivileged user with the file system read-only. Caddy in front gives HTTPS, as above.
+
 ## Settings
 
 | Variable | Default | Meaning |
