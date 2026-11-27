@@ -1,7 +1,10 @@
 <script lang="ts">
 	import { page } from '$app/state';
+	import { ArrowLeft, ArrowRight, FileText, Scale } from '@lucide/svelte';
 	import { api, type SurveyDetail } from '#lib/api.ts';
-	import { i18n } from '#lib/i18n.svelte.ts';
+	import { i18n, tr } from '#lib/i18n.svelte.ts';
+	import { reveal } from '#lib/reveal.ts';
+	import { meta } from '#lib/sources.ts';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
 
 	let s = $state<SurveyDetail | null>(null);
@@ -14,155 +17,89 @@
 		api.survey(id).then((d) => (s = d)).catch((e: Error) => (failed = e.message));
 	});
 
+	const M = $derived(meta(s?.id ?? ''));
 	const most = $derived(Math.max(1, ...(s?.modules_by_year.map(([, n]) => n) ?? [1])));
+	const list = (v: string[]) => v.filter((x) => !x.startsWith('re:'));
 	const quick = $derived(
-		s
-			? s.id === 'cpv2017'
-				? 'library(faperu)\nfa_redatam("freq PERSONA.C5P2")'
+		!s
+			? ''
+			: s.id === 'cpv2017'
+				? 'library(faperu)\nfa_redatam("freq PERSONA.C5P2")   # people by sex'
 				: `library(faperu)\nfa_years("${s.id}")\nfa_catalog("${s.id}", ${s.to})`
-			: ''
 	);
-	const list = (v: string[]) => v.filter((x) => !x.startsWith('re:')).join(', ');
 </script>
 
-<section class="wrap">
+<svelte:head><title>{s?.acronym ?? tr('Fuente', 'Source')} · faperu</title></svelte:head>
+
+<section class="mx-auto max-w-6xl px-4 pt-12">
+	<a href="/sources" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
+		<ArrowLeft class="size-4" />{tr('Todas las fuentes', 'All sources')}
+	</a>
+
 	{#if failed}
-		<p class="muted">{i18n.t('error')}: {failed}</p>
+		<p class="mt-10 text-muted-foreground">{tr('No se pudo cargar', 'Could not load')}: {failed}</p>
 	{:else if !s}
-		<p class="muted">{i18n.t('loading')}</p>
+		<div class="mt-10 h-40 animate-pulse rounded-xl bg-muted"></div>
 	{:else}
-		<p class="kicker"><a href="/sources">{i18n.t('nav_sources')}</a> / {s.acronym}</p>
-		<h1>{s.name}</h1>
-		<p class="muted">{s.agency} · {i18n.t('unit')}: {s.unit}</p>
-
-		<div class="cols">
-			<div>
-				<h2>{i18n.t('years')}</h2>
-				<div class="years">
-					{#each s.year_list as y (y)}
-						<a class="tag" href="/explore?survey={s.id}&year={y}">{y}</a>
-					{/each}
+		<div use:reveal class="mt-8 flex flex-col gap-6 border-b pb-10 md:flex-row md:items-end md:justify-between">
+			<div class="flex gap-5">
+				<span class="grid size-16 shrink-0 place-items-center rounded-2xl border bg-muted/50"><M.icon class="size-8" /></span>
+				<div>
+					<p class="font-hand text-muted-foreground">{s.acronym} · {i18n.lang === 'es' ? M.es : M.en}</p>
+					<h1 class="mt-1 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">{s.name}</h1>
+					<p class="mt-2 text-sm text-muted-foreground">{s.agency} · {tr('Unidad', 'Unit')}: {s.unit}</p>
 				</div>
+			</div>
+			<a href="/explore?survey={s.id}" class="inline-flex h-10 shrink-0 items-center gap-2 rounded-lg bg-primary px-4 text-sm font-medium text-primary-foreground">
+				{tr('Ver sus módulos', 'See its modules')} <ArrowRight class="size-4" />
+			</a>
+		</div>
 
-				<h2>{i18n.t('modules_by_year')}</h2>
-				<div class="card scroll-x">
-					<table>
-						<tbody>
-							{#each s.modules_by_year as [y, n] (y)}
-								<tr>
-									<td class="num yr"><a href="/explore?survey={s.id}&year={y}">{y}</a></td>
-									<td class="barcell"><i style="width:{(100 * n) / most}%"></i></td>
-									<td class="num">{n}</td>
-								</tr>
-							{/each}
-						</tbody>
-					</table>
+		<div class="mt-10 grid gap-8 lg:grid-cols-[1.4fr_1fr]">
+			<div use:reveal class="space-y-8">
+				<div>
+					<h2 class="mb-3 font-semibold">{tr('Años publicados', 'Published years')}</h2>
+					<div class="flex flex-wrap gap-1.5">
+						{#each s.year_list as y (y)}
+							<a href="/explore?survey={s.id}&year={y}" class="rounded-md border px-2.5 py-1 font-mono text-xs tabular-nums transition-colors hover:border-foreground">{y}</a>
+						{/each}
+					</div>
 				</div>
-				<p><a class="btn primary" href="/explore?survey={s.id}">{i18n.t('see_modules')}</a></p>
+				<div>
+					<h2 class="mb-3 font-semibold">{tr('Módulos por año', 'Modules by year')}</h2>
+					<div class="space-y-1.5 rounded-xl border bg-card p-4">
+						{#each s.modules_by_year as [y, n], i (y)}
+							<a href="/explore?survey={s.id}&year={y}" class="grid grid-cols-[3rem_1fr_3rem] items-center gap-3 rounded-md px-1 py-0.5 text-sm hover:bg-muted">
+								<span class="font-mono tabular-nums text-muted-foreground">{y}</span>
+								<span class="h-2 overflow-hidden rounded-full bg-muted"><span use:reveal={i * 25} class="bar block h-full rounded-full bg-faperu" style="--w:{(100 * n) / most}%"></span></span>
+								<span class="text-right tabular-nums">{n}</span>
+							</a>
+						{/each}
+					</div>
+				</div>
 			</div>
 
-			<aside>
-				<div class="card pad">
-					<h2>{i18n.t('design')}</h2>
+			<aside use:reveal={100} class="space-y-5">
+				<div class="rounded-xl border bg-card p-5">
+					<div class="mb-4 flex items-center gap-2"><Scale class="size-4 text-analysis" /><h2 class="font-semibold">{tr('Diseño muestral', 'Survey design')}</h2></div>
 					{#if s.design}
-						<dl>
-							<dt>{i18n.t('weight')}</dt>
-							<dd><code>{list(s.design_detail.peso) || '—'}</code></dd>
-							<dt>{i18n.t('strata')}</dt>
-							<dd>{#if s.design_detail.estrato.length}<code>{list(s.design_detail.estrato)}</code>{:else}<span class="muted">{i18n.t('not_published')}</span>{/if}</dd>
-							<dt>{i18n.t('cluster')}</dt>
-							<dd>{#if s.design_detail.conglomerado.length}<code>{list(s.design_detail.conglomerado)}</code>{:else}—{/if}</dd>
+						<dl class="grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-sm">
+							<dt class="text-muted-foreground">{tr('Factor', 'Weight')}</dt>
+							<dd class="flex flex-wrap gap-1">{#each list(s.design_detail.peso) as w (w)}<code class="rounded border px-1.5 text-xs">{w}</code>{/each}</dd>
+							<dt class="text-muted-foreground">{tr('Estrato', 'Strata')}</dt>
+							<dd class="flex flex-wrap gap-1">{#each list(s.design_detail.estrato) as w (w)}<code class="rounded border px-1.5 text-xs">{w}</code>{:else}<span class="text-muted-foreground">{tr('no publicado', 'not published')}</span>{/each}</dd>
+							<dt class="text-muted-foreground">{tr('Conglomerado', 'Cluster')}</dt>
+							<dd class="flex flex-wrap gap-1">{#each list(s.design_detail.conglomerado) as w (w)}<code class="rounded border px-1.5 text-xs">{w}</code>{:else}—{/each}</dd>
 						</dl>
 					{/if}
-					{#if s.design_detail.nota}<p class="note">{s.design_detail.nota}</p>{/if}
+					{#if s.design_detail.nota}<p class="mt-4 text-sm leading-relaxed text-muted-foreground">{s.design_detail.nota}</p>{/if}
 					{#each s.design_detail.documento as d (d)}
-						<p class="muted small">{i18n.t('sources_doc')}: {d}</p>
+						<p class="mt-3 flex gap-2 text-xs text-muted-foreground"><FileText class="size-3.5 shrink-0" />{d}</p>
 					{/each}
 				</div>
 				<CodeBlock code={quick} />
-				<div class="card pad small">
-					<strong>{i18n.t('status')}</strong>
-					<p class="muted">{s.status}</p>
-				</div>
 			</aside>
 		</div>
 	{/if}
 </section>
 
-<style>
-	section {
-		padding-top: 2.5rem;
-	}
-	.kicker {
-		font-weight: 600;
-		font-size: 0.9rem;
-		margin: 0 0 0.5rem;
-	}
-	.kicker a {
-		text-decoration: none;
-	}
-	.cols {
-		display: grid;
-		grid-template-columns: 1.3fr 1fr;
-		gap: 2rem;
-		margin-top: 2rem;
-	}
-	.cols h2 {
-		font-size: 1.3rem;
-		margin-top: 1.5rem;
-	}
-	.years {
-		display: flex;
-		flex-wrap: wrap;
-	}
-	.years a {
-		text-decoration: none;
-	}
-	.yr {
-		width: 4rem;
-	}
-	.barcell {
-		width: 100%;
-	}
-	.barcell i {
-		display: block;
-		height: 10px;
-		border-radius: 999px;
-		background: var(--brand);
-		margin-top: 0.5em;
-	}
-	aside {
-		display: flex;
-		flex-direction: column;
-		gap: 1rem;
-	}
-	.pad {
-		padding: 1.2rem 1.3rem;
-	}
-	dl {
-		display: grid;
-		grid-template-columns: auto 1fr;
-		gap: 0.4rem 1rem;
-		margin: 0;
-	}
-	dt {
-		font-weight: 600;
-		color: var(--ink-2);
-	}
-	dd {
-		margin: 0;
-		overflow-wrap: anywhere;
-	}
-	.note {
-		font-size: 0.92rem;
-		color: var(--ink-2);
-	}
-	.small {
-		font-size: 0.85rem;
-	}
-	@media (max-width: 860px) {
-		.cols {
-			grid-template-columns: 1fr;
-		}
-	}
-</style>

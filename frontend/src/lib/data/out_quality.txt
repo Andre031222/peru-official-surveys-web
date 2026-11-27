@@ -1,0 +1,5 @@
+      quality  n share
+1   muy buena  1  0.04
+2       buena 16  0.64
+3   aceptable  5  0.20
+4 referencial  3  0.12

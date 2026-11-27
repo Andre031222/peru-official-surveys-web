@@ -1,59 +1,43 @@
 <script lang="ts">
-	import { i18n } from '#lib/i18n.svelte.ts';
+	import { Check, Copy } from '@lucide/svelte';
+	import { tr } from '#lib/i18n.svelte.ts';
+	import { highlightR } from '#lib/highlight.ts';
 
-	let { code, label = 'R' }: { code: string; label?: string } = $props();
+	let { code, title = 'R', output = '' }: { code: string; title?: string; output?: string } = $props();
 	let done = $state(false);
 
 	async function copy() {
 		try {
 			await navigator.clipboard.writeText(code);
 			done = true;
-			setTimeout(() => (done = false), 1600);
+			setTimeout(() => (done = false), 1500);
 		} catch {
-			/* clipboard blocked: the text is still selectable */
+			/* clipboard blocked */
 		}
 	}
 </script>
 
-<div class="code">
-	<div class="bar">
-		<span>{label}</span>
-		<button type="button" onclick={copy} aria-live="polite">{done ? i18n.t('copied') : i18n.t('copy')}</button>
+<div class="overflow-hidden rounded-xl border bg-code text-code-foreground shadow-sm">
+	<div class="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
+		<div class="flex items-center gap-2">
+			<span class="size-2.5 rounded-full bg-white/20"></span><span class="size-2.5 rounded-full bg-white/20"></span><span class="size-2.5 rounded-full bg-white/20"></span>
+			<span class="ml-2 font-mono text-xs text-white/50">{title}</span>
+		</div>
+		<button type="button" onclick={copy} class="flex items-center gap-1.5 rounded-md px-2 py-1 text-xs text-white/60 transition-colors hover:bg-white/10 hover:text-white">
+			{#if done}<Check class="size-3.5" />{tr('Copiado', 'Copied')}{:else}<Copy class="size-3.5" />{tr('Copiar', 'Copy')}{/if}
+		</button>
 	</div>
-	<pre><code>{code}</code></pre>
+	<pre class="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed"><code>{@html highlightR(code)}</code></pre>
+	{#if output}
+		<pre class="overflow-x-auto border-t border-white/10 bg-black/20 p-4 font-mono text-[12px] leading-relaxed text-white/70">{output}</pre>
+	{/if}
 </div>
 
 <style>
-	.code {
-		background: var(--code-bg);
-		color: var(--code-ink);
-		border-radius: var(--radius);
-		overflow: hidden;
-	}
-	.bar {
-		display: flex;
-		justify-content: space-between;
-		align-items: center;
-		padding: 0.4em 0.9em;
-		font: 600 0.75rem var(--sans);
-		letter-spacing: 0.06em;
-		text-transform: uppercase;
-		color: #b9b2a9;
-		border-bottom: 1px solid #2e2b28;
-	}
-	button {
-		font: 600 0.75rem var(--sans);
-		color: #f3efe9;
-		background: transparent;
-		border: 1px solid #4a4642;
-		border-radius: 999px;
-		padding: 0.25em 0.8em;
-		cursor: pointer;
-	}
-	pre {
-		margin: 0;
-		padding: 1em 1.1em;
-		overflow-x: auto;
-		line-height: 1.55;
-	}
+	:global(.tok-c) { color: oklch(0.6 0 0); font-style: italic; }
+	:global(.tok-s) { color: oklch(0.8 0.12 145); }
+	:global(.tok-f) { color: oklch(0.75 0.15 30); font-weight: 600; }
+	:global(.tok-k) { color: oklch(0.8 0.1 250); }
+	:global(.tok-n) { color: oklch(0.82 0.12 80); }
+	:global(.tok-o) { color: oklch(0.7 0 0); }
 </style>

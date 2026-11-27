@@ -1,11 +1,14 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
+	import { slide } from 'svelte/transition';
+	import { Code, Search, ShieldCheck, X } from '@lucide/svelte';
 	import { api, type ModuleEntry, type SurveySummary } from '#lib/api.ts';
-	import { i18n } from '#lib/i18n.svelte.ts';
+	import { i18n, tr } from '#lib/i18n.svelte.ts';
+	import { meta } from '#lib/sources.ts';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
 
-	const PAGE = 50;
+	const PAGE = 40;
 	const params = page.url.searchParams;
 
 	let q = $state(params.get('q') ?? '');
@@ -16,16 +19,17 @@
 	let sources = $state<SurveySummary[]>([]);
 	let items = $state<ModuleEntry[]>([]);
 	let total = $state(0);
-	let loading = $state(false);
+	let loading = $state(true);
 	let failed = $state('');
 
-	// The row whose code is open, and the code shown for it.
 	let openKey = $state('');
 	let cols = $state('');
 	let code = $state('');
 	let note = $state('');
 
 	const key = (m: ModuleEntry) => `${m.survey}|${m.year}|${m.series}|${m.period}|${m.module}`;
+	// Searches in Spanish work in both languages: the catalog is in Spanish.
+	const ideas = ['pobreza', 'vivienda', 'empleo', 'anemia', 'violencia', 'matricula'];
 
 	const years = $derived.by(() => {
 		const s = sources.find((x) => x.id === survey);
@@ -38,16 +42,16 @@
 		api.surveys().then((l) => (sources = l)).catch(() => {});
 	});
 
-	// Search again a moment after the last keystroke or filter change, and keep
-	// the filters in the address so a search can be shared.
+	// Search a moment after the last change, and keep the filters in the
+	// address so a search can be shared.
 	$effect(() => {
-		const filters = { q, survey, year, format };
+		const f = { q, survey, year, format };
 		const t = setTimeout(() => {
-			run(filters, 0);
+			run(f, 0);
 			const u = new URLSearchParams();
-			for (const [k, v] of Object.entries(filters)) if (v) u.set(k, v);
+			for (const [k, v] of Object.entries(f)) if (v) u.set(k, v);
 			goto(`/explore${u.size ? `?${u}` : ''}`, { state: {}, shallow: true, replace: true });
-		}, 220);
+		}, 200);
 		return () => clearTimeout(t);
 	});
 
@@ -72,7 +76,7 @@
 		}
 	}
 
-	async function showCode(m: ModuleEntry) {
+	async function toggle(m: ModuleEntry) {
 		const k = key(m);
 		if (openKey === k) {
 			openKey = '';
@@ -80,19 +84,12 @@
 		}
 		openKey = k;
 		cols = '';
-		await refreshCode(m);
+		await refresh(m);
 	}
 
-	async function refreshCode(m: ModuleEntry) {
+	async function refresh(m: ModuleEntry) {
 		try {
-			const s = await api.snippet({
-				survey: m.survey,
-				year: m.year,
-				module: m.module,
-				series: m.series,
-				period: m.period,
-				cols
-			});
+			const s = await api.snippet({ survey: m.survey, year: m.year, module: m.module, series: m.series, period: m.period, cols });
 			code = s.code;
 			note = s.note ?? '';
 		} catch (e) {
@@ -100,161 +97,118 @@
 			note = (e as Error).message;
 		}
 	}
+
+	function reset() {
+		q = '';
+		survey = '';
+		year = '';
+		format = '';
+	}
+
+	const field = 'h-10 rounded-lg border bg-background px-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-foreground/20';
 </script>
 
-<section class="wrap">
-	<h1 class="title">{i18n.t('nav_explore')}</h1>
+<svelte:head><title>{tr('Explorar módulos', 'Explore modules')} · faperu</title></svelte:head>
 
-	<form class="filters card" role="search" onsubmit={(e) => e.preventDefault()}>
-		<label class="q">
-			<span class="sr-only">{i18n.t('search_placeholder')}</span>
-			<input type="search" bind:value={q} placeholder={i18n.t('search_placeholder')} autocomplete="off" />
-		</label>
-		<select bind:value={survey} aria-label={i18n.t('all_sources')} onchange={() => (year = '')}>
-			<option value="">{i18n.t('all_sources')}</option>
-			{#each sources as s (s.id)}
-				<option value={s.id}>{s.acronym}</option>
-			{/each}
-		</select>
-		<select bind:value={year} aria-label={i18n.t('all_years')}>
-			<option value="">{i18n.t('all_years')}</option>
-			{#each years as y (y)}
-				<option value={String(y)}>{y}</option>
-			{/each}
-		</select>
-		<select bind:value={format} aria-label={i18n.t('all_formats')}>
-			<option value="">{i18n.t('all_formats')}</option>
-			{#each ['STATA', 'SPSS', 'CSV', 'DBF', 'ZIP'] as f (f)}
-				<option value={f}>{f}</option>
-			{/each}
-		</select>
-	</form>
-
-	<p class="count muted" aria-live="polite">
-		{#if failed}{i18n.t('error')}: {failed}{:else}{total.toLocaleString()} {i18n.t('results')}{/if}
+<section class="mx-auto max-w-6xl px-4 pt-14">
+	<p class="font-hand text-muted-foreground">{tr('Sin instalar nada', 'Without installing anything')}</p>
+	<h1 class="mt-1 text-4xl font-bold tracking-tight">{tr('Explorar módulos', 'Explore modules')}</h1>
+	<p class="mt-2 max-w-2xl text-muted-foreground">
+		{tr(
+			'Busca entre todos los módulos del catálogo y copia el código R que los lee. Sin importar tildes ni mayúsculas: "poblacion" encuentra "Población".',
+			'Search every module of the catalog and copy the R code that reads it. Case and accents do not matter; the catalog is in Spanish.'
+		)}
 	</p>
 
-	{#if !loading && !failed && total === 0}
-		<p>{i18n.t('none')}</p>
-	{:else}
-		<div class="card scroll-x">
-			<table>
-				<thead>
-					<tr>
-						<th>{i18n.t('survey')}</th>
-						<th class="num">{i18n.t('year')}</th>
-						<th>{i18n.t('module')}</th>
-						<th>{i18n.t('name')}</th>
-						<th>{i18n.t('series')}</th>
-						<th>{i18n.t('formats')}</th>
-						<th><span class="sr-only">{i18n.t('get_code')}</span></th>
-					</tr>
-				</thead>
-				<tbody>
-					{#each items as m (key(m))}
-						<tr class:open={openKey === key(m)}>
-							<td><a href="/sources/{m.survey}"><strong>{m.acronym}</strong></a></td>
-							<td class="num">{m.year}</td>
-							<td><code>{m.module}</code></td>
-							<td>
-								{m.name}
-								{#if m.verified}<span class="tag ok" title="SHA-256">✓ SHA-256</span>{/if}
-							</td>
-							<td class="muted small">{[m.series, m.period].filter(Boolean).join(' · ')}</td>
-							<td>{#each m.formats as f (f)}<span class="tag">{f}</span>{/each}</td>
-							<td>
-								<button class="btn small-btn" type="button" aria-expanded={openKey === key(m)} onclick={() => showCode(m)}>
-									{i18n.t('get_code')}
-								</button>
-							</td>
-						</tr>
-						{#if openKey === key(m)}
-							<tr class="code-row">
-								<td colspan="7">
-									<label class="cols">
-										<span>{i18n.t('cols_label')}</span>
-										<input
-											bind:value={cols}
-											placeholder="conglome, vivienda, hogar, ubigeo, factor07"
-											oninput={() => refreshCode(m)}
-										/>
-									</label>
-									{#if code}<CodeBlock {code} />{/if}
-									{#if note}<p class="muted small">{note}</p>{/if}
-								</td>
-							</tr>
-						{/if}
-					{/each}
-				</tbody>
-			</table>
-		</div>
-		{#if items.length < total}
-			<div class="more">
-				<button class="btn" type="button" disabled={loading} onclick={() => run({ q, survey, year, format }, items.length)}>
-					{loading ? i18n.t('loading') : i18n.t('more')}
+	<div class="sticky top-16 z-20 -mx-4 mt-8 border-b bg-background px-4 py-3">
+		<div class="grid gap-2 md:grid-cols-[1fr_auto_auto_auto_auto]">
+			<label class="relative">
+				<span class="sr-only">{tr('Buscar', 'Search')}</span>
+				<Search class="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
+				<input bind:value={q} type="search" autocomplete="off" placeholder={tr('Tema, módulo o código…', 'Topic, module or code…')} class="{field} w-full pl-9" />
+			</label>
+			<select bind:value={survey} onchange={() => (year = '')} class={field} aria-label={tr('Fuente', 'Source')}>
+				<option value="">{tr('Todas las fuentes', 'All sources')}</option>
+				{#each sources as s (s.id)}<option value={s.id}>{s.acronym}</option>{/each}
+			</select>
+			<select bind:value={year} class={field} aria-label={tr('Año', 'Year')}>
+				<option value="">{tr('Todos los años', 'All years')}</option>
+				{#each years as y (y)}<option value={String(y)}>{y}</option>{/each}
+			</select>
+			<select bind:value={format} class={field} aria-label={tr('Formato', 'Format')}>
+				<option value="">{tr('Todo formato', 'Any format')}</option>
+				{#each ['STATA', 'SPSS', 'CSV', 'DBF', 'ZIP'] as f (f)}<option value={f}>{f}</option>{/each}
+			</select>
+			{#if q || survey || year || format}
+				<button type="button" onclick={reset} class="inline-flex h-10 items-center justify-center gap-1.5 rounded-lg border px-3 text-sm hover:bg-muted">
+					<X class="size-4" />{tr('Limpiar', 'Clear')}
 				</button>
-			</div>
-		{/if}
+			{/if}
+		</div>
+		<div class="mt-2.5 flex flex-wrap items-center gap-1.5 text-xs">
+			<span class="mr-1 text-muted-foreground" aria-live="polite">
+				{#if failed}Error: {failed}{:else}<strong class="text-foreground">{i18n.num(total)}</strong> {tr('módulos', 'modules')}{/if}
+			</span>
+			{#each ideas as w (w)}
+				<button type="button" onclick={() => (q = w)} class="rounded-full border px-2.5 py-0.5 text-muted-foreground transition-colors hover:border-foreground hover:text-foreground">{w}</button>
+			{/each}
+		</div>
+	</div>
+
+	<ul class="mt-4 divide-y rounded-xl border bg-card">
+		{#each items as m (key(m))}
+			{@const M = meta(m.survey)}
+			{@const open = openKey === key(m)}
+			<li class={open ? 'bg-muted/40' : ''}>
+				<div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
+					<span class="hidden size-9 shrink-0 place-items-center rounded-lg border bg-background sm:grid"><M.icon class="size-4" /></span>
+					<div class="min-w-0 flex-1">
+						<p class="font-medium">
+							{m.name.trim()}
+							{#if m.verified}<span title={tr('Verificado con SHA-256', 'Verified with SHA-256')} class="ml-1 inline-flex translate-y-0.5 text-ok"><ShieldCheck class="size-4" /></span>{/if}
+						</p>
+						<p class="mt-0.5 flex flex-wrap gap-x-2 text-xs text-muted-foreground">
+							<a href="/sources/{m.survey}" class="font-semibold text-foreground hover:underline">{m.acronym}</a>
+							<span class="tabular-nums">{m.year}</span>
+							<span>{tr('módulo', 'module')} <code class="font-mono">{m.module}</code></span>
+							{#if m.period}<span>{m.period}</span>{/if}
+						</p>
+					</div>
+					<div class="flex shrink-0 flex-wrap items-center gap-1.5">
+						{#each m.formats as f (f)}<span class="rounded border px-1.5 py-0.5 font-mono text-[10px] text-muted-foreground">{f}</span>{/each}
+						<button
+							type="button"
+							onclick={() => toggle(m)}
+							aria-expanded={open}
+							class="ml-1 inline-flex h-8 items-center gap-1.5 rounded-md px-3 text-xs font-medium transition-colors {open ? 'bg-primary text-primary-foreground' : 'border hover:bg-muted'}"
+						>
+							<Code class="size-3.5" />{tr('Código R', 'R code')}
+						</button>
+					</div>
+				</div>
+				{#if open}
+					<div transition:slide={{ duration: 220 }} class="space-y-3 px-4 pb-5 sm:pl-[4.25rem]">
+						<label class="block text-xs text-muted-foreground">
+							{tr('Variables a leer (opcional, separadas por comas)', 'Variables to read (optional, comma separated)')}
+							<input bind:value={cols} oninput={() => refresh(m)} placeholder="conglome, vivienda, hogar, ubigeo, factor07" class="{field} mt-1 w-full font-mono text-foreground" />
+						</label>
+						{#if code}<CodeBlock {code} title={`${m.acronym} ${m.year} · ${m.module}`} />{/if}
+						{#if note}<p class="text-xs text-muted-foreground">{note}</p>{/if}
+					</div>
+				{/if}
+			</li>
+		{:else}
+			<li class="p-10 text-center text-muted-foreground">
+				{loading ? tr('Buscando…', 'Searching…') : tr('Nada coincide con esa búsqueda.', 'Nothing matches that search.')}
+			</li>
+		{/each}
+	</ul>
+
+	{#if items.length < total}
+		<div class="mt-6 flex justify-center">
+			<button type="button" disabled={loading} onclick={() => run({ q, survey, year, format }, items.length)} class="h-10 rounded-lg border px-5 text-sm font-medium hover:bg-muted disabled:opacity-50">
+				{loading ? tr('Cargando…', 'Loading…') : `${tr('Ver más', 'Load more')} · ${i18n.num(total - items.length)}`}
+			</button>
+		</div>
 	{/if}
 </section>
-
-<style>
-	.title {
-		margin-top: 2.5rem;
-	}
-	.filters {
-		display: grid;
-		grid-template-columns: 1fr auto auto auto;
-		gap: 0.6rem;
-		padding: 0.8rem;
-		position: sticky;
-		top: 68px;
-		z-index: 2;
-	}
-	.q input {
-		width: 100%;
-	}
-	.count {
-		margin: 0.8rem 0;
-		min-height: 1.6em;
-	}
-	td a {
-		text-decoration: none;
-	}
-	tr.open td {
-		background: var(--brand-soft);
-	}
-	.code-row td {
-		background: var(--brand-soft);
-		padding: 0.4rem 0.8rem 1rem;
-	}
-	.cols {
-		display: grid;
-		gap: 0.3rem;
-		margin-bottom: 0.7rem;
-		font-size: 0.85rem;
-		color: var(--ink-2);
-	}
-	.small {
-		font-size: 0.85rem;
-	}
-	.small-btn {
-		padding: 0.35em 0.8em;
-		font-size: 0.82rem;
-		white-space: nowrap;
-	}
-	.more {
-		display: flex;
-		justify-content: center;
-		margin-top: 1.2rem;
-	}
-	@media (max-width: 760px) {
-		.filters {
-			grid-template-columns: 1fr 1fr;
-			position: static;
-		}
-		.q {
-			grid-column: 1 / -1;
-		}
-	}
-</style>

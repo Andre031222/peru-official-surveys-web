@@ -102,4 +102,6 @@ export const api = {
 export const REPO = 'https://github.com/Andre031222/peru-official-surveys-r';
 export const REPO_ANALYSIS = 'https://github.com/Andre031222/peru-survey-indicators-r';
 export const DOCS = 'https://andre031222.github.io/peru-official-surveys-r/';
+export const DOCS_ANALYSIS = 'https://andre031222.github.io/peru-survey-indicators-r/';
 export const INSTALL = 'remotes::install_github("Andre031222/peru-official-surveys-r")';
+export const INSTALL_ANALYSIS = 'remotes::install_github("Andre031222/peru-survey-indicators-r")';

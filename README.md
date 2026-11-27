@@ -21,11 +21,16 @@ lists anything the package cannot download.
 
 | Page | What it shows |
 |---|---|
-| `/` | What faperu is, how to install it, the five verbs, the ten sources and the official figures it reproduces |
+| `/` | The faperu family: what the two packages do, the ten sources, real maps and the official figures they reproduce |
+| `/faperu` and `/analysis` | One page per package: install line, how it works with real R output, and every function |
 | `/explore` | Search across every module (case and accent insensitive), filter by source, year and format, and get the R code for a module, with the columns you want |
 | `/sources` and `/sources/{id}` | Each source: years, modules per year, verified survey design and the document behind it |
 
-Spanish first, English one click away; light and dark themes; works on a phone.
+Spanish first, English one click away; light and dark themes (the new theme opens as a circle
+from the button); works on a phone. Design in the shadcn style with Tailwind CSS 4, the Geist and
+Kalam typefaces and Lucide icons, all bundled (no font or icon CDN). The maps and the console
+output on the site are real: they were made with faperu and faperu.analysis from the 2024
+microdata (`frontend/static/img/`, `frontend/src/lib/data/`).
 
 ## Layout
 

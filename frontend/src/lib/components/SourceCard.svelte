@@ -1,68 +1,29 @@
 <script lang="ts">
+	import { ArrowUpRight } from '@lucide/svelte';
 	import type { SurveySummary } from '#lib/api.ts';
-	import { i18n } from '#lib/i18n.svelte.ts';
+	import { i18n, tr } from '#lib/i18n.svelte.ts';
+	import { meta } from '#lib/sources.ts';
 
 	let { s }: { s: SurveySummary } = $props();
+	const M = $derived(meta(s.id));
 </script>
 
-<a class="card src" href="/sources/{s.id}">
-	<div class="top">
-		<strong>{s.acronym}</strong>
-		<span class="muted">{s.agency.split(',')[0]}</span>
+<a href="/sources/{s.id}" class="group flex flex-col gap-4 rounded-xl border bg-card p-5 transition-all hover:-translate-y-0.5 hover:shadow-md">
+	<div class="flex items-start justify-between">
+		<span class="grid size-10 place-items-center rounded-lg border bg-muted/50"><M.icon class="size-5" /></span>
+		<ArrowUpRight class="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 	</div>
-	<p>{s.name}</p>
-	<div class="meta">
-		<span>{s.from}–{s.to}</span>
-		<span>{s.modules.toLocaleString()} {i18n.t('modules')}</span>
+	<div class="flex-1">
+		<p class="font-semibold">{s.acronym}</p>
+		<p class="text-sm text-muted-foreground">{i18n.lang === 'es' ? M.es : M.en}</p>
 	</div>
-	<div>
+	<div class="flex flex-wrap items-center gap-1.5 text-xs">
+		<span class="rounded-md border px-2 py-0.5 tabular-nums">{s.from}–{s.to}</span>
+		<span class="rounded-md border px-2 py-0.5 tabular-nums">{i18n.num(s.modules)} {tr('módulos', 'modules')}</span>
 		{#if s.design}
-			<span class="tag ok">{i18n.t('design_yes')}</span>
+			<span class="rounded-md bg-ok/10 px-2 py-0.5 font-medium text-ok">{tr('diseño verificado', 'verified design')}</span>
 		{:else if s.kind === 'censo'}
-			<span class="tag">{i18n.t('census')}</span>
+			<span class="rounded-md bg-muted px-2 py-0.5">{tr('censo', 'census')}</span>
 		{/if}
-		{#each s.formats.slice(0, 4) as f (f)}
-			<span class="tag">{f.split(' ')[0]}</span>
-		{/each}
 	</div>
 </a>
-
-<style>
-	.src {
-		display: flex;
-		flex-direction: column;
-		gap: 0.4rem;
-		padding: 1.1rem 1.2rem;
-		color: var(--ink);
-		text-decoration: none;
-		transition: border-color 0.15s;
-	}
-	.src:hover {
-		border-color: var(--brand);
-	}
-	.top {
-		display: flex;
-		justify-content: space-between;
-		gap: 0.5rem;
-	}
-	.top strong {
-		font: 700 1.2rem var(--serif);
-		color: var(--brand);
-	}
-	.top span {
-		font-size: 0.8rem;
-	}
-	p {
-		margin: 0;
-		font-size: 0.95rem;
-		color: var(--ink-2);
-		flex: 1;
-	}
-	.meta {
-		display: flex;
-		justify-content: space-between;
-		font-size: 0.85rem;
-		color: var(--ink-3);
-		font-variant-numeric: tabular-nums;
-	}
-</style>

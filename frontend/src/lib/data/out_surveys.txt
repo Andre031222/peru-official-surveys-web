@@ -1,0 +1,12 @@
+<faperu: 10 official sources of Peru>
+ survey  source   years     modules design name                                        
+ enaho   ENAHO    2002-2025 722     yes    Encuesta Nacional de Hogares sobre Condicio~
+ endes   ENDES    2010-2025 198     yes    Encuesta Demográfica y de Salud Familiar    
+ ena     ENA      2014-2025 241     yes    Encuesta Nacional Agropecuaria              
+ epen    EPEN     2001-2026 953     yes    Encuesta Permanente de Empleo Nacional (y E~
+ enapres ENAPRES  2010-2025 204     yes    Encuesta Nacional de Programas Presupuestal~
+ enut    ENUT     2010-2024  13     yes    Encuesta Nacional de Uso del Tiempo         
+ enares  ENARES   2013-2024  77     yes    Encuesta Nacional sobre Relaciones Sociales 
+ eea     EEA      2001-2025 604     -      Encuesta Económica Anual                    
+ escale  CE       2004-2025  75     census Censo Educativo (Censo Escolar)             
+ cpv2017 CPV 2017 2017        5     census Censos Nacionales 2017: XII de Población, V~
