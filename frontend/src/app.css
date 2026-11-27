@@ -10,12 +10,18 @@
    #14558F, faperu.analysis from navy #0F426F to petrol #08728C. Neutrals
    carry a touch of that blue so the logos sit naturally on them. */
 :root {
-	--background: oklch(1 0 0);
-	--foreground: oklch(0.2 0.02 245);
-	--card: oklch(1 0 0);
-	--muted: oklch(0.967 0.006 230);
-	--muted-foreground: oklch(0.52 0.02 240);
-	--border: oklch(0.915 0.008 230);
+	--background: #ffffff;
+	--foreground: #1d1d1f;
+	--card: #ffffff;
+	--muted: #f5f5f7;
+	--muted-foreground: #6e6e73;
+	--border: #e5e5ea;
+	/* Chart palette, shadcn style: five clear hues for data, icons and tables. */
+	--chart-1: #0d9488;
+	--chart-2: #2563eb;
+	--chart-3: #7c3aed;
+	--chart-4: #d97706;
+	--chart-5: #e11d48;
 	--primary: oklch(0.43 0.11 250);
 	--primary-foreground: oklch(0.99 0 0);
 	--faperu: oklch(0.58 0.1 205);
@@ -27,7 +33,7 @@
 	--ok: oklch(0.55 0.13 160);
 	--warn: oklch(0.7 0.15 70);
 	--bad: oklch(0.58 0.19 25);
-	--code: oklch(0.975 0.006 230);
+	--code: #f5f5f7;
 	--code-foreground: oklch(0.25 0.03 245);
 	--code-muted: oklch(0.55 0.02 240);
 	--tok-c: oklch(0.6 0.02 240);
@@ -41,12 +47,17 @@
 }
 
 .dark {
-	--background: oklch(0.16 0.015 245);
-	--foreground: oklch(0.97 0.005 230);
-	--card: oklch(0.2 0.018 245);
-	--muted: oklch(0.25 0.02 245);
-	--muted-foreground: oklch(0.72 0.02 235);
-	--border: oklch(0.9 0.02 230 / 12%);
+	--background: #000000;
+	--foreground: #f5f5f7;
+	--card: #1c1c1e;
+	--muted: #1c1c1e;
+	--muted-foreground: #a1a1a6;
+	--border: #2c2c2e;
+	--chart-1: #2dd4bf;
+	--chart-2: #60a5fa;
+	--chart-3: #a78bfa;
+	--chart-4: #fbbf24;
+	--chart-5: #fb7185;
 	--primary: oklch(0.74 0.11 200);
 	--primary-foreground: oklch(0.18 0.03 245);
 	--faperu: oklch(0.76 0.11 200);
@@ -56,7 +67,7 @@
 	--brand-from: #3cc6cc;
 	--brand-to: #5b9be0;
 	--ok: oklch(0.74 0.14 160);
-	--code: oklch(0.13 0.02 245);
+	--code: #1c1c1e;
 	--code-foreground: oklch(0.93 0.01 230);
 	--code-muted: oklch(0.65 0.02 235);
 	--tok-c: oklch(0.6 0.02 240);
@@ -88,16 +99,6 @@
 	--display: var(--font-serif);
 	--display-weight: 600;
 	--display-tracking: -0.015em;
-	--background: oklch(0.985 0.007 85);
-	--muted: oklch(1 0 0);
-	--card: oklch(1 0 0);
-	--border: oklch(0.9 0.012 80);
-}
-.dark.site-analysis {
-	--background: oklch(0.17 0.02 250);
-	--muted: oklch(0.21 0.025 250);
-	--card: oklch(0.21 0.025 250);
-	--border: oklch(0.9 0.02 230 / 13%);
 }
 
 /* faperu.analysis: navy to petrol, from its logo. The `faperu` tokens are the
@@ -139,6 +140,11 @@
 	--color-analysis: var(--analysis);
 	--color-analysis-soft: var(--analysis-soft);
 	--color-ok: var(--ok);
+	--color-chart-1: var(--chart-1);
+	--color-chart-2: var(--chart-2);
+	--color-chart-3: var(--chart-3);
+	--color-chart-4: var(--chart-4);
+	--color-chart-5: var(--chart-5);
 	--color-warn: var(--warn);
 	--color-bad: var(--bad);
 	--color-code: var(--code);
@@ -223,8 +229,9 @@
 		font-size: 1rem;
 		font-weight: 500;
 	}
-	/* On the bulletin, grey tiles become white cards with a thin rule. */
+	/* On the bulletin, tiles are white cards with a thin rule. */
 	.site-analysis .bg-muted {
+		background: var(--card);
 		border: 1px solid var(--border);
 	}
 	/* faperu's hero sits on a faint dot grid, like graph paper. */

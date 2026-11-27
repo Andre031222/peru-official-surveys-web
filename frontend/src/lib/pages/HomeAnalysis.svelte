@@ -9,6 +9,8 @@
 	import SectionTitle from '#lib/components/SectionTitle.svelte';
 	import CountUp from '#lib/components/CountUp.svelte';
 	import Logo from '#lib/components/Logo.svelte';
+	import PhotoGrid from '#lib/components/PhotoGrid.svelte';
+	import { ANALYSIS_PHOTOS } from '#lib/photos.ts';
 	import outIndicator from '#lib/data/out_indicator.txt?raw';
 	import outQuality from '#lib/data/out_quality.txt?raw';
 	import outUnemployment from '#lib/data/out_unemployment.txt?raw';
@@ -58,7 +60,7 @@
 	<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
 		{#each INDICATORS.slice(0, 4) as ind, i (ind.id)}
 			<a use:reveal={i * 60} href="/indicators#{ind.id}" class="rounded-2xl bg-muted p-6 transition-colors hover:bg-faperu-soft">
-				<div class="flex items-center justify-between text-sm"><ind.icon class="size-5 text-faperu" /><span class="text-muted-foreground">{ind.survey} 2024</span></div>
+				<div class="flex items-center justify-between text-sm"><span class="grid size-9 place-items-center rounded-lg {ind.tint}"><ind.icon class="size-[18px] {ind.fg}" /></span><span class="text-muted-foreground">{ind.survey} 2024</span></div>
 				<p class="mt-6 text-5xl font-semibold tracking-tight tabular-nums">{i18n.num(ind.ours, 2)}<span class="text-2xl text-muted-foreground">%</span></p>
 				<p class="mt-2 font-medium">{i18n.lang === 'es' ? ind.es : ind.en}</p>
 				<p class="mt-1 text-sm text-muted-foreground">INEI: {i18n.num(ind.inei, 1)} %</p>
@@ -66,6 +68,17 @@
 		{/each}
 	</div>
 	<p class="mt-6 text-center"><a href="/indicators" class={link}>{tr('Los siete indicadores', 'All seven indicators')}<ChevronRight class="size-4" /></a></p>
+</section>
+
+<!-- What the figures are about -->
+<section class="mx-auto max-w-6xl px-4 pt-20">
+	<SectionTitle
+		label={tr('Detrás de cada cifra', 'Behind every figure')}
+		title={tr('Cada indicador habla de personas.', 'Every indicator is about people.')}
+		mark={tr('de personas.', 'about people.')}
+		lead={tr('Por eso importa estimarlo bien, con su error y su calidad.', 'That is why it matters to estimate it well, with its error and quality.')}
+	/>
+	<PhotoGrid photos={ANALYSIS_PHOTOS} />
 </section>
 
 <!-- Maps -->
@@ -92,22 +105,22 @@
 <section class="mx-auto max-w-6xl px-4 pt-20">
 	<div class="grid gap-4 md:grid-cols-6">
 		<div use:reveal class="rounded-2xl bg-muted p-8 md:col-span-3">
-			<Gauge class="size-6 text-faperu" />
+			<Gauge class="size-6 text-chart-2" />
 			<h3 class="mt-4 text-2xl font-semibold tracking-tight">{tr('La calidad del INEI.', "INEI's quality bands.")}</h3>
 			<p class="mt-2 text-muted-foreground">{tr('Según el coeficiente de variación de cada estimación.', 'From the coefficient of variation of each estimate.')}</p>
 			<div class="mt-6 space-y-3 text-sm">
 				{#each BANDS as b (b.q)}
 					<div class="grid grid-cols-[7rem_1fr_4rem] items-center gap-3">
 						<span class="font-medium first-letter:uppercase">{i18n.lang === 'es' ? b.q : b.en}</span>
-						<div class="h-2.5 overflow-hidden rounded-full bg-background"><div use:reveal class="bar h-full rounded-full bg-[linear-gradient(90deg,var(--brand-from),var(--brand-to))]" style="--w:{b.w}%"></div></div>
+						<div class="h-2.5 overflow-hidden rounded-full bg-background"><div use:reveal class="bar h-full rounded-full {b.bar}" style="--w:{b.w}%"></div></div>
 						<span class="text-right font-mono text-xs text-muted-foreground">{b.cv}</span>
 					</div>
 				{/each}
 			</div>
 		</div>
-		{#each [{ i: Link2, t: tr('Une encuestas.', 'Link surveys.'), d: tr('Por departamento o distrito y año, en el marco del Censo 2017.', 'By department or district and year, on the 2017 Census frame.') }, { i: Table, t: tr('Tablas para tu artículo.', 'Tables for your paper.'), d: tr('En LaTeX o Markdown, con la nota de calidad.', 'In LaTeX or Markdown, with the quality note.') }, { i: MapIcon, t: tr('Mapas listos.', 'Ready maps.'), d: tr('Con los límites del INEI, guardados en caché.', 'On INEI boundaries, cached.') }] as c, i (c.t)}
+		{#each [{ i: Link2, c: 'text-chart-3', t: tr('Une encuestas.', 'Link surveys.'), d: tr('Por departamento o distrito y año, en el marco del Censo 2017.', 'By department or district and year, on the 2017 Census frame.') }, { i: Table, c: 'text-chart-4', t: tr('Tablas para tu artículo.', 'Tables for your paper.'), d: tr('En LaTeX o Markdown, con la nota de calidad.', 'In LaTeX or Markdown, with the quality note.') }, { i: MapIcon, c: 'text-chart-1', t: tr('Mapas listos.', 'Ready maps.'), d: tr('Con los límites del INEI, guardados en caché.', 'On INEI boundaries, cached.') }] as c, i (c.t)}
 			<div use:reveal={i * 80} class="rounded-2xl bg-muted p-8 md:col-span-3">
-				<c.i class="size-6 text-faperu" />
+				<c.i class="size-6 {c.c}" />
 				<h3 class="mt-4 text-xl font-semibold tracking-tight">{c.t}</h3>
 				<p class="mt-2 text-muted-foreground">{c.d}</p>
 			</div>

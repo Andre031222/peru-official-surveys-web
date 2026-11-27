@@ -30,7 +30,7 @@
 			<article use:reveal={(i % 2) * 80} id={ind.id} class="scroll-mt-28 rounded-2xl bg-muted p-7">
 				<div class="flex items-start justify-between gap-4">
 					<div class="flex items-center gap-3">
-						<span class="grid size-11 place-items-center rounded-2xl bg-background"><ind.icon class="size-5 text-faperu" /></span>
+						<span class="grid size-11 place-items-center rounded-xl {ind.tint}"><ind.icon class="size-5 {ind.fg}" /></span>
 						<div>
 							<h2 class="font-semibold">{i18n.lang === 'es' ? ind.es : ind.en}</h2>
 							<p class="text-sm text-muted-foreground">{ind.survey} 2024</p>

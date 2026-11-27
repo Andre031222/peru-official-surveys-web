@@ -10,6 +10,8 @@
 	import SectionTitle from '#lib/components/SectionTitle.svelte';
 	import CountUp from '#lib/components/CountUp.svelte';
 	import Logo from '#lib/components/Logo.svelte';
+	import PhotoGrid from '#lib/components/PhotoGrid.svelte';
+	import { FAPERU_PHOTOS } from '#lib/photos.ts';
 	import outCatalog from '#lib/data/out_catalog.txt?raw';
 	import outSurveys from '#lib/data/out_surveys.txt?raw';
 	import outSvymean from '#lib/data/out_svymean.txt?raw';
@@ -68,6 +70,17 @@
 	</div>
 </section>
 
+<!-- Who the surveys count -->
+<section class="mx-auto max-w-6xl px-4 pt-20">
+	<SectionTitle
+		label={tr('Las encuestas', 'The surveys')}
+		title={tr('El Perú que miden las encuestas.', 'The Peru the surveys measure.')}
+		mark={tr('miden las encuestas.', 'the surveys measure.')}
+		lead={tr('Hogares, trabajo, empresas, servicios y escuelas, de la costa a la sierra y la selva.', 'Households, jobs, firms, services and schools, from the coast to the highlands and the rainforest.')}
+	/>
+	<PhotoGrid photos={FAPERU_PHOTOS} />
+</section>
+
 <!-- See it work -->
 <section class="mx-auto max-w-5xl px-4 pt-20">
 	<SectionTitle
@@ -93,7 +106,7 @@
 			{#each [...sources, ...sources] as s, i (s.id + i)}
 				{@const M = meta(s.id)}
 				<a href="/sources/{s.id}" class="flex items-center gap-3 rounded-2xl bg-muted px-5 py-4 whitespace-nowrap transition-colors hover:bg-faperu-soft" aria-hidden={i >= sources.length} tabindex={i >= sources.length ? -1 : undefined}>
-					<span class="grid size-10 place-items-center rounded-full bg-background"><M.icon class="size-5 text-faperu" /></span>
+					<span class="grid size-10 place-items-center rounded-xl {M.tint}"><M.icon class="size-5 {M.fg}" /></span>
 					<span class="text-left">
 						<strong class="block">{s.acronym}</strong>
 						<span class="text-sm text-muted-foreground">{i18n.lang === 'es' ? M.es : M.en}</span>
@@ -110,29 +123,29 @@
 	<SectionTitle label={tr('Comprobado, no supuesto', 'Checked, not assumed')} title={tr('Rápido. Exacto. Seguro.', 'Fast. Exact. Safe.')} mark={tr('Exacto.', 'Exact.')} />
 	<div class="grid gap-4 md:grid-cols-6">
 		<div use:reveal class="rounded-2xl bg-muted p-8 md:col-span-4">
-			<Gauge class="size-6 text-faperu" />
+			<Gauge class="size-6 text-chart-2" />
 			<h3 class="mt-4 text-2xl font-semibold tracking-tight">{tr('Lee solo lo que usas.', 'Read only what you use.')}</h3>
 			<p class="mt-2 text-muted-foreground">{tr('8 de las 1425 columnas del módulo de empleo de la ENAHO 2024.', '8 of the 1425 columns of the ENAHO 2024 employment module.')}</p>
 			<div class="mt-8 space-y-4 text-sm">
 				{#each [{ l: tr('8 columnas', '8 columns'), s: 0.69, w: 6 }, { l: tr('Archivo entero', 'Whole file'), s: 11.55, w: 100 }] as b (b.l)}
 					<div class="grid grid-cols-[7.5rem_1fr_4rem] items-center gap-3">
 						<span class="text-muted-foreground">{b.l}</span>
-						<div class="h-3 overflow-hidden rounded-full bg-background"><div use:reveal class="bar h-full rounded-full bg-[linear-gradient(90deg,var(--brand-from),var(--brand-to))]" style="--w:{b.w}%"></div></div>
+						<div class="h-3 overflow-hidden rounded-full bg-background"><div use:reveal class="bar h-full rounded-full bg-[linear-gradient(90deg,var(--chart-2),var(--chart-1))]" style="--w:{b.w}%"></div></div>
 						<span class="text-right font-medium tabular-nums">{i18n.num(b.s, 1)} s</span>
 					</div>
 				{/each}
 			</div>
 		</div>
 		<div use:reveal={80} class="flex flex-col justify-between rounded-2xl bg-muted p-8 md:col-span-2">
-			<FileCheck class="size-6 text-ok" />
+			<FileCheck class="size-6 text-chart-1" />
 			<div>
 				<p class="mt-8 text-6xl font-semibold tracking-tight"><CountUp value={757} /></p>
 				<p class="mt-2 text-muted-foreground">{tr('archivos en Stata, SPSS y CSV con los mismos valores.', 'files in Stata, SPSS and CSV with the same values.')}</p>
 			</div>
 		</div>
-		{#each [{ i: ShieldCheck, t: tr('Descarga segura.', 'Safe download.'), d: tr('Cuatro a la vez, reanuda los cortes y comprueba cada archivo con SHA-256.', 'Four at a time, resumes broken transfers and checks every file with SHA-256.') }, { i: Scale, t: tr('Diseño verificado.', 'Verified design.'), d: tr('Factor, estrato y conglomerado revisados en las fichas técnicas del INEI.', "Weight, strata and cluster checked against INEI's technical sheets.") }, { i: MapPin, t: tr('Ubigeo armonizado.', 'Harmonised ubigeo.'), d: tr('Códigos de 2004 a 2025 llevados a los 1874 distritos del Censo 2017.', 'Codes from 2004 to 2025 moved to the 1874 districts of the 2017 Census.') }] as c, i (c.t)}
+		{#each [{ i: ShieldCheck, c: 'text-chart-3', t: tr('Descarga segura.', 'Safe download.'), d: tr('Cuatro a la vez, reanuda los cortes y comprueba cada archivo con SHA-256.', 'Four at a time, resumes broken transfers and checks every file with SHA-256.') }, { i: Scale, c: 'text-chart-4', t: tr('Diseño verificado.', 'Verified design.'), d: tr('Factor, estrato y conglomerado revisados en las fichas técnicas del INEI.', "Weight, strata and cluster checked against INEI's technical sheets.") }, { i: MapPin, c: 'text-chart-5', t: tr('Ubigeo armonizado.', 'Harmonised ubigeo.'), d: tr('Códigos de 2004 a 2025 llevados a los 1874 distritos del Censo 2017.', 'Codes from 2004 to 2025 moved to the 1874 districts of the 2017 Census.') }] as c, i (c.t)}
 			<div use:reveal={i * 80} class="rounded-2xl bg-muted p-8 md:col-span-2">
-				<c.i class="size-6 text-faperu" />
+				<c.i class="size-6 {c.c}" />
 				<h3 class="mt-4 text-xl font-semibold tracking-tight">{c.t}</h3>
 				<p class="mt-2 text-muted-foreground">{c.d}</p>
 			</div>
@@ -152,7 +165,7 @@
 		{#each examples as e, i (e.q)}
 			{@const M = meta(e.survey)}
 			<a use:reveal={i * 70} href="/explore?q={e.q}&survey={e.survey}&year={e.year}&open=1" class="group flex flex-col rounded-2xl bg-muted p-6 transition-colors hover:bg-faperu-soft">
-				<span class="grid size-12 place-items-center rounded-2xl bg-background"><M.icon class="size-6 text-faperu" /></span>
+				<span class="grid size-12 place-items-center rounded-xl {M.tint}"><M.icon class="size-6 {M.fg}" /></span>
 				<p class="mt-6 text-lg font-semibold">{e.t}</p>
 				<p class="text-sm text-muted-foreground">{e.s}</p>
 				<span class="mt-6 inline-flex items-center gap-1 text-sm font-medium text-faperu"><Search class="size-4" />“{e.q}”<ChevronRight class="size-4 transition-transform group-hover:translate-x-0.5" /></span>

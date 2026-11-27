@@ -10,10 +10,10 @@
 
 	// INEI rates each estimate by its coefficient of variation.
 	const bands = $derived([
-		{ q: 'muy buena', cv: '< 5 %', c: 'bg-analysis', d: tr('Se publica sin reservas', 'Published as is') },
-		{ q: 'buena', cv: '5–10 %', c: 'bg-analysis/70', d: tr('Confiable', 'Reliable') },
-		{ q: 'aceptable', cv: '10–15 %', c: 'bg-amber-500', d: tr('Usar con cuidado', 'Use with care') },
-		{ q: 'referencial', cv: '> 15 %', c: 'bg-faperu', d: tr('Solo como referencia', 'For reference only') }
+		{ q: 'muy buena', cv: '< 5 %', c: 'bg-chart-1', d: tr('Se publica sin reservas', 'Published as is') },
+		{ q: 'buena', cv: '5–10 %', c: 'bg-chart-2', d: tr('Confiable', 'Reliable') },
+		{ q: 'aceptable', cv: '10–15 %', c: 'bg-chart-4', d: tr('Usar con cuidado', 'Use with care') },
+		{ q: 'referencial', cv: '> 15 %', c: 'bg-chart-5', d: tr('Solo como referencia', 'For reference only') }
 	]);
 
 	const fns = $derived([
@@ -25,6 +25,8 @@
 		{ f: 'fpa_map()', d: tr('Mapa con los límites del INEI', "Map on INEI's boundaries"), i: MapIcon },
 		{ f: 'fpa_table()', d: tr('Tabla para el artículo, en LaTeX o Markdown', 'Table for the paper, in LaTeX or Markdown'), i: Table }
 	]);
+	// Each step and function gets its own colour from the chart palette.
+	const PAL = ['text-chart-1', 'text-chart-2', 'text-chart-3', 'text-chart-4', 'text-chart-5'];
 </script>
 
 <svelte:head><title>{tr('Guía', 'Guide')} · faperu.analysis</title></svelte:head>
@@ -83,7 +85,7 @@
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}
 			<div use:reveal={(i % 3) * 60} class="flex items-start gap-3 rounded-2xl bg-muted p-4">
-				<f.i class="mt-0.5 size-4 shrink-0 text-analysis" />
+				<f.i class="mt-0.5 size-4 shrink-0 {PAL[i % 5]}" />
 				<div>
 					<code class="font-mono text-sm font-semibold">{f.f}</code>
 					<p class="text-sm text-muted-foreground">{f.d}</p>

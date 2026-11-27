@@ -43,6 +43,9 @@
 		{ f: 'fa_check_updates()', d: tr('Años nuevos en la fuente', 'New years at the source'), i: RefreshCw },
 		{ f: 'fa_cache()', d: tr('Carpeta de caché', 'Cache folder'), i: Database }
 	]);
+	// Each step and function gets its own colour from the chart palette.
+	const PAL = ['text-chart-1', 'text-chart-2', 'text-chart-3', 'text-chart-4', 'text-chart-5'];
+	const TINT = ['bg-chart-1/12', 'bg-chart-2/12', 'bg-chart-3/12', 'bg-chart-4/12', 'bg-chart-5/12'];
 </script>
 
 <svelte:head><title>{tr('Guía', 'Guide')} · faperu</title></svelte:head>
@@ -72,7 +75,7 @@
 		{#each steps as s, i (s.title)}
 			<div use:reveal class="grid items-start gap-8 lg:grid-cols-[1fr_1.5fr]">
 				<div class="lg:pt-6">
-					<span class="grid size-11 place-items-center rounded-xl bg-faperu-soft text-faperu"><s.icon class="size-5" /></span>
+					<span class="grid size-11 place-items-center rounded-xl {TINT[i % 5]} {PAL[i % 5]}"><s.icon class="size-5" /></span>
 					<h3 class="mt-4 text-2xl font-semibold tracking-tight">{s.title}</h3>
 					<p class="mt-2 text-muted-foreground">{s.text}</p>
 				</div>
@@ -87,7 +90,7 @@
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}
 			<div use:reveal={(i % 3) * 60} class="flex items-start gap-3 rounded-2xl bg-muted p-4">
-				<f.i class="mt-0.5 size-4 shrink-0 text-faperu" />
+				<f.i class="mt-0.5 size-4 shrink-0 {PAL[i % 5]}" />
 				<div>
 					<code class="font-mono text-sm font-semibold">{f.f}</code>
 					<p class="text-sm text-muted-foreground">{f.d}</p>

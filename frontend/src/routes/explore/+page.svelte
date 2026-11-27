@@ -144,7 +144,7 @@
 				data-sveltekit-reload
 				class="group flex items-center gap-4 rounded-2xl bg-muted p-4 transition-colors hover:bg-faperu-soft"
 			>
-				<span class="grid size-12 shrink-0 place-items-center rounded-xl bg-background"><M.icon class="size-6 text-faperu" /></span>
+				<span class="grid size-12 shrink-0 place-items-center rounded-xl {M.tint}"><M.icon class="size-6 {M.fg}" /></span>
 				<span class="min-w-0">
 					<span class="block font-semibold">{e.t}</span>
 					<span class="block truncate text-sm text-muted-foreground">{e.s} · “{e.q}”</span>
@@ -194,7 +194,7 @@
 			{@const open = openKey === key(m)}
 			<li class={open ? 'bg-muted/40' : ''}>
 				<div class="flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-					<span class="hidden size-11 shrink-0 place-items-center rounded-xl bg-muted sm:grid"><M.icon class="size-5 text-faperu" /></span>
+					<span class="hidden size-11 shrink-0 place-items-center rounded-xl sm:grid {M.tint}"><M.icon class="size-5 {M.fg}" /></span>
 					<div class="min-w-0 flex-1">
 						<p class="font-medium">
 							{m.name.trim()}

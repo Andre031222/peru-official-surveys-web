@@ -43,7 +43,7 @@
 	{:else}
 		<div use:reveal class="mt-8 flex flex-col gap-6 border-b pb-10 md:flex-row md:items-end md:justify-between">
 			<div class="flex gap-5">
-				<span class="grid size-16 shrink-0 place-items-center rounded-full bg-muted"><M.icon class="size-8" /></span>
+				<span class="grid size-16 shrink-0 place-items-center rounded-2xl {M.tint}"><M.icon class="size-8 {M.fg}" /></span>
 				<div>
 					<p class="eyebrow">{s.acronym} · {i18n.lang === 'es' ? M.es : M.en}</p>
 					<h1 class="mt-1 max-w-3xl text-3xl font-bold tracking-tight text-balance sm:text-4xl">{s.name}</h1>

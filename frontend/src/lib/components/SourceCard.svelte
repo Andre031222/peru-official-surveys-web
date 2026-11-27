@@ -10,7 +10,7 @@
 
 <a href="/sources/{s.id}" class="group flex flex-col gap-4 rounded-2xl bg-muted p-5 transition-all hover:-translate-y-0.5 hover:bg-faperu-soft">
 	<div class="flex items-start justify-between">
-		<span class="grid size-10 place-items-center rounded-full bg-background"><M.icon class="size-5" /></span>
+		<span class="grid size-10 place-items-center rounded-xl {M.tint}"><M.icon class="size-5 {M.fg}" /></span>
 		<ArrowUpRight class="size-4 text-muted-foreground transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 	</div>
 	<div class="flex-1">
