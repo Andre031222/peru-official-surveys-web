@@ -47,8 +47,8 @@
 
 <Hero
 	eyebrow={tr('Paquete de R · encuestas y censos oficiales', 'R package · official surveys and censuses')}
-	title={tr('Las encuestas oficiales del Perú,', "Peru's official surveys,")}
-	accent={tr('listas para analizar en R.', 'ready to analyse in R.')}
+	title={tr('Encuestas oficiales del Perú', "Peru's official surveys")}
+	accent={tr('listas en R', 'ready in R')}
 	lead={tr(
 		'faperu baja las bases del INEI y del MINEDU, las lee y les aplica el diseño muestral correcto, para que tus cifras salgan con su error y su calidad, como las oficiales. Sirve para la ENAHO, la ENDES, la ENA y siete fuentes más.',
 		"faperu downloads the INEI and MINEDU files, reads them and applies the right sampling design, so your figures come with their error and quality, like the official ones. It covers ENAHO, ENDES, ENA and seven more sources."
@@ -73,7 +73,7 @@
 <section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle
 		label={tr('Las encuestas', 'The surveys')}
-		title={tr('El Perú que miden las encuestas.', 'The Peru the surveys measure.')}
+		title={tr('El Perú que miden las encuestas', 'The Peru the surveys measure')}
 		mark={tr('miden las encuestas.', 'the surveys measure.')}
 		lead={tr('Hogares, trabajo, empresas, servicios y escuelas, de la costa a la sierra y la selva.', 'Households, jobs, firms, services and schools, from the coast to the highlands and the rainforest.')}
 	/>
@@ -84,7 +84,7 @@
 <section class="mx-auto max-w-5xl px-4 pt-20">
 	<SectionTitle
 		label={tr('Así se usa', 'How it looks')}
-		title={tr('De la encuesta a la cifra, sin pelear con archivos.', 'From survey to figure, without fighting files.')}
+		title={tr('De la encuesta a la cifra, sin pelear con archivos', 'From survey to figure, without fighting files')}
 		mark={tr('sin pelear con archivos.', 'without fighting files.')}
 		lead={tr('Salida real de R con la ENAHO 2024.', 'Real R output with ENAHO 2024.')}
 	/>
@@ -96,7 +96,7 @@
 	<div class="mx-auto max-w-5xl px-4">
 		<SectionTitle
 			label={tr('Diez fuentes', 'Ten sources')}
-			title={tr('Diez fuentes oficiales, una misma forma de usarlas.', 'Ten official sources, one way to use them.')}
+			title={tr('Diez fuentes oficiales, una misma forma de usarlas', 'Ten official sources, one way to use them')}
 			mark={tr('una misma forma de usarlas.', 'one way to use them.')}
 		/>
 	</div>
@@ -119,7 +119,7 @@
 
 <!-- Why trust it -->
 <section class="mx-auto max-w-6xl px-4 pt-20">
-	<SectionTitle label={tr('Comprobado, no supuesto', 'Checked, not assumed')} title={tr('Rápido. Exacto. Seguro.', 'Fast. Exact. Safe.')} mark={tr('Exacto.', 'Exact.')} />
+	<SectionTitle label={tr('Comprobado, no supuesto', 'Checked, not assumed')} title={tr('Rápido, exacto y seguro', 'Fast, exact and safe')} mark={tr('exacto', 'exact')} />
 	<div class="grid gap-4 md:grid-cols-6">
 		<div use:reveal class="rounded-2xl bg-muted p-8 md:col-span-4">
 			<Gauge class="size-6 text-chart-2" />
@@ -156,7 +156,7 @@
 <section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle
 		label={tr('Explorar los datos', 'Explore the data')}
-		title={tr('Encuentra el módulo y copia el código.', 'Find the module and copy the code.')}
+		title={tr('Encuentra el módulo y copia el código', 'Find the module and copy the code')}
 		mark={tr('copia el código.', 'copy the code.')}
 		lead={tr('Sin instalar nada. Elige un ejemplo:', 'Without installing anything. Pick an example:')}
 	/>
