@@ -1,0 +1,10 @@
+# Dependencias y compilados
+node_modules/
+.svelte-kit/
+frontend/build/
+backend/target/
+
+# Secretos
+.env
+*.pem
+*.key

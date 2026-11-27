@@ -1,0 +1,14 @@
+# On the VPS: docker compose up -d --build
+# The app listens only on localhost; Caddy in front gives HTTPS.
+services:
+  web:
+    build:
+      context: ..
+      args:
+        FAPERU_REF: main
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    read_only: true
+    security_opt:
+      - no-new-privileges:true
