@@ -2,12 +2,13 @@
 //!
 //! Settings come from the environment:
 //!   FAPERU_CATALOG  folder with the catalog YAML files (inst/catalog of faperu)
-//!   FAPERU_STATIC   folder with the built front end
+//!   FAPERU_STATIC   folder to serve: the built front end or a pkgdown site
 //!   FAPERU_ADDR     address to listen on, 127.0.0.1:8080 by default
 
 mod api;
 mod catalog;
 mod search;
+mod site;
 mod snippet;
 
 use std::{env, path::PathBuf};
@@ -19,7 +20,6 @@ use axum::{
 };
 use tower_http::{
     compression::CompressionLayer,
-    services::{ServeDir, ServeFile},
     set_header::SetResponseHeaderLayer,
     trace::TraceLayer,
 };
@@ -48,15 +48,14 @@ async fn main() -> Result<()> {
     );
     let state: api::Shared = Box::leak(Box::new(api::AppState { catalog, index }));
 
-    // The front end is a single-page app: unknown paths get its shell, 200.html.
-    let site = ServeDir::new(&static_dir)
-        .precompressed_br()
-        .precompressed_gzip()
-        .fallback(ServeFile::new(static_dir.join("200.html")));
+    // Files with clean addresses (see site.rs): the SvelteKit app or a
+    // pkgdown site, whichever FAPERU_STATIC points to.
+    let root: site::Root = std::sync::Arc::new(static_dir.clone());
 
     let app = Router::new()
         .nest("/api", api::routes().with_state(state))
-        .fallback_service(site)
+        .fallback(site::serve)
+        .with_state(root)
         .layer(CompressionLayer::new())
         .layer(SetResponseHeaderLayer::overriding(
             header::X_CONTENT_TYPE_OPTIONS,
