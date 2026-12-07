@@ -3,9 +3,9 @@
 #   /        sitio (Rust, 127.0.0.1:8130, servicio faperu-web)
 #   /docs/   documentación pkgdown
 #   /r/      repositorio de R: install.packages("faperu", repos = "https://faperu.ftorres.org/r")
-# Uso, desde Packages/: bash faperu-web/deploy/ftorres/publicar.sh
+# Uso, desde la carpeta 19.-faperu_PeruOfficialSurveys_R/: bash faperu-web/deploy/ftorres/publicar.sh
 set -euo pipefail
-cd "$(dirname "$0")/../../.."          # Packages/
+cd "$(dirname "$0")/../../.."          # carpeta del proyecto
 V=$(awk '/^Version:/{print $2}' faperu/DESCRIPTION)
 T=$(mktemp -d)
 R CMD build faperu --no-manual >/dev/null && mv "faperu_${V}.tar.gz" "$T/"
