@@ -33,7 +33,7 @@
 </script>
 
 <section class="relative overflow-hidden">
-	<div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-6 pb-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-10 lg:pb-20">
+	<div class="mx-auto grid max-w-6xl items-start gap-10 px-4 pt-3 pb-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-5 lg:pb-20">
 		<div class="hero-in">
 			<p class="eyebrow" style="--d:0ms">{eyebrow}</p>
 			<h1 class="mt-3 text-[2.6rem] leading-[1.02] text-balance sm:text-6xl xl:text-[4.25rem]" style="--d:80ms">
@@ -49,7 +49,7 @@
 			<div class="mt-8 max-w-xl" style="--d:320ms"><InstallTabs /></div>
 		</div>
 
-		<figure class="hero-in rounded-[1.75rem] border bg-card p-4 shadow-[0_40px_80px_-40px_rgb(192_19_90/0.35)] sm:p-6" style="--d:200ms">
+		<figure class="hero-in rounded-[1.75rem] lg:mt-3 border bg-card p-4 shadow-[0_40px_80px_-40px_rgb(192_19_90/0.35)] sm:p-6" style="--d:200ms">
 			<figcaption>
 				<p class="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight sm:text-2xl">{tr('¿Coincide con el INEI? Compruébalo.', 'Does it match INEI? See for yourself.')}</p>
 				<p class="mt-1 text-sm text-muted-foreground">
@@ -63,7 +63,7 @@
 						role="tab"
 						aria-selected={pick === i}
 						onclick={() => (pick = i)}
-						class="rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors {pick === i ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground hover:text-foreground'}"
+						class="rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors {pick === i ? 'bg-faperu-soft text-faperu ring-1 ring-primary/30' : 'bg-muted text-muted-foreground hover:text-foreground'}"
 					>
 						{i18n.lang === 'es' ? short[x.id][0] : short[x.id][1]}<span class="ml-1 text-[10px] opacity-60">{x.survey}</span>
 					</button>

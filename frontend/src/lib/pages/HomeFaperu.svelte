@@ -96,12 +96,13 @@
 			mark={tr('una misma forma de usarlas.', 'one way to use them.')}
 		/>
 	</div>
-	<div class="overflow-hidden py-2">
+	<!-- The ten sources roll by inside the page width, fading at both edges. -->
+	<div class="mx-auto max-w-6xl overflow-hidden px-4 py-2 [mask-image:linear-gradient(to_right,transparent,black_8%,black_92%,transparent)]">
 		<div class="flex w-max animate-marquee gap-3 hover:[animation-play-state:paused]">
 			{#each [...sources, ...sources] as s, i (s.id + i)}
 				{@const M = meta(s.id)}
-				<a href="/sources/{s.id}" class="flex items-center gap-3 rounded-2xl bg-muted px-5 py-4 whitespace-nowrap transition-colors hover:bg-faperu-soft" aria-hidden={i >= sources.length} tabindex={i >= sources.length ? -1 : undefined}>
-					<span class="grid size-10 place-items-center rounded-xl {M.tint}"><M.icon class="size-5 {M.fg}" /></span>
+				<a href="/sources/{s.id}" class="flex items-center gap-3 rounded-2xl border bg-card px-4 py-3 whitespace-nowrap transition-colors hover:border-primary/40 hover:bg-faperu-soft" aria-hidden={i >= sources.length} tabindex={i >= sources.length ? -1 : undefined}>
+					<span class="grid size-9 place-items-center rounded-xl {M.tint}"><M.icon class="size-[18px] {M.fg}" /></span>
 					<span class="text-left">
 						<strong class="block">{s.acronym}</strong>
 						<span class="text-sm text-muted-foreground">{i18n.lang === 'es' ? M.es : M.en}</span>

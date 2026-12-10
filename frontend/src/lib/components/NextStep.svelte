@@ -85,7 +85,7 @@
 					</li>
 				{/each}
 			</ol>
-			<a href="/analysis" class="group mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-foreground px-5 text-sm font-semibold text-background transition-transform hover:scale-[1.03] active:scale-95">
+			<a href="/analysis" class="group mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03] active:scale-95">
 				{tr('Ver el ejemplo completo', 'See the full example')}<ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
 			</a>
 		</div>

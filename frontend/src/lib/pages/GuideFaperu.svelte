@@ -59,7 +59,7 @@
 
 <svelte:head><title>{tr('Guía', 'Guide')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-5xl px-4 pt-6 sm:pt-8">
+<section class="mx-auto max-w-5xl px-4 pt-3 sm:pt-4">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Guía', 'Guide')}</p>
 		<h1 class="mt-3 text-5xl tracking-tight text-balance sm:text-6xl">{tr('Cómo se usa faperu', 'How to use faperu')}</h1>

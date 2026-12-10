@@ -31,7 +31,7 @@
 
 <svelte:head><title>{s?.acronym ?? tr('Fuente', 'Source')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-6xl px-4 pt-6 sm:pt-8">
+<section class="mx-auto max-w-6xl px-4 pt-3 sm:pt-4">
 	<a href="/sources" class="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground">
 		<ArrowLeft class="size-4" />{tr('Todas las fuentes', 'All sources')}
 	</a>

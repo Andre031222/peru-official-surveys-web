@@ -17,7 +17,7 @@
 
 <svelte:head><title>{tr('Indicadores', 'Indicators')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-6xl px-4 pt-6 sm:pt-8">
+<section class="mx-auto max-w-6xl px-4 pt-3 sm:pt-4">
 	<div class="max-w-3xl">
 		<p class="eyebrow">{tr('Indicadores listos', 'Ready indicators')}</p>
 		<h1 class="mt-3 text-4xl tracking-tight text-balance sm:text-6xl">{tr('Siete indicadores, comparados año por año con el INEI', 'Seven indicators, checked year by year against INEI')}</h1>
@@ -39,12 +39,12 @@
 						role="tab"
 						aria-selected={pick === i}
 						onclick={() => (pick = i)}
-						class="flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-colors lg:w-full {pick === i ? 'border-transparent bg-foreground text-background' : 'bg-card hover:bg-muted'}"
+						class="flex shrink-0 items-center gap-3 rounded-2xl border px-3 py-2.5 text-left transition-colors lg:w-full {pick === i ? 'border-primary/40 bg-faperu-soft' : 'bg-card hover:bg-muted'}"
 					>
-						<span class="grid size-8 shrink-0 place-items-center rounded-lg {pick === i ? 'bg-background/15' : x.tint}"><x.icon class="size-4 {pick === i ? '' : x.fg}" /></span>
+						<span class="grid size-8 shrink-0 place-items-center rounded-lg {x.tint}"><x.icon class="size-4 {x.fg}" /></span>
 						<span class="min-w-0">
 							<span class="block text-sm font-semibold whitespace-nowrap lg:whitespace-normal">{i18n.lang === 'es' ? x.es : x.en}</span>
-							<span class="text-xs opacity-70">{x.survey} · {x.matched} {tr('cifras oficiales', 'official figures')}</span>
+							<span class="text-xs text-muted-foreground">{x.survey} · {x.matched} {tr('cifras oficiales', 'official figures')}</span>
 						</span>
 					</button>
 				{/each}

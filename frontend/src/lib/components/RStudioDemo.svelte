@@ -70,7 +70,7 @@
 		{/each}
 		<li class="flex items-center gap-2 pt-2 pl-3">
 			<button type="button" onclick={() => (cur = Math.max(0, cur - 1))} disabled={cur === 0} class="grid size-9 place-items-center rounded-full border transition-colors hover:bg-muted disabled:opacity-40" aria-label={tr('Paso anterior', 'Previous step')}><ChevronLeft class="size-4" /></button>
-			<button type="button" onclick={() => (cur = Math.min(3, cur + 1))} disabled={cur === 3} class="inline-flex h-9 items-center gap-1 rounded-full bg-foreground px-4 text-sm font-semibold text-background transition-opacity disabled:opacity-40">{tr('Siguiente paso', 'Next step')}<ChevronRight class="size-4" /></button>
+			<button type="button" onclick={() => (cur = Math.min(3, cur + 1))} disabled={cur === 3} class="inline-flex h-9 items-center gap-1 rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-opacity disabled:opacity-40">{tr('Siguiente paso', 'Next step')}<ChevronRight class="size-4" /></button>
 		</li>
 	</ol>
 

@@ -23,6 +23,7 @@ export const site = {
 		{ href: '/guide', es: 'Guía', en: 'Guide' },
 		{ href: '/analysis', es: 'Analizar', en: 'Analyse' },
 		{ href: '/indicators', es: 'Indicadores', en: 'Indicators' },
+		{ href: '/validation', es: 'Validación', en: 'Validation' },
 		{ href: '/sources', es: 'Fuentes', en: 'Sources' },
 		{ href: '/explore', es: 'Explorar datos', en: 'Explore data' },
 		{ href: '/reference', es: 'Funciones', en: 'Reference' }

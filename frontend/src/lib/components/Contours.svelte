@@ -6,7 +6,7 @@
 </script>
 
 <div aria-hidden="true" class="contours pointer-events-none absolute inset-x-0 top-0 -z-10 h-[38rem] overflow-hidden text-foreground">
-	<div class="drift absolute -top-24 left-1/2 w-[110rem] max-w-none -translate-x-1/2 opacity-[0.09] dark:opacity-[0.14]">{@html svg}</div>
+	<div class="drift absolute -top-24 left-1/2 w-[110rem] max-w-none -translate-x-1/2 opacity-[0.09] dark:opacity-[0.22]">{@html svg}</div>
 </div>
 
 <style>

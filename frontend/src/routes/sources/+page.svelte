@@ -33,7 +33,7 @@
 
 <svelte:head><title>{tr('Fuentes', 'Sources')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-6xl px-4 pt-6 sm:pt-8">
+<section class="mx-auto max-w-6xl px-4 pt-3 sm:pt-4">
 	<SectionTitle
 		label={tr('Ocho encuestas y dos censos', 'Eight surveys and two censuses')}
 		title={tr('Las diez fuentes oficiales', 'The ten official sources')}

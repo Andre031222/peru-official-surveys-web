@@ -61,7 +61,7 @@
 			<span class="hidden rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground sm:inline">v{site.version}</span>
 		</a>
 
-		<nav class="relative hidden flex-1 items-center justify-center lg:flex" aria-label={tr('Principal', 'Main')} onmouseleave={() => (hover = null)}>
+		<nav class="relative hidden flex-1 items-center justify-center xl:flex" aria-label={tr('Principal', 'Main')} onmouseleave={() => (hover = null)}>
 			<span
 				aria-hidden="true"
 				class="absolute top-1/2 h-8 -translate-y-1/2 rounded-full bg-muted transition-all duration-300 ease-[cubic-bezier(0.2,0.8,0.2,1)] {pill.show ? 'opacity-100' : 'opacity-0'}"
@@ -83,7 +83,7 @@
 			{/each}
 		</nav>
 
-		<div class="ml-auto flex items-center gap-0.5 lg:ml-0">
+		<div class="ml-auto flex items-center gap-0.5 xl:ml-0">
 			<button type="button" onclick={i18n.toggle} class="inline-flex h-9 items-center gap-1 rounded-full px-2.5 text-xs font-semibold text-muted-foreground transition-colors hover:bg-muted hover:text-foreground" aria-label={tr('Cambiar a inglés', 'Cambiar a español')}>
 				<Languages class="size-4" />{i18n.lang === 'es' ? 'EN' : 'ES'}
 			</button>
@@ -96,7 +96,7 @@
 			<a href="/install" class="ml-1 hidden h-9 items-center rounded-full bg-primary px-4 text-sm font-semibold text-primary-foreground transition-transform hover:scale-[1.03] active:scale-95 sm:inline-flex">
 				{tr('Instalar', 'Install')}
 			</a>
-			<button type="button" class="{icon} lg:hidden" aria-expanded={open} aria-controls="menu" aria-label={open ? tr('Cerrar menú', 'Close menu') : tr('Abrir menú', 'Open menu')} onclick={() => (open = !open)}>
+			<button type="button" class="{icon} xl:hidden" aria-expanded={open} aria-controls="menu" aria-label={open ? tr('Cerrar menú', 'Close menu') : tr('Abrir menú', 'Open menu')} onclick={() => (open = !open)}>
 				{#if open}<X class="size-5" />{:else}<Menu class="size-5" />{/if}
 			</button>
 		</div>
@@ -105,7 +105,7 @@
 
 {#if open}
 	<!-- Phone and tablet menu: a full sheet, links arrive one after another. -->
-	<div id="menu" transition:fade={{ duration: 180 }} class="fixed inset-0 z-30 overflow-y-auto bg-background px-6 pt-24 pb-10 lg:hidden">
+	<div id="menu" transition:fade={{ duration: 180 }} class="fixed inset-0 z-30 overflow-y-auto bg-background px-6 pt-24 pb-10 xl:hidden">
 		<nav class="mx-auto flex max-w-md flex-col" aria-label={tr('Principal', 'Main')}>
 			{#each [...site.nav, { href: '/news', es: 'Novedades', en: 'News' }] as l, i (l.href)}
 				<a

@@ -77,7 +77,7 @@ fa_map(fert, palette = "Greens")`;
 
 <svelte:head><title>{tr('Guía', 'Guide')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-5xl px-4 pt-6 sm:pt-8">
+<section class="mx-auto max-w-5xl px-4 pt-3 sm:pt-4">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Guía', 'Guide')}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Analizar los datos', 'Analysing the data')}</h1>
@@ -122,7 +122,7 @@ fa_map(fert, palette = "Greens")`;
 		<div use:reveal={100} class="min-w-0 rounded-[1.5rem] border bg-card p-4 sm:p-5">
 			<div class="flex flex-wrap gap-1.5" role="tablist" aria-label={tr('Mapa', 'Map')}>
 				{#each maps as m, i (m.id)}
-					<button type="button" role="tab" aria-selected={mapPick === i} onclick={() => (mapPick = i)} class="rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors {mapPick === i ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground hover:text-foreground'}">{m.t}</button>
+					<button type="button" role="tab" aria-selected={mapPick === i} onclick={() => (mapPick = i)} class="rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors {mapPick === i ? 'bg-faperu-soft text-faperu ring-1 ring-primary/30' : 'bg-muted text-muted-foreground hover:text-foreground'}">{m.t}</button>
 				{/each}
 			</div>
 			<p class="mt-2 text-xs text-muted-foreground">{maps[mapPick].s}</p>

@@ -45,7 +45,7 @@ install.packages("redatamx")           # 2017 Census: fa_redatam()`;
 
 <svelte:head><title>{tr('Instalar', 'Install')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-5xl px-4 pt-6 pb-20 sm:pt-8">
+<section class="mx-auto max-w-5xl px-4 pt-3 pb-20 sm:pt-4">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Instalar', 'Install')} · faperu {VERSION}</p>
 		<h1 class="mt-3 text-5xl tracking-tight text-balance sm:text-6xl">{tr('Listo en un minuto', 'Ready in a minute')}</h1>
