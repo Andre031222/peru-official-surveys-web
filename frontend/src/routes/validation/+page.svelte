@@ -5,6 +5,8 @@
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
 	import CountUp from '#lib/components/CountUp.svelte';
 	import data from '#lib/data/validation.json';
+	import { METHODS } from '#lib/methods.ts';
+	import CopyButton from '#lib/components/CopyButton.svelte';
 
 	// How we know faperu is right: four checks, from the file to the figure,
 	// and the full table of official INEI figures it reproduces
@@ -26,7 +28,8 @@
 		anemia_6_35: ['Anemia infantil (OMS 2024)', 'Child anaemia (WHO 2024)'],
 		anemia_6_35_rm363: ['Anemia infantil (RM 363-2022)', 'Child anaemia (RM 363-2022)'],
 		mujeres_productoras: ['Mujeres productoras', 'Women producers'],
-		poblacion_censada: ['Población censada, Censo 2017', 'Census population, 2017']
+		poblacion_censada: ['Población censada, Censo 2017', 'Census population, 2017'],
+		matricula_publica: ['Matrícula pública, Censo Educativo 2025', 'Public enrolment, School Census 2025']
 	};
 	const surveys = [...new Set(rows.map((r) => r.survey))];
 	// Department codes 01-25, as INEI numbers them.
@@ -39,6 +42,17 @@
 		.filter((g) => g.r.length);
 
 	let open = $state<string | null>(null);
+	const LEVEL: Record<string, [string, string]> = {
+		total: ['Total', 'Total'], basica_regular: ['Básica regular', 'Regular basic'], inicial_escolarizada: ['Inicial escolarizada', 'Pre-school'],
+		inicial_no_escolarizada: ['Inicial no escolarizada', 'Non-school pre-school'], primaria: ['Primaria', 'Primary'], secundaria: ['Secundaria', 'Secondary'],
+		basica_alternativa: ['Básica alternativa', 'Alternative basic'], basica_especial: ['Básica especial', 'Special basic'], tecnico_productiva: ['Técnico-productiva', 'Technical'],
+		superior_no_universitaria: ['Superior no universitaria', 'Non-university higher'], pedagogica: ['Pedagógica', 'Teacher training'], tecnologica: ['Tecnológica', 'Technological'], artistica: ['Artística', 'Arts']
+	};
+	const dom1 = (d: string): string => {
+		const [lv, ar] = d.split(':');
+		if (ar) return `${L(LEVEL[lv] ?? [lv, lv])} · ${dom1(ar === 'total' ? 'national' : ar)}`;
+		return dom(d);
+	};
 	const dom = (d: string) => ({ national: tr('Nacional', 'National'), urban: tr('Urbana', 'Urban'), rural: tr('Rural', 'Rural'), men: tr('Hombres', 'Men'), women: tr('Mujeres', 'Women') })[d] ?? DEP[d] ?? d;
 	const val = (r: Row, v: number, extra = 0) => (r.unit === 'people' ? i18n.num(v, 0) : r.unit === 'soles' ? `S/ ${i18n.num(v, extra)}` : `${i18n.num(v, 1 + extra)} %`);
 	const label = (s: string) => s.replace(/,?\s*https?:\/\/\S+$/, '');
@@ -50,6 +64,24 @@
 		{ i: Scale, t: tr('El diseño es el de la ficha técnica', 'The design is the technical sheet’s'), d: tr('Factor, estrato y conglomerado de cada encuesta, revisados en las fichas técnicas del INEI.', "Weight, strata and cluster of each survey, checked against INEI's technical sheets."), n: 7, u: tr('encuestas con diseño revisado', 'surveys with checked design') },
 		{ i: FileCheck, t: tr('Las cifras son las publicadas', 'The figures are the published ones'), d: tr('Cada indicador listo se calcula de nuevo y se compara con la cifra que imprimió el INEI.', 'Each ready indicator is computed again and compared with the figure INEI printed.'), n: total, u: tr('cifras oficiales comparadas', 'official figures compared') }
 	]);
+
+	const L = (x: [string, string]) => (i18n.lang === 'es' ? x[0] : x[1]);
+	// The same procedure for every figure.
+	const PROCEDURE = $derived([
+		[tr('Bajar el módulo oficial', 'Download the official module'), tr('fa_read() baja el archivo del portal del INEI y comprueba su huella SHA-256.', 'fa_read() downloads the file from the INEI portal and checks its SHA-256 fingerprint.')],
+		[tr('Elegir a quién se mide', 'Pick who is measured'), tr('Se filtra la población del indicador, igual que en la ficha técnica: por ejemplo, niñas y niños de 6 a 35 meses.', 'The indicator’s population is kept, as in the technical sheet: for example, children 6 to 35 months.')],
+		[tr('Construir la variable', 'Build the variable'), tr('Con las variables del cuestionario y la misma definición del INEI (abajo, una por una).', 'With the questionnaire variables and INEI’s own definition (below, one by one).')],
+		[tr('Aplicar el diseño muestral', 'Apply the sampling design'), tr('fa_design() pone el factor de expansión, el estrato y el conglomerado de la encuesta.', 'fa_design() sets the survey’s weight, strata and cluster.')],
+		[tr('Estimar', 'Estimate'), tr('fa_estimate() calcula la cifra con el paquete survey, con su error estándar y su coeficiente de variación.', 'fa_estimate() computes the figure with the survey package, with its standard error and coefficient of variation.')],
+		[tr('Comparar al decimal publicado', 'Compare at the published decimal'), tr('Se redondea como imprimió el INEI (un decimal, soles enteros o el conteo exacto) y se compara con el documento oficial, citado con su enlace.', 'It is rounded as INEI printed it (one decimal, whole soles or the exact count) and compared with the official document, cited with its link.')]
+	]);
+
+	const PENDING: { s: string; tag: [string, string]; d: [string, string] }[] = [
+		{ s: 'ENUT 2024', tag: ['No se puede', 'Not possible'], d: ['El INEI publica el tiempo diario por actividad, pero los microdatos públicos no traen el diario de tiempos: el capítulo 600 solo tiene un campo de observaciones.', 'INEI publishes daily time by activity, but the public microdata carry no time diary: chapter 600 holds only an observations field.'] },
+		{ s: 'ENAPRES 2024', tag: ['Aún no cuadra', 'Not matching yet'], d: ['Victimización urbana de 15 años y más: el INEI publica 27,1 %. Lo más cercano que obtenemos es 26,5 % (sin vandalismo); con vandalismo, 29,6 %. Falta la lista exacta de delitos que usa el INEI.', 'Urban victimisation, 15 and over: INEI publishes 27.1%. Our closest is 26.5% (without vandalism); with it, 29.6%. INEI’s exact list of crimes is missing.'] },
+		{ s: 'ENARES', tag: ['Pendiente', 'Pending'], d: ['Indicadores de violencia: todavía no lo intentamos.', 'Violence indicators: not attempted yet.'] },
+		{ s: 'EEA', tag: ['Pendiente', 'Pending'], d: ['El INEI no publica tablas que salgan directo de la muestra, así que falta encontrar una cifra comparable.', 'INEI publishes no table that comes straight from the sample, so a comparable figure is still to be found.'] }
+	];
 
 	const code = `install.packages("faperu", repos = c("https://faperu.ftorres.org/r",\n                                    "https://cloud.r-project.org"))\nlibrary(faperu)\nfa_indicator("brecha_pobreza", 2025, by = "area")   # columna official = cifra del INEI\n\n# el reporte completo, desde el código fuente del paquete:\n# Rscript data-raw/validation.R`;
 </script>
@@ -71,7 +103,7 @@
 	<!-- The big result -->
 	<div class="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4 border-y-2 border-foreground py-6">
 		<p class="font-[family-name:var(--font-display)] text-6xl font-bold tracking-tight sm:text-7xl"><CountUp value={ok} /><span class="text-muted-foreground"> / {total}</span></p>
-		<p class="max-w-md pb-2 text-muted-foreground">{tr(`cifras oficiales del INEI reproducidas al decimal publicado (los conteos del censo, exactos), de ${groups.length} indicadores y ${surveys.length} fuentes: ${surveys.join(', ')}.`, `official INEI figures reproduced at the published decimal (census counts exactly), from ${groups.length} indicators and ${surveys.length} sources: ${surveys.join(', ')}.`)}</p>
+		<p class="max-w-md pb-2 text-muted-foreground">{tr(`cifras oficiales del INEI y del MINEDU reproducidas al decimal publicado (los conteos de los censos, exactos), de ${groups.length} indicadores y ${surveys.length} fuentes: ${surveys.join(', ')}.`, `official INEI and MINEDU figures reproduced at the published decimal (census counts exactly), from ${groups.length} indicators and ${surveys.length} sources: ${surveys.join(', ')}.`)}</p>
 	</div>
 
 	<!-- Four layers -->
@@ -90,6 +122,18 @@
 		{/each}
 	</ol>
 
+	<!-- The procedure -->
+	<h2 class="mt-16 text-2xl tracking-tight sm:text-3xl">{tr('Cómo comparamos cada cifra', 'How each figure is compared')}</h2>
+	<p class="mt-2 max-w-2xl text-muted-foreground">{tr('El mismo procedimiento para todas, escrito en el código del paquete y repetido por sus pruebas automáticas.', 'The same procedure for all of them, written in the package code and repeated by its automatic tests.')}</p>
+	<ol class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+		{#each PROCEDURE as p, i (i)}
+			<li class="flex gap-3 rounded-2xl border bg-card p-4">
+				<span class="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-sm font-bold text-primary-foreground">{i + 1}</span>
+				<span><strong class="block font-semibold">{p[0]}</strong><span class="text-sm text-muted-foreground">{p[1]}</span></span>
+			</li>
+		{/each}
+	</ol>
+
 	<!-- The table -->
 	<h2 class="mt-16 text-2xl tracking-tight sm:text-3xl">{tr('Cada cifra, frente a la del INEI', 'Every figure, against INEI’s')}</h2>
 	<p class="mt-2 max-w-2xl text-muted-foreground">{tr('Abre un indicador para ver año por año la cifra de faperu, la del INEI y el documento oficial de donde sale.', 'Open an indicator to see, year by year, faperu’s figure, INEI’s and the official document it comes from.')}</p>
@@ -101,6 +145,17 @@
 					<span class="inline-flex items-center gap-1.5 rounded-full bg-ok/10 px-3 py-1 text-sm font-medium text-ok tabular-nums"><CircleCheck class="size-4" />{g.ok}/{g.r.length}</span>
 				</button>
 				{#if open === g.id}
+					{@const m = METHODS[g.id]}
+					{#if m}
+						<dl class="grid gap-x-8 gap-y-3 border-t bg-faperu-soft/40 px-5 py-5 text-sm sm:grid-cols-2">
+							<div><dt class="text-xs font-semibold text-muted-foreground">{tr('A quién mide', 'Who it measures')}</dt><dd class="mt-0.5">{L(m.who)}</dd></div>
+							<div><dt class="text-xs font-semibold text-muted-foreground">{tr('Qué calcula', 'What it computes')}</dt><dd class="mt-0.5">{L(m.what)}</dd></div>
+							<div><dt class="text-xs font-semibold text-muted-foreground">{tr('Variables', 'Variables')}</dt><dd class="mt-0.5 font-mono text-xs">{m.vars}</dd></div>
+							<div><dt class="text-xs font-semibold text-muted-foreground">{tr('Peso · estrato · conglomerado', 'Weight · strata · cluster')}</dt><dd class="mt-0.5 font-mono text-xs">{m.design}</dd></div>
+							<div><dt class="text-xs font-semibold text-muted-foreground">{tr('Datos', 'Data')}</dt><dd class="mt-0.5">{L(m.module)}</dd></div>
+							<div><dt class="text-xs font-semibold text-muted-foreground">{tr('Repítelo en R', 'Repeat it in R')}</dt><dd class="mt-0.5 flex items-center gap-2"><code class="min-w-0 truncate rounded-lg bg-code px-2 py-1 font-mono text-xs">{m.code}</code><CopyButton text={m.code} /></dd></div>
+						</dl>
+					{/if}
 					<div class="overflow-x-auto border-t bg-background/50">
 						<table class="w-full min-w-[40rem] text-sm">
 							<thead class="text-left text-xs text-muted-foreground">
@@ -110,7 +165,7 @@
 								{#each [...g.r].sort((a, b) => b.year - a.year) as r (r.year + r.domain)}
 									<tr class="border-t">
 										<td class="px-5 py-1.5 font-semibold tabular-nums">{r.year}</td>
-										<td class="px-3 py-1.5">{dom(r.domain)}</td>
+										<td class="px-3 py-1.5">{dom1(r.domain)}</td>
 										<td class="px-3 py-1.5 text-right tabular-nums">{val(r, r.faperu, 1)}</td>
 										<td class="px-3 py-1.5 text-right tabular-nums">{val(r, r.inei)} {#if r.match}<CircleCheck class="ml-1 inline size-3.5 text-ok" />{/if}</td>
 										<td class="max-w-[18rem] truncate px-3 py-1.5 text-xs text-muted-foreground">{#if url(r.source)}<a class="hover:text-foreground hover:underline" href={url(r.source)} title={label(r.source)}>{label(r.source)}</a>{:else}{label(r.source)}{/if}</td>
@@ -120,6 +175,18 @@
 						</table>
 					</div>
 				{/if}
+			</div>
+		{/each}
+	</div>
+
+	<!-- Not reproduced yet -->
+	<h2 class="mt-16 text-2xl tracking-tight sm:text-3xl">{tr('Lo que todavía no reproducimos', 'What we do not reproduce yet')}</h2>
+	<p class="mt-2 max-w-2xl text-muted-foreground">{tr('Lo decimos tal cual: estas fuentes aún no tienen una cifra comprobada, y esta es la razón de cada una.', 'Said plainly: these sources have no checked figure yet, and this is why.')}</p>
+	<div class="mt-6 grid gap-3 md:grid-cols-2">
+		{#each PENDING as p (p.s)}
+			<div class="rounded-2xl border border-dashed bg-card p-5">
+				<p class="flex items-center justify-between gap-2"><strong class="font-semibold">{p.s}</strong><span class="rounded-full bg-muted px-2.5 py-0.5 text-xs font-medium text-muted-foreground">{L(p.tag)}</span></p>
+				<p class="mt-2 text-sm text-muted-foreground">{L(p.d)}</p>
 			</div>
 		{/each}
 	</div>
