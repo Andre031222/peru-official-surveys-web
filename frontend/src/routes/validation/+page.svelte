@@ -25,18 +25,22 @@
 		informalidad: ['Empleo informal', 'Informal employment'],
 		anemia_6_35: ['Anemia infantil (OMS 2024)', 'Child anaemia (WHO 2024)'],
 		anemia_6_35_rm363: ['Anemia infantil (RM 363-2022)', 'Child anaemia (RM 363-2022)'],
-		mujeres_productoras: ['Mujeres productoras', 'Women producers']
+		mujeres_productoras: ['Mujeres productoras', 'Women producers'],
+		poblacion_censada: ['Población censada, Censo 2017', 'Census population, 2017']
 	};
+	const surveys = [...new Set(rows.map((r) => r.survey))];
+	// Department codes 01-25, as INEI numbers them.
+	const DEP: Record<string, string> = Object.fromEntries(['Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Cajamarca', 'Callao', 'Cusco', 'Huancavelica', 'Huánuco', 'Ica', 'Junín', 'La Libertad', 'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua', 'Pasco', 'Piura', 'Puno', 'San Martín', 'Tacna', 'Tumbes', 'Ucayali'].map((n, i) => [String(i + 1).padStart(2, '0'), n]));
 	const groups = Object.keys(NAMES)
 		.map((id) => {
 			const r = rows.filter((x) => x.indicator === id);
-			return { id, r, ok: r.filter((x) => x.match).length, years: r.length ? `${Math.min(...r.map((x) => x.year))}–${Math.max(...r.map((x) => x.year))}` : '', survey: r[0]?.survey ?? '' };
+			return { id, r, ok: r.filter((x) => x.match).length, years: (() => { const a = Math.min(...r.map((x) => x.year)), b = Math.max(...r.map((x) => x.year)); return a === b ? `${a}` : `${a}–${b}`; })(), survey: r[0]?.survey ?? '' };
 		})
 		.filter((g) => g.r.length);
 
 	let open = $state<string | null>(null);
-	const dom = (d: string) => (d === 'national' ? tr('Nacional', 'National') : d === 'urban' ? tr('Urbana', 'Urban') : tr('Rural', 'Rural'));
-	const val = (r: Row, v: number, extra = 0) => (r.unit === 'soles' ? `S/ ${i18n.num(v, extra)}` : `${i18n.num(v, 1 + extra)} %`);
+	const dom = (d: string) => ({ national: tr('Nacional', 'National'), urban: tr('Urbana', 'Urban'), rural: tr('Rural', 'Rural'), men: tr('Hombres', 'Men'), women: tr('Mujeres', 'Women') })[d] ?? DEP[d] ?? d;
+	const val = (r: Row, v: number, extra = 0) => (r.unit === 'people' ? i18n.num(v, 0) : r.unit === 'soles' ? `S/ ${i18n.num(v, extra)}` : `${i18n.num(v, 1 + extra)} %`);
 	const label = (s: string) => s.replace(/,?\s*https?:\/\/\S+$/, '');
 	const url = (s: string) => s.match(/https?:\/\/\S+$/)?.[0];
 
@@ -67,7 +71,7 @@
 	<!-- The big result -->
 	<div class="mt-10 flex flex-wrap items-end gap-x-10 gap-y-4 border-y-2 border-foreground py-6">
 		<p class="font-[family-name:var(--font-display)] text-6xl font-bold tracking-tight sm:text-7xl"><CountUp value={ok} /><span class="text-muted-foreground"> / {total}</span></p>
-		<p class="max-w-md pb-2 text-muted-foreground">{tr(`cifras oficiales del INEI reproducidas al decimal publicado, de ${groups.length} indicadores y cuatro encuestas (ENAHO, EPEN, ENDES y ENA), entre 2014 y 2025.`, `official INEI figures reproduced at the published decimal, from ${groups.length} indicators and four surveys (ENAHO, EPEN, ENDES and ENA), 2014 to 2025.`)}</p>
+		<p class="max-w-md pb-2 text-muted-foreground">{tr(`cifras oficiales del INEI reproducidas al decimal publicado (los conteos del censo, exactos), de ${groups.length} indicadores y ${surveys.length} fuentes: ${surveys.join(', ')}.`, `official INEI figures reproduced at the published decimal (census counts exactly), from ${groups.length} indicators and ${surveys.length} sources: ${surveys.join(', ')}.`)}</p>
 	</div>
 
 	<!-- Four layers -->
