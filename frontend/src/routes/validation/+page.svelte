@@ -28,12 +28,15 @@
 		anemia_6_35: ['Anemia infantil (OMS 2024)', 'Child anaemia (WHO 2024)'],
 		anemia_6_35_rm363: ['Anemia infantil (RM 363-2022)', 'Child anaemia (RM 363-2022)'],
 		mujeres_productoras: ['Mujeres productoras', 'Women producers'],
+		dependencia_economica: ['Dependencia económica de las mujeres', 'Women’s economic dependence'],
 		poblacion_censada: ['Población censada, Censo 2017', 'Census population, 2017'],
 		matricula_publica: ['Matrícula pública, Censo Educativo 2025', 'Public enrolment, School Census 2025']
 	};
 	const surveys = [...new Set(rows.map((r) => r.survey))];
 	// Department codes 01-25, as INEI numbers them.
 	const DEP: Record<string, string> = Object.fromEntries(['Amazonas', 'Áncash', 'Apurímac', 'Arequipa', 'Ayacucho', 'Cajamarca', 'Callao', 'Cusco', 'Huancavelica', 'Huánuco', 'Ica', 'Junín', 'La Libertad', 'Lambayeque', 'Lima', 'Loreto', 'Madre de Dios', 'Moquegua', 'Pasco', 'Piura', 'Puno', 'San Martín', 'Tacna', 'Tumbes', 'Ucayali'].map((n, i) => [String(i + 1).padStart(2, '0'), n]));
+	DEP['15LM'] = 'Lima Metropolitana';
+	DEP['15RL'] = 'Región Lima';
 	const groups = Object.keys(NAMES)
 		.map((id) => {
 			const r = rows.filter((x) => x.indicator === id);
@@ -79,8 +82,8 @@
 	const PENDING: { s: string; tag: [string, string]; d: [string, string] }[] = [
 		{ s: 'ENUT 2024', tag: ['No se puede', 'Not possible'], d: ['El INEI publica el tiempo diario por actividad, pero los microdatos públicos no traen el diario de tiempos: el capítulo 600 solo tiene un campo de observaciones.', 'INEI publishes daily time by activity, but the public microdata carry no time diary: chapter 600 holds only an observations field.'] },
 		{ s: 'ENAPRES 2024', tag: ['Aún no cuadra', 'Not matching yet'], d: ['Victimización urbana de 15 años y más: el INEI publica 27,1 %. Lo más cercano que obtenemos es 26,5 % (sin vandalismo); con vandalismo, 29,6 %. Falta la lista exacta de delitos que usa el INEI.', 'Urban victimisation, 15 and over: INEI publishes 27.1%. Our closest is 26.5% (without vandalism); with it, 29.6%. INEI’s exact list of crimes is missing.'] },
-		{ s: 'ENARES', tag: ['Pendiente', 'Pending'], d: ['Indicadores de violencia: todavía no lo intentamos.', 'Violence indicators: not attempted yet.'] },
-		{ s: 'EEA', tag: ['Pendiente', 'Pending'], d: ['El INEI no publica tablas que salgan directo de la muestra, así que falta encontrar una cifra comparable.', 'INEI publishes no table that comes straight from the sample, so a comparable figure is still to be found.'] }
+		{ s: 'ENARES 2024', tag: ['Nota', 'Note'], d: ['Las 27 estimaciones y los casos coinciden; el error estándar y el intervalo difieren en 0,1 a 0,2 puntos porque el INEI no publica el estrato de esta encuesta.', 'The 27 estimates and sample sizes match; standard errors and intervals differ by 0.1 to 0.2 points because INEI publishes no stratum for this survey.'] },
+		{ s: 'EEA 2024', tag: ['Sin cifra', 'No figure'], d: ['No encontramos una tabla de resultados publicada; además, la EEA 2024 mide el año económico 2023.', 'No published results table was found; the EEA 2024 also measures the economic year 2023.'] }
 	];
 
 	const code = `install.packages("faperu", repos = c("https://faperu.ftorres.org/r",\n                                    "https://cloud.r-project.org"))\nlibrary(faperu)\nfa_indicator("brecha_pobreza", 2025, by = "area")   # columna official = cifra del INEI\n\n# el reporte completo, desde el código fuente del paquete:\n# Rscript data-raw/validation.R`;
