@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { ArrowRight, Search } from '@lucide/svelte';
 	import { i18n, tr } from '#lib/i18n.svelte.ts';
-	import { reveal } from '#lib/reveal.ts';
 	import { GROUPS, TOPICS, VERSION, groupTitle } from '#lib/reference.ts';
 
 	// Every function of the package, grouped by task, with a filter that looks
@@ -20,9 +19,9 @@
 
 <svelte:head><title>{tr('Funciones', 'Reference')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-6xl px-4 pt-12 pb-20">
-	<div use:reveal class="max-w-3xl">
-		<p class="eyebrow">{tr('Referencia', 'Reference')} · faperu {VERSION}</p>
+<section class="pt-4">
+	<div class="max-w-3xl">
+		<p class="eyebrow">faperu {VERSION}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Funciones', 'Functions')}</h1>
 		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty">
 			{tr(
@@ -47,7 +46,7 @@
 			<div>
 				<h2 class="text-xl font-semibold tracking-tight">{groupTitle(g.title, i18n.lang)}</h2>
 				{#if g.desc && i18n.lang === 'es'}<p class="mt-1 text-sm text-muted-foreground">{g.desc}</p>{/if}
-				<div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+				<div class="mt-4 grid gap-3 sm:grid-cols-2">
 					{#each g.items as t (t.name)}
 						<a href="/reference/{t.name}" class="group flex items-start justify-between gap-3 rounded-2xl border bg-card p-4 transition-colors hover:border-faperu/50 hover:bg-muted">
 							<span class="min-w-0">

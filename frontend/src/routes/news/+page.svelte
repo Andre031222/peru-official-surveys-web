@@ -9,7 +9,7 @@
 
 <svelte:head><title>{tr('Novedades', 'News')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-4xl px-4 pt-12 pb-20">
+<section class="mx-auto max-w-4xl px-4 pt-6 pb-20 sm:pt-8">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Novedades', 'News')}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Qué cambió en cada versión', 'What changed in each version')}</h1>

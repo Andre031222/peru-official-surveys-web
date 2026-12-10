@@ -4,6 +4,7 @@
 	import { reveal } from '#lib/reveal.ts';
 	import { VERSION } from '#lib/reference.ts';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
+	import RStudioDemo from '#lib/components/RStudioDemo.svelte';
 
 	// Every way to install faperu, from the one-line official route to the
 	// development version, then how to check it and fix the usual problems.
@@ -44,10 +45,10 @@ install.packages("redatamx")           # 2017 Census: fa_redatam()`;
 
 <svelte:head><title>{tr('Instalar', 'Install')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-5xl px-4 pt-12 pb-20">
+<section class="mx-auto max-w-5xl px-4 pt-6 pb-20 sm:pt-8">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Instalar', 'Install')} · faperu {VERSION}</p>
-		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Listo en un minuto', 'Ready in a minute')}</h1>
+		<h1 class="mt-3 text-5xl tracking-tight text-balance sm:text-6xl">{tr('Listo en un minuto', 'Ready in a minute')}</h1>
 		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty">
 			{tr(
 				'Solo necesitas R 4.1 o más nuevo; RStudio es opcional pero cómodo. No hace falta GitHub ni herramientas de desarrollo.',
@@ -56,19 +57,21 @@ install.packages("redatamx")           # 2017 Census: fa_redatam()`;
 		</p>
 	</div>
 
-	<!-- 1. The official route -->
-	<div use:reveal class="mt-12 grid items-start gap-6 lg:grid-cols-[1fr_1.15fr]">
-		<div>
-			<p class="inline-flex items-center gap-2 rounded-full bg-faperu-soft px-3 py-1 text-xs font-semibold text-faperu"><ShieldCheck class="size-3.5" />{tr('Recomendado', 'Recommended')}</p>
-			<h2 class="mt-3 text-2xl font-semibold tracking-tight">{tr('1. Desde el repositorio oficial', '1. From the official repository')}</h2>
-			<p class="mt-2 text-muted-foreground">
-				{tr(
-					'Pega estas líneas en la consola de R o RStudio. La segunda dirección es CRAN, de donde salen los paquetes que faperu necesita (survey, haven…).',
-					'Paste these lines in the R or RStudio console. The second address is CRAN, where the packages faperu needs come from (survey, haven…).'
-				)}
-			</p>
-		</div>
-		<CodeBlock title={tr('consola de R', 'R console')} code={official} />
+	<!-- 1. The official route, shown in RStudio -->
+	<div class="mt-12">
+		<p class="inline-flex items-center gap-2 rounded-full bg-faperu-soft px-3 py-1 text-xs font-semibold text-faperu"><ShieldCheck class="size-3.5" />{tr('Recomendado', 'Recommended')}</p>
+		<h2 class="mt-3 text-2xl tracking-tight sm:text-3xl">{tr('1. Desde el repositorio oficial, en cuatro pasos', '1. From the official repository, in four steps')}</h2>
+		<p class="mt-2 max-w-2xl text-muted-foreground">
+			{tr(
+				'Funciona igual en Windows, Mac y Linux. La segunda dirección del código es CRAN, de donde salen los paquetes que faperu necesita (survey, haven…).',
+				'Works the same on Windows, Mac and Linux. The second address in the code is CRAN, where the packages faperu needs come from (survey, haven…).'
+			)}
+		</p>
+		<div class="mt-8"><RStudioDemo /></div>
+		<details class="mt-6 rounded-2xl border bg-card p-4">
+			<summary class="cursor-pointer text-sm font-semibold">{tr('Ver el código completo', 'See the full code')}</summary>
+			<div class="mt-3"><CodeBlock title={tr('consola de R', 'R console')} code={official} /></div>
+		</details>
 	</div>
 
 	<!-- 2. RStudio menus -->
@@ -142,7 +145,7 @@ install.packages("redatamx")           # 2017 Census: fa_redatam()`;
 		</div>
 		<p class="mt-6 text-sm text-muted-foreground">
 			{tr('Las descargas se guardan en una carpeta de caché (fa_cache()), así que cada archivo se baja una sola vez.', 'Downloads go to a cache folder (fa_cache()), so each file is downloaded only once.')}
-			<a href="/guide" class="font-medium text-faperu hover:underline">{i18n.lang === 'es' ? 'Siguiente paso: la guía' : 'Next step: the guide'} →</a>
+			<a href="/guide" class="font-medium text-faperu hover:underline">{i18n.lang === 'es' ? 'Siguiente paso: la guía' : 'Next step: the guide'}</a>
 		</p>
 	</div>
 </section>

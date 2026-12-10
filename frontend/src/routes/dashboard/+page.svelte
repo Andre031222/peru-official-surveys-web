@@ -2,4 +2,4 @@
 	import HomeAnalysis from '#lib/pages/HomeAnalysis.svelte';
 </script>
 
-<div class="mx-auto max-w-6xl px-4 pt-28 pb-10"><HomeAnalysis /></div>
+<div class="mx-auto max-w-6xl px-4 pt-8 pb-10"><HomeAnalysis /></div>

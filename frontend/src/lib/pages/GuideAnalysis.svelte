@@ -12,6 +12,17 @@
 	import enaYear from '#lib/data/ena_year.txt?raw';
 	import enaCor from '#lib/data/ena_correlation.txt?raw';
 	import enaLink from '#lib/data/ena_link.json';
+	import mapPov from '#lib/data/map_poverty.csv?raw';
+	import mapAn from '#lib/data/map_anaemia.csv?raw';
+	import PeruMap, { type Value } from '#lib/components/PeruMap.svelte';
+
+	// The department tables behind the maps, as percentages.
+	const parse = (csv: string): Value[] =>
+		csv.trim().split('\n').slice(1).map((l) => {
+			const c = l.split(',').map((x) => x.replace(/"/g, ''));
+			return { code: c[0], name: c[1], v: +c[2] * 100, lo: +c[3] * 100, hi: +c[4] * 100, cv: +c[5], q: c[6] };
+		});
+	let mapPick = $state(0);
 	import { i18n } from '#lib/i18n.svelte.ts';
 	import Scatter from '#lib/components/analysis/Scatter.svelte';
 
@@ -56,12 +67,17 @@ fa_map(fert, palette = "Greens")`;
 		{ f: 'fa_table()', d: tr('Tabla para el artículo, en LaTeX o Markdown', 'Table for the paper, in LaTeX or Markdown'), i: Table }
 	]);
 	// Each step and function gets its own colour from the chart palette.
+	const maps = $derived([
+		{ id: 'pov', t: tr('Pobreza', 'Poverty'), s: tr(`Personas en pobreza monetaria, ENAHO ${YEAR}`, `People in monetary poverty, ENAHO ${YEAR}`), v: parse(mapPov), ramp: ['#fff1e0', '#c2410c'] as [string, string], png: '/img/map_poverty.png' },
+		{ id: 'an', t: tr('Anemia infantil', 'Child anaemia'), s: tr(`Niños de 6 a 35 meses con anemia, ENDES ${YEAR}`, `Children 6-35 months with anaemia, ENDES ${YEAR}`), v: parse(mapAn), ramp: ['#fde7f0', '#c0135a'] as [string, string], png: '/img/map_anaemia.png' },
+		{ id: 'fert', t: tr('Fertilizantes', 'Fertilisers'), s: tr(`Productores que usan fertilizantes, ENA ${year}`, `Producers using fertilisers, ENA ${year}`), v: (enaLink as { code: string; name: string; fertiliser: number; fertiliser_quality: string }[]).map((d) => ({ code: d.code, name: d.name, v: d.fertiliser * 100, q: d.fertiliser_quality })), ramp: ['#e6f6ec', '#15803d'] as [string, string], png: '/img/map_fertiliser.png' }
+	]);
 	const PAL = ['text-chart-1', 'text-chart-2', 'text-chart-3', 'text-chart-4', 'text-chart-5'];
 </script>
 
 <svelte:head><title>{tr('Guía', 'Guide')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-5xl">
+<section class="mx-auto max-w-5xl px-4 pt-6 sm:pt-8">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Guía', 'Guide')}</p>
 		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Analizar los datos', 'Analysing the data')}</h1>
@@ -72,7 +88,7 @@ fa_map(fert, palette = "Greens")`;
 	</div>
 </section>
 
-<section class="mx-auto max-w-6xl px-4 pt-24">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle
 		label={tr('Más que un promedio', 'More than a mean')}
 		title={tr('Cada cifra con su precisión', 'Every figure with its precision')}
@@ -95,18 +111,29 @@ fa_map(fert, palette = "Greens")`;
 	</div>
 </section>
 
-<section class="mx-auto max-w-6xl pt-16">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle
 		label={tr(`Datos reales, ${YEAR}`, `Real data, ${YEAR}`)}
 		title={tr('Del microdato al mapa', 'From microdata to map')}
 		mark={tr('al mapa', 'to map')}
 	/>
-	<div class="grid gap-5 lg:grid-cols-[1.2fr_1fr]">
-		<div use:reveal><CodeBlock title={tr('pobreza por departamento', 'poverty by department')} code={`p <- fa_indicator("pobreza_monetaria", ${YEAR}, by = "department")\np`} output={outIndicator} /></div>
-		<figure use:reveal={100} class="overflow-hidden rounded-2xl border bg-white p-2">
-			<img src="/img/map_anaemia.png" alt={tr(`Mapa de anemia infantil ${YEAR}`, `Child anaemia map ${YEAR}`)} class="mx-auto h-[30rem] w-auto object-contain" width="1105" height="1360" loading="lazy" />
-			<figcaption class="mt-1 pb-1 text-center text-sm text-zinc-600">{tr('fa_map(): proyección, clases, norte, escala y ubicación', 'fa_map(): projection, classes, north arrow, scale and locator')}</figcaption>
-		</figure>
+	<div class="grid items-start gap-5 lg:grid-cols-[1fr_1.1fr]">
+		<div use:reveal class="min-w-0"><CodeBlock title={tr('pobreza por departamento', 'poverty by department')} code={`p <- fa_indicator("pobreza_monetaria", ${YEAR}, by = "department")\np`} output={outIndicator} /></div>
+		<div use:reveal={100} class="min-w-0 rounded-[1.5rem] border bg-card p-4 sm:p-5">
+			<div class="flex flex-wrap gap-1.5" role="tablist" aria-label={tr('Mapa', 'Map')}>
+				{#each maps as m, i (m.id)}
+					<button type="button" role="tab" aria-selected={mapPick === i} onclick={() => (mapPick = i)} class="rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors {mapPick === i ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground hover:text-foreground'}">{m.t}</button>
+				{/each}
+			</div>
+			<p class="mt-2 text-xs text-muted-foreground">{maps[mapPick].s}</p>
+			<div class="mt-4">
+				{#key mapPick}<PeruMap values={maps[mapPick].v} ramp={maps[mapPick].ramp} />{/key}
+			</div>
+			<details class="mt-4 rounded-xl bg-muted p-3">
+				<summary class="cursor-pointer text-sm font-medium">{tr('Así lo dibuja fa_map() en R', 'How fa_map() draws it in R')}</summary>
+				<img src={maps[mapPick].png} alt={tr('Mapa hecho con fa_map()', 'Map made with fa_map()')} class="mx-auto mt-3 max-h-[26rem] w-auto rounded-lg bg-white p-2" loading="lazy" />
+			</details>
+		</div>
 	</div>
 </section>
 
@@ -151,7 +178,7 @@ fa_map(fert, palette = "Greens")`;
 					'These are department averages: they say nothing about each producer. Figures with an asterisk are a reference only (CV above 15% or few cases), and the ENA farm firms, which carry no location, count in the national figure but not in the departments.'
 				)}
 			</p>
-			<a href="https://github.com/Andre031222/peru-official-surveys-web/blob/main/scripts/ena_example.R" class="mt-4 inline-flex text-sm font-medium text-faperu hover:underline">{tr('Ver el script completo', 'See the full script')} ↗</a>
+			<a href="https://github.com/Andre031222/peru-official-surveys-web/blob/main/scripts/ena_example.R" class="mt-4 inline-flex text-sm font-medium text-faperu hover:underline">{tr('Ver el script completo', 'See the full script')}</a>
 		</div>
 	</div>
 	<details class="mt-5 rounded-2xl border bg-card p-4">
@@ -160,7 +187,7 @@ fa_map(fert, palette = "Greens")`;
 	</details>
 </section>
 
-<section class="mx-auto max-w-6xl pt-16">
+<section class="mx-auto max-w-6xl px-4 pt-20">
 	<SectionTitle label={tr('Siete funciones', 'Seven functions')} title={tr('Todo con el prefijo fa_', 'Everything starts with fa_')} mark="fa_" />
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}

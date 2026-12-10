@@ -122,7 +122,7 @@
 
 <svelte:head><title>{tr('Explorar módulos', 'Explore modules')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-6xl px-4 pt-14">
+<section class="mx-auto max-w-6xl px-4 pt-6 sm:pt-8">
 	<div class="grid items-end gap-8 lg:grid-cols-[1fr_auto]">
 		<div class="max-w-2xl">
 			<p class="eyebrow">{tr('Sin instalar nada', 'Without installing anything')}</p>

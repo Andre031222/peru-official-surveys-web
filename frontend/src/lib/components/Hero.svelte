@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { ChevronRight } from '@lucide/svelte';
+	import { ArrowRight } from '@lucide/svelte';
 	import type { Snippet } from 'svelte';
-	import { tr } from '#lib/i18n.svelte.ts';
-	import { reveal } from '#lib/reveal.ts';
-	import { site } from '#lib/site.ts';
+	import { i18n, tr } from '#lib/i18n.svelte.ts';
+	import { SERIES, TOTAL_MATCHED } from '#lib/series.ts';
 	import InstallTabs from './InstallTabs.svelte';
-	import Logo from './Logo.svelte';
+	import SeriesChart from './SeriesChart.svelte';
 
-	// The first screen: words left, logo right, on a dot grid.
+	// The first screen: what faperu is, how to install it, and the proof that
+	// its figures land on INEI's, drawn year by year.
 	let { eyebrow, title, accent, lead, primary, secondary, extra }: {
 		eyebrow: string;
 		title: string;
@@ -18,40 +18,84 @@
 		extra?: Snippet;
 	} = $props();
 
-	const btn = 'inline-flex h-11 items-center rounded-[var(--btn-radius)] bg-primary px-6 text-[15px] font-medium text-primary-foreground transition-opacity hover:opacity-90';
-	// The ten sources, shown under the logo on wide screens.
-	const sources = ['ENAHO', 'ENDES', 'ENA', 'EPEN', 'ENAPRES', 'ENUT', 'ENARES', 'EEA', 'Censo Educativo', 'Censos 2017'];
-	const more = 'group inline-flex items-center gap-0.5 text-[15px] font-medium text-faperu underline-offset-4 hover:underline';
+	// Every indicator with an INEI figure to compare, from four surveys.
+	const shown = SERIES.filter((s) => s.matched > 0 && s.id !== 'anemia_6_35');
+	let pick = $state(0);
+	const s = $derived(shown[pick]);
+	const short: Record<string, [string, string]> = {
+		pobreza_monetaria: ['Pobreza', 'Poverty'],
+		anemia_6_35_rm363: ['Anemia infantil', 'Child anaemia'],
+		mujeres_productoras: ['Mujeres productoras', 'Women producers'],
+		pobreza_extrema: ['Pobreza extrema', 'Extreme poverty'],
+		desempleo: ['Desempleo', 'Unemployment'],
+		informalidad: ['Empleo informal', 'Informal jobs']
+	};
 </script>
 
-	<section class="dot-grid relative overflow-hidden border-b">
-		<div class="mx-auto grid max-w-6xl items-start gap-8 px-4 pt-8 pb-12 lg:grid-cols-[1.1fr_1fr] lg:gap-12 lg:pt-12">
-			<div class="order-2 lg:order-1">
-				<p use:reveal class="eyebrow">{eyebrow}</p>
-				<h1 use:reveal={60} class="mt-3 text-4xl leading-[1.05] text-balance sm:text-5xl xl:text-6xl">
-					{title}
-					<span class="block text-brand">{accent}</span>
-				</h1>
-				<p use:reveal={120} class="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty">{lead}</p>
-				<div use:reveal={180} class="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">
-					<a href={primary.href} class={btn}>{primary.label}</a>
-					<a href={secondary.href} class={more}>{secondary.label}<ChevronRight class="size-4 transition-transform group-hover:translate-x-0.5" /></a>
-				</div>
-				<div use:reveal={240} class="mt-8 max-w-xl bg-background"><InstallTabs /></div>
+<section class="relative overflow-hidden">
+	<div class="mx-auto grid max-w-6xl items-center gap-10 px-4 pt-6 pb-14 lg:grid-cols-[1.05fr_1fr] lg:gap-14 lg:pt-10 lg:pb-20">
+		<div class="hero-in">
+			<p class="eyebrow" style="--d:0ms">{eyebrow}</p>
+			<h1 class="mt-3 text-[2.6rem] leading-[1.02] text-balance sm:text-6xl xl:text-[4.25rem]" style="--d:80ms">
+				{title}{accent ? ' ' : ''}{accent}
+			</h1>
+			<p class="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground text-pretty" style="--d:160ms">{lead}</p>
+			<div class="mt-7 flex flex-wrap items-center gap-3" style="--d:240ms">
+				<a href={primary.href} class="group inline-flex h-12 items-center gap-2 rounded-full bg-primary px-6 text-[15px] font-semibold text-primary-foreground transition-transform hover:scale-[1.03] active:scale-95">
+					{primary.label}<ArrowRight class="size-4 transition-transform group-hover:translate-x-0.5" />
+				</a>
+				<a href={secondary.href} class="inline-flex h-12 items-center rounded-full border px-6 text-[15px] font-semibold transition-colors hover:bg-muted">{secondary.label}</a>
 			</div>
-			<!-- Logo level with the title, the ten sources under it. -->
-			<div use:reveal={80} class="order-1 flex flex-col items-center gap-7 lg:order-2 lg:self-start lg:pt-6">
-				<Logo tone={site.tone} class="h-56 w-auto sm:h-72 lg:h-[22rem]" alt={site.name} />
-				<div class="hidden max-w-md flex-col items-center gap-3 lg:flex">
-					<p class="text-xs font-semibold tracking-[0.14em] text-muted-foreground uppercase">{tr('Diez fuentes oficiales', 'Ten official sources')}</p>
-					<ul class="flex flex-wrap justify-center gap-2">
-						{#each sources as s (s)}
-							<li class="rounded-full border bg-background px-3 py-1 text-xs font-medium">{s}</li>
-						{/each}
-					</ul>
-				</div>
-			</div>
+			<div class="mt-8 max-w-xl" style="--d:320ms"><InstallTabs /></div>
 		</div>
-		{#if extra}<div class="mx-auto max-w-6xl px-4 pb-12">{@render extra()}</div>{/if}
-	</section>
 
+		<figure class="hero-in rounded-[1.75rem] border bg-card p-4 shadow-[0_40px_80px_-40px_rgb(192_19_90/0.35)] sm:p-6" style="--d:200ms">
+			<figcaption>
+				<p class="font-[family-name:var(--font-display)] text-xl font-bold tracking-tight sm:text-2xl">{tr('¿Coincide con el INEI? Compruébalo.', 'Does it match INEI? See for yourself.')}</p>
+				<p class="mt-1 text-sm text-muted-foreground">
+					{tr(`La línea es lo que calcula faperu cada año; los círculos, la cifra que publicó el INEI. Las ${TOTAL_MATCHED} cifras nacionales coinciden al decimal.`, `The line is what faperu computes each year; the circles, the figure INEI published. All ${TOTAL_MATCHED} national figures match to the decimal.`)}
+				</p>
+			</figcaption>
+			<div class="mt-4 flex flex-wrap gap-1.5" role="tablist" aria-label={tr('Indicador', 'Indicator')}>
+				{#each shown as x, i (x.id)}
+					<button
+						type="button"
+						role="tab"
+						aria-selected={pick === i}
+						onclick={() => (pick = i)}
+						class="rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors {pick === i ? 'bg-foreground text-background' : 'bg-muted text-muted-foreground hover:text-foreground'}"
+					>
+						{i18n.lang === 'es' ? short[x.id][0] : short[x.id][1]}<span class="ml-1 text-[10px] opacity-60">{x.survey}</span>
+					</button>
+				{/each}
+			</div>
+			<div class="mt-4"><SeriesChart points={s.points} height={260} compact /></div>
+			<p class="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+				<span>{s.survey} {s.first}–{s.last} · % {tr('a nivel nacional', 'national')}</span>
+				<a href="/indicators" class="font-semibold text-faperu hover:underline">{tr('Ver los siete indicadores', 'See the seven indicators')}</a>
+			</p>
+		</figure>
+	</div>
+	{#if extra}<div class="mx-auto max-w-6xl px-4 pb-12">{@render extra()}</div>{/if}
+</section>
+
+<style>
+	/* One entrance for the whole first screen: each part rises in turn. */
+	.hero-in,
+	.hero-in > :global(*) {
+		animation: rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+		animation-delay: var(--d, 0ms);
+	}
+	@keyframes rise {
+		from {
+			opacity: 0;
+			transform: translateY(18px);
+		}
+	}
+	@media (prefers-reduced-motion: reduce) {
+		.hero-in,
+		.hero-in > :global(*) {
+			animation: none;
+		}
+	}
+</style>

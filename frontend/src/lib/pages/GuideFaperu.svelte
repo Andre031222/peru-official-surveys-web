@@ -3,6 +3,7 @@
 	import { ArrowRight, Database, Download, FileCheck, MapPin, RefreshCw, Scale, Search } from '@lucide/svelte';
 	import { tr } from '#lib/i18n.svelte.ts';
 	import { reveal } from '#lib/reveal.ts';
+	import { spotlight } from '#lib/spotlight.ts';
 	import CodeBlock from '#lib/components/CodeBlock.svelte';
 	import SectionTitle from '#lib/components/SectionTitle.svelte';
 	import outCatalog from '#lib/data/out_catalog.txt?raw';
@@ -45,16 +46,23 @@
 		{ f: 'fa_cache()', d: tr('Carpeta de caché', 'Cache folder'), i: Database }
 	]);
 	// Each step and function gets its own colour from the chart palette.
+	// The step on screen lights up in the side list.
+	let active = $state(0);
+	function watch(node: HTMLElement, i: number) {
+		const io = new IntersectionObserver((e) => e.some((x) => x.isIntersecting) && (active = i), { rootMargin: '-45% 0px -45% 0px' });
+		io.observe(node);
+		return { destroy: () => io.disconnect() };
+	}
 	const PAL = ['text-chart-1', 'text-chart-2', 'text-chart-3', 'text-chart-4', 'text-chart-5'];
 	const TINT = ['bg-chart-1/12', 'bg-chart-2/12', 'bg-chart-3/12', 'bg-chart-4/12', 'bg-chart-5/12'];
 </script>
 
 <svelte:head><title>{tr('Guía', 'Guide')} · faperu</title></svelte:head>
 
-<section class="mx-auto max-w-5xl px-4 pt-16">
+<section class="mx-auto max-w-5xl px-4 pt-6 sm:pt-8">
 	<div use:reveal class="max-w-3xl">
 		<p class="eyebrow">{tr('Guía', 'Guide')}</p>
-		<h1 class="mt-3 text-5xl font-semibold tracking-tight text-balance sm:text-6xl">{tr('Cómo se usa faperu', 'How to use faperu')}</h1>
+		<h1 class="mt-3 text-5xl tracking-tight text-balance sm:text-6xl">{tr('Cómo se usa faperu', 'How to use faperu')}</h1>
 		<p class="mt-5 text-lg leading-relaxed text-muted-foreground text-pretty sm:text-xl">{tr('Tres pasos que sirven para cualquiera de las diez fuentes: encontrar el módulo, leer solo lo que usas y ponderar con el diseño muestral.', "Three steps that work for any of the ten sources: find the module, read only what you use and weight it with the survey design.")}</p>
 	</div>
 	<div use:reveal={100} class="mt-10">
@@ -72,17 +80,30 @@
 		title={tr('Tres pasos para cualquier encuesta', 'Three steps for any survey')}
 		mark={tr('cualquier encuesta', 'any survey')}
 	/>
-	<div class="space-y-14">
-		{#each steps as s, i (s.title)}
-			<div use:reveal class="grid items-start gap-8 lg:grid-cols-[1fr_1.5fr]">
-				<div class="lg:pt-6">
-					<span class="grid size-11 place-items-center rounded-xl {TINT[i % 5]} {PAL[i % 5]}"><s.icon class="size-5" /></span>
-					<h3 class="mt-4 text-2xl font-semibold tracking-tight">{s.title}</h3>
-					<p class="mt-2 text-muted-foreground">{s.text}</p>
+	<div class="grid gap-10 lg:grid-cols-[16rem_minmax(0,1fr)]">
+		<nav class="hidden lg:block" aria-label={tr('Pasos', 'Steps')}>
+			<ol class="sticky top-28 space-y-1">
+				{#each steps as s, i (s.title)}
+					<li>
+						<a href="#paso-{i + 1}" class="flex items-center gap-3 rounded-2xl p-3 transition-all duration-300 {active === i ? 'bg-card shadow-sm ring-1 ring-border' : 'opacity-50 hover:opacity-100'}">
+							<span class="grid size-9 shrink-0 place-items-center rounded-xl {TINT[i % 5]} {PAL[i % 5]}"><s.icon class="size-4" /></span>
+							<span class="font-semibold">{s.title}</span>
+						</a>
+					</li>
+				{/each}
+				<li class="px-3 pt-3"><span class="block h-1 overflow-hidden rounded-full bg-muted"><span class="block h-full rounded-full bg-primary transition-all duration-500" style="width:{((active + 1) / steps.length) * 100}%"></span></span></li>
+			</ol>
+		</nav>
+		<div class="space-y-16">
+			{#each steps as s, i (s.title)}
+				<div id="paso-{i + 1}" use:watch={i} class="scroll-mt-28">
+					<div class="flex items-center gap-3 lg:hidden"><span class="grid size-10 place-items-center rounded-xl {TINT[i % 5]} {PAL[i % 5]}"><s.icon class="size-5" /></span></div>
+					<h3 class="mt-3 text-2xl tracking-tight sm:text-3xl lg:mt-0">{s.title}</h3>
+					<p class="mt-2 mb-5 max-w-xl text-muted-foreground">{s.text}</p>
+					<CodeBlock code={s.code} output={s.output ?? ''} title={tr(`paso ${i + 1}`, `step ${i + 1}`)} />
 				</div>
-				<CodeBlock code={s.code} output={s.output ?? ''} title={tr(`paso ${i + 1}`, `step ${i + 1}`)} />
-			</div>
-		{/each}
+			{/each}
+		</div>
 	</div>
 </section>
 
@@ -90,16 +111,16 @@
 	<SectionTitle label={tr('Doce funciones', 'Twelve functions')} title={tr('Todo con el prefijo fa_', 'Everything starts with fa_')} mark="fa_" />
 	<div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 		{#each fns as f, i (f.f)}
-			<div use:reveal={(i % 3) * 60} class="flex items-start gap-3 rounded-2xl bg-muted p-4">
+			<a use:spotlight href="/reference/{f.f.replace('()', '')}" class="flex items-start gap-3 rounded-2xl border bg-card p-4 transition-transform hover:-translate-y-0.5">
 				<f.i class="mt-0.5 size-4 shrink-0 {PAL[i % 5]}" />
 				<div>
 					<code class="font-mono text-sm font-semibold">{f.f}</code>
 					<p class="text-sm text-muted-foreground">{f.d}</p>
 				</div>
-			</div>
+			</a>
 		{/each}
 	</div>
 	<div use:reveal class="mt-10 flex justify-center">
-		<a href="/explore" class="inline-flex h-11 items-center gap-2 rounded-lg border px-5 text-sm font-medium hover:bg-muted">{tr('Probar el explorador de módulos', 'Try the module explorer')} <ArrowRight class="size-4" /></a>
+		<a href="/explore" class="inline-flex h-11 items-center gap-2 rounded-full border px-5 text-sm font-semibold hover:bg-muted">{tr('Probar el explorador de módulos', 'Try the module explorer')} <ArrowRight class="size-4" /></a>
 	</div>
 </section>

@@ -20,11 +20,11 @@ class I18n {
 	tr = (es: string, en: string) => (this.lang === 'es' ? es : en);
 
 	/** A number written the local way: 3 092 and 27,6 in Spanish. */
-	num = (n: number, digits = 0) =>
-		n.toLocaleString(this.lang === 'es' ? 'es-PE' : 'en-US', {
-			minimumFractionDigits: digits,
-			maximumFractionDigits: digits
-		});
+	num = (n: number, digits = 0) => {
+		const en = n.toLocaleString('en-US', { minimumFractionDigits: digits, maximumFractionDigits: digits });
+		// The browsers' es-PE uses a decimal point; INEI writes a comma.
+		return this.lang === 'es' ? en.replace(/,/g, '\u202f').replace('.', ',') : en;
+	};
 
 	toggle = () => {
 		this.lang = this.lang === 'es' ? 'en' : 'es';

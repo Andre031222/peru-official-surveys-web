@@ -1,0 +1,706 @@
+{
+ "pobreza_monetaria": [
+  {
+   "year": 2010,
+   "est": 30.77,
+   "lo": 29.68,
+   "hi": 31.86,
+   "cv": 1.81,
+   "n": 21496,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2011,
+   "est": 27.82,
+   "lo": 26.81,
+   "hi": 28.84,
+   "cv": 1.86,
+   "n": 24809,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2012,
+   "est": 25.81,
+   "lo": 24.81,
+   "hi": 26.81,
+   "cv": 1.98,
+   "n": 25091,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2013,
+   "est": 23.91,
+   "lo": 23.04,
+   "hi": 24.78,
+   "cv": 1.86,
+   "n": 30453,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2014,
+   "est": 22.73,
+   "lo": 21.87,
+   "hi": 23.58,
+   "cv": 1.92,
+   "n": 30848,
+   "inei": 22.7,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2015,
+   "est": 21.77,
+   "lo": 20.94,
+   "hi": 22.61,
+   "cv": 1.96,
+   "n": 32188,
+   "inei": 21.8,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2016,
+   "est": 20.74,
+   "lo": 19.94,
+   "hi": 21.54,
+   "cv": 1.97,
+   "n": 35785,
+   "inei": 20.7,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2017,
+   "est": 21.7,
+   "lo": 20.88,
+   "hi": 22.52,
+   "cv": 1.93,
+   "n": 34584,
+   "inei": 21.7,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2018,
+   "est": 20.49,
+   "lo": 19.7,
+   "hi": 21.28,
+   "cv": 1.97,
+   "n": 37462,
+   "inei": 20.5,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2019,
+   "est": 20.19,
+   "lo": 19.32,
+   "hi": 21.06,
+   "cv": 2.2,
+   "n": 34565,
+   "inei": 20.2,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2020,
+   "est": 30.13,
+   "lo": 29.0,
+   "hi": 31.27,
+   "cv": 1.92,
+   "n": 34490,
+   "inei": 30.1,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2021,
+   "est": 25.87,
+   "lo": 24.86,
+   "hi": 26.89,
+   "cv": 2.0,
+   "n": 34245,
+   "inei": 25.9,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2022,
+   "est": 27.52,
+   "lo": 26.53,
+   "hi": 28.52,
+   "cv": 1.84,
+   "n": 34213,
+   "inei": 27.5,
+   "source": "INEI, press release of 9 May 2024 (poverty 2023), https://www.gob.pe/institucion/inei/noticias/951234"
+  },
+  {
+   "year": 2023,
+   "est": 29.05,
+   "lo": 28.05,
+   "hi": 30.04,
+   "cv": 1.75,
+   "n": 33886,
+   "inei": 29.0,
+   "source": "INEI, press release of 9 May 2024 (poverty 2023), https://www.gob.pe/institucion/inei/noticias/951234"
+  },
+  {
+   "year": 2024,
+   "est": 27.58,
+   "lo": 26.56,
+   "hi": 28.6,
+   "cv": 1.88,
+   "n": 33691,
+   "inei": 27.6,
+   "source": "INEI, press release of 8 May 2025, https://www.gob.pe/institucion/inei/noticias/1164173"
+  },
+  {
+   "year": 2025,
+   "est": 25.67,
+   "lo": 24.64,
+   "hi": 26.69,
+   "cv": 2.04,
+   "n": 33702,
+   "inei": 25.7,
+   "source": "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366"
+  }
+ ],
+ "pobreza_extrema": [
+  {
+   "year": 2010,
+   "est": 7.63,
+   "lo": 7.07,
+   "hi": 8.2,
+   "cv": 3.77,
+   "n": 21496,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2011,
+   "est": 6.34,
+   "lo": 5.85,
+   "hi": 6.84,
+   "cv": 3.99,
+   "n": 24809,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2012,
+   "est": 6.01,
+   "lo": 5.5,
+   "hi": 6.52,
+   "cv": 4.33,
+   "n": 25091,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2013,
+   "est": 4.73,
+   "lo": 4.33,
+   "hi": 5.13,
+   "cv": 4.33,
+   "n": 30453,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2014,
+   "est": 4.28,
+   "lo": 3.9,
+   "hi": 4.66,
+   "cv": 4.52,
+   "n": 30848,
+   "inei": 4.3,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2015,
+   "est": 4.07,
+   "lo": 3.7,
+   "hi": 4.43,
+   "cv": 4.58,
+   "n": 32188,
+   "inei": 4.1,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2016,
+   "est": 3.77,
+   "lo": 3.43,
+   "hi": 4.1,
+   "cv": 4.51,
+   "n": 35785,
+   "inei": 3.8,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2017,
+   "est": 3.79,
+   "lo": 3.44,
+   "hi": 4.14,
+   "cv": 4.71,
+   "n": 34584,
+   "inei": 3.8,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2018,
+   "est": 2.81,
+   "lo": 2.54,
+   "hi": 3.07,
+   "cv": 4.79,
+   "n": 37462,
+   "inei": 2.8,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2019,
+   "est": 2.85,
+   "lo": 2.55,
+   "hi": 3.16,
+   "cv": 5.48,
+   "n": 34565,
+   "inei": 2.9,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2020,
+   "est": 5.15,
+   "lo": 4.68,
+   "hi": 5.62,
+   "cv": 4.68,
+   "n": 34490,
+   "inei": 5.1,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2021,
+   "est": 4.12,
+   "lo": 3.71,
+   "hi": 4.53,
+   "cv": 5.06,
+   "n": 34245,
+   "inei": 4.1,
+   "source": "INEI, Evolucion de la pobreza monetaria 2014-2021, presentation of results, https://www.inei.gob.pe/media/MenuRecursivo/publicaciones_digitales/Est/pobreza2021/Presentacion_resultados_pobreza2021.pdf"
+  },
+  {
+   "year": 2022,
+   "est": 5.01,
+   "lo": 4.58,
+   "hi": 5.44,
+   "cv": 4.4,
+   "n": 34213,
+   "inei": 5.0,
+   "source": "INEI, press release of 9 May 2024 (poverty 2023), https://www.gob.pe/institucion/inei/noticias/951234"
+  },
+  {
+   "year": 2023,
+   "est": 5.75,
+   "lo": 5.29,
+   "hi": 6.2,
+   "cv": 4.03,
+   "n": 33886,
+   "inei": 5.7,
+   "source": "INEI, press release of 9 May 2024 (poverty 2023), https://www.gob.pe/institucion/inei/noticias/951234"
+  },
+  {
+   "year": 2024,
+   "est": 5.5,
+   "lo": 5.03,
+   "hi": 5.98,
+   "cv": 4.41,
+   "n": 33691,
+   "inei": 5.5,
+   "source": "INEI, press release of 8 May 2025, https://www.gob.pe/institucion/inei/noticias/1164173"
+  },
+  {
+   "year": 2025,
+   "est": 4.65,
+   "lo": 4.18,
+   "hi": 5.13,
+   "cv": 5.2,
+   "n": 33702,
+   "inei": 4.7,
+   "source": "INEI, press release of 5 May 2026 (poverty 2025), https://www.gob.pe/institucion/inei/noticias/1387366"
+  }
+ ],
+ "desempleo": [
+  {
+   "year": 2022,
+   "est": 4.66,
+   "lo": 4.49,
+   "hi": 4.84,
+   "cv": 1.93,
+   "n": 205155,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2023,
+   "est": 5.38,
+   "lo": 5.21,
+   "hi": 5.56,
+   "cv": 1.67,
+   "n": 208028,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2024,
+   "est": 5.57,
+   "lo": 5.4,
+   "hi": 5.74,
+   "cv": 1.56,
+   "n": 205793,
+   "inei": 5.6,
+   "source": "INEI, Informe tecnico Empleo Nacional (EPEN), annual 2024, https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico_empleonacional.pdf"
+  },
+  {
+   "year": 2025,
+   "est": 4.88,
+   "lo": 4.7,
+   "hi": 5.06,
+   "cv": 1.86,
+   "n": 203521,
+   "inei": 4.9,
+   "source": "INEI, EPEN 2025, as reported by El Peruano, https://elperuano.pe/noticia/289261-inei-poblacion-ocupada-aumento-15-en-el-ano-2025-a-nivel-nacional"
+  }
+ ],
+ "informalidad": [
+  {
+   "year": 2022,
+   "est": 73.99,
+   "lo": 73.48,
+   "hi": 74.49,
+   "cv": 0.35,
+   "n": 192416,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2023,
+   "est": 71.14,
+   "lo": 70.63,
+   "hi": 71.66,
+   "cv": 0.37,
+   "n": 195478,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2024,
+   "est": 70.95,
+   "lo": 70.43,
+   "hi": 71.46,
+   "cv": 0.37,
+   "n": 192852,
+   "inei": 70.9,
+   "source": "INEI, Informe tecnico Empleo Nacional (EPEN), annual 2024, https://www.inei.gob.pe/media/MenuRecursivo/boletines/informe-tecnico_empleonacional.pdf"
+  },
+  {
+   "year": 2025,
+   "est": 70.16,
+   "lo": 69.65,
+   "hi": 70.67,
+   "cv": 0.37,
+   "n": 193008,
+   "inei": 70.2,
+   "source": "INEI, EPEN January-December 2025, as reported by Infobae on 1 April 2026, https://www.infobae.com/peru/2026/04/01/inei-confirma-que-7-de-cada-10-trabajadores-en-peru-son-informales-pierden-acceso-a-cts-seguro-y-pension/"
+  }
+ ],
+ "anemia_6_35": [
+  {
+   "year": 2024,
+   "est": 35.33,
+   "lo": 34.18,
+   "hi": 36.47,
+   "cv": 1.65,
+   "n": 9959,
+   "inei": 35.3,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024, https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf"
+  },
+  {
+   "year": 2025,
+   "est": 34.9,
+   "lo": 33.66,
+   "hi": 36.13,
+   "cv": 1.81,
+   "n": 9306,
+   "inei": 34.9,
+   "source": "INEI, press release on ENDES 2025 (Programas Presupuestales), https://www.gob.pe/institucion/inei/noticias/1392685"
+  }
+ ],
+ "anemia_6_35_rm363": [
+  {
+   "year": 2010,
+   "est": 50.35,
+   "lo": 48.29,
+   "hi": 52.4,
+   "cv": 2.08,
+   "n": 4437,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2011,
+   "est": 41.6,
+   "lo": 39.69,
+   "hi": 43.51,
+   "cv": 2.34,
+   "n": 4481,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2012,
+   "est": 44.01,
+   "lo": 42.0,
+   "hi": 46.03,
+   "cv": 2.34,
+   "n": 4709,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2013,
+   "est": 46.4,
+   "lo": 44.43,
+   "hi": 48.36,
+   "cv": 2.16,
+   "n": 4333,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2014,
+   "est": 46.85,
+   "lo": 44.93,
+   "hi": 48.76,
+   "cv": 2.08,
+   "n": 4586,
+   "inei": 46.8,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019, https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf"
+  },
+  {
+   "year": 2015,
+   "est": 43.51,
+   "lo": 42.28,
+   "hi": 44.74,
+   "cv": 1.44,
+   "n": 12182,
+   "inei": 43.5,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019, https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf"
+  },
+  {
+   "year": 2016,
+   "est": 43.59,
+   "lo": 42.23,
+   "hi": 44.95,
+   "cv": 1.59,
+   "n": 10660,
+   "inei": 43.6,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019, https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf"
+  },
+  {
+   "year": 2017,
+   "est": 43.61,
+   "lo": 42.23,
+   "hi": 44.99,
+   "cv": 1.61,
+   "n": 10970,
+   "inei": 43.6,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019, https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf"
+  },
+  {
+   "year": 2018,
+   "est": 43.55,
+   "lo": 42.33,
+   "hi": 44.76,
+   "cv": 1.42,
+   "n": 11377,
+   "inei": 43.5,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019, https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf"
+  },
+  {
+   "year": 2019,
+   "est": 40.06,
+   "lo": 38.87,
+   "hi": 41.26,
+   "cv": 1.52,
+   "n": 10535,
+   "inei": 40.1,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2014-2019, https://proyectos.inei.gob.pe/endes/2019/ppr/Indicadores%20de%20Resultados%20de%20los%20Programas%20Presupuestales_ENDES_2014_2019.pdf"
+  },
+  {
+   "year": 2020,
+   "est": 39.97,
+   "lo": 38.22,
+   "hi": 41.72,
+   "cv": 2.24,
+   "n": 6171,
+   "inei": 40.0,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024, https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf"
+  },
+  {
+   "year": 2021,
+   "est": 38.81,
+   "lo": 37.67,
+   "hi": 39.95,
+   "cv": 1.5,
+   "n": 11044,
+   "inei": 38.8,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024, https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf"
+  },
+  {
+   "year": 2022,
+   "est": 42.42,
+   "lo": 41.23,
+   "hi": 43.61,
+   "cv": 1.43,
+   "n": 10722,
+   "inei": 42.4,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024, https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf"
+  },
+  {
+   "year": 2023,
+   "est": 43.1,
+   "lo": 41.85,
+   "hi": 44.35,
+   "cv": 1.48,
+   "n": 10145,
+   "inei": 43.1,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024, https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf"
+  },
+  {
+   "year": 2024,
+   "est": 43.74,
+   "lo": 42.52,
+   "hi": 44.96,
+   "cv": 1.42,
+   "n": 9959,
+   "inei": 43.7,
+   "source": "INEI, Indicadores de Resultados de los Programas Presupuestales ENDES 2024, https://proyectos.inei.gob.pe/endes/2024/ppr2/Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2024.pdf"
+  },
+  {
+   "year": 2025,
+   "est": 43.39,
+   "lo": 42.12,
+   "hi": 44.67,
+   "cv": 1.5,
+   "n": 9306,
+   "inei": 43.4,
+   "source": "INEI, ENDES 2025, as reported by Infobae on 18 May 2026, https://www.infobae.com/peru/2026/05/18/desnutricion-cronica-y-anemia-infantil-en-peru-cifras-estancadas-y-avances-minimos-segun-la-endes-2025/"
+  }
+ ],
+ "mujeres_productoras": [
+  {
+   "year": 2014,
+   "est": 29.01,
+   "lo": 28.09,
+   "hi": 29.93,
+   "cv": 1.62,
+   "n": 26177,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2015,
+   "est": 29.39,
+   "lo": 28.43,
+   "hi": 30.35,
+   "cv": 1.66,
+   "n": 26874,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2016,
+   "est": 29.6,
+   "lo": 28.73,
+   "hi": 30.48,
+   "cv": 1.5,
+   "n": 28158,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2017,
+   "est": 29.82,
+   "lo": 28.93,
+   "hi": 30.7,
+   "cv": 1.52,
+   "n": 28170,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2018,
+   "est": 30.03,
+   "lo": 29.15,
+   "hi": 30.9,
+   "cv": 1.49,
+   "n": 28110,
+   "inei": 30.0,
+   "source": "INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024, https://www.gob.pe/institucion/inei/informes-publicaciones/6879473"
+  },
+  {
+   "year": 2019,
+   "est": 30.78,
+   "lo": 29.89,
+   "hi": 31.66,
+   "cv": 1.47,
+   "n": 28038,
+   "inei": 30.8,
+   "source": "INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024, https://www.gob.pe/institucion/inei/informes-publicaciones/6879473"
+  },
+  {
+   "year": 2021,
+   "est": 31.21,
+   "lo": 30.3,
+   "hi": 32.12,
+   "cv": 1.49,
+   "n": 28030,
+   "inei": null,
+   "source": null
+  },
+  {
+   "year": 2022,
+   "est": 33.35,
+   "lo": 32.42,
+   "hi": 34.28,
+   "cv": 1.42,
+   "n": 30292,
+   "inei": 33.4,
+   "source": "INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024, https://www.gob.pe/institucion/inei/informes-publicaciones/6879473"
+  },
+  {
+   "year": 2023,
+   "est": 31.97,
+   "lo": 29.92,
+   "hi": 34.01,
+   "cv": 3.27,
+   "n": 30526,
+   "inei": 32.0,
+   "source": "INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024, https://www.gob.pe/institucion/inei/informes-publicaciones/6879473"
+  },
+  {
+   "year": 2024,
+   "est": 31.46,
+   "lo": 29.39,
+   "hi": 33.53,
+   "cv": 3.35,
+   "n": 37514,
+   "inei": 31.5,
+   "source": "INEI, Productores agropecuarios: principales resultados de la ENA 2018-2019 y 2022-2024, https://www.gob.pe/institucion/inei/informes-publicaciones/6879473"
+  },
+  {
+   "year": 2025,
+   "est": 31.18,
+   "lo": 29.36,
+   "hi": 33.0,
+   "cv": 2.98,
+   "n": 38449,
+   "inei": 31.2,
+   "source": "INEI, ENA 2025 results, as reported by Infobae on 19 June 2026, https://www.infobae.com/peru/2026/06/19/participacion-femenina-en-el-agro-peruano-baja-a-312-segun-el-inei/"
+  }
+ ]
+}

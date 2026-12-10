@@ -19,7 +19,7 @@ const split = (id: string) =>
 // The source string, without the address, for the card.
 const label = (s: string | null) => (s ?? '').replace(/,?\s*https?:\/\/\S+$/, '');
 
-const META = [
+export const META = [
 	{ id: 'pobreza_monetaria', icon: House, survey: 'ENAHO', fg: 'text-chart-1', tint: 'bg-chart-1/12', es: 'Pobreza monetaria', en: 'Monetary poverty' },
 	{ id: 'pobreza_extrema', icon: House, survey: 'ENAHO', fg: 'text-chart-1', tint: 'bg-chart-1/12', es: 'Pobreza extrema', en: 'Extreme poverty' },
 	{ id: 'desempleo', icon: Briefcase, survey: 'EPEN', fg: 'text-chart-2', tint: 'bg-chart-2/12', es: 'Desempleo abierto', en: 'Open unemployment' },
